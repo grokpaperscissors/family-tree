@@ -44,6 +44,9 @@ create table if not exists public.people (
   created_at timestamptz not null default now()
 );
 
+-- the drawing picked for someone without a photo, e.g. 'bun:1'
+alter table public.people add column if not exists avatar text;
+
 create table if not exists public.parent_child (
   parent_id uuid not null references public.people(id) on delete cascade,
   child_id  uuid not null references public.people(id) on delete cascade,

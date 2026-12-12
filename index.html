@@ -72,6 +72,20 @@ dialog::backdrop{background:rgba(16,45,33,.6)}
 .hero{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
 .hero .portrait>.face{margin-bottom:.2rem}
 .row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
+fieldset{border:0;padding:0;margin:1rem 0 0;min-width:0}
+legend{font-weight:700;padding:0;margin-bottom:.4rem}
+.looks{display:grid;grid-template-columns:repeat(auto-fill,minmax(6rem,1fr));gap:.5rem}
+.lookgroup{font-weight:700;margin:.8rem 0 .3rem}
+.skins{display:flex;gap:.6rem;align-items:center;margin-bottom:.6rem}
+label.look{position:relative;margin:0;font-weight:400;cursor:pointer}
+label.look input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;margin:0}
+.tile{display:flex;flex-direction:column;align-items:center;height:100%;border:3px solid var(--line);border-radius:1rem;background:#fff;padding:.3rem;text-align:center;font-size:.85rem;line-height:1.15}
+.tile svg{width:4.4rem;height:5.1rem}
+.swatch{width:2.6rem;height:2.6rem;border-radius:50%}
+label.look input:checked+.tile{border-color:var(--trunk);box-shadow:0 0 0 3px var(--trunk)}
+label.look input:checked+.tile:not(.swatch){background:var(--sun)}
+.swatch{box-sizing:border-box} label.look input:checked+.swatch{border-color:#fff}
+label.look input:focus-visible+.tile{outline:4px solid #1d6fb8;outline-offset:2px}
 .chip{display:inline-flex;gap:.25rem}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));gap:.8rem}
 .gallery figure{margin:0;border:2px solid var(--line);border-radius:.6rem;padding:.4rem;background:#fff;font-size:.9rem;overflow-wrap:anywhere}
@@ -128,7 +142,7 @@ const get = (map,id) => map.get(id) || [];
 const first = p => p.called || p.full_name.split(" ")[0];
 const year = s => +((String(s||"").match(/\d{4}/)||[])[0]) || 9999;
 const byAge = (a,b) => year(people.get(a).born) - year(people.get(b).born) || people.get(a).full_name.localeCompare(people.get(b).full_name);
-const years = p => p.born && (p.died || p.deceased) ? `${p.born} to ${p.died || "?"}` : p.born ? `Born ${p.born}` : p.died ? `Died ${p.died}` : p.deceased ? "Passed away" : "";
+const years = p => p.born && p.died ? `${p.born} to ${p.died}` : p.born ? `Born ${p.born}` : p.died ? `Until ${p.died}` : "";
 const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize);
 function applyTextSize(){ const base = innerWidth <= 700 ? 18 : 20; document.documentElement.style.fontSize = (base + textSize*3) + "px"; }
 
@@ -140,22 +154,39 @@ const dot = (x,y,r,fill) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"
 const shape = (d,fill) => `<path d="${d}" fill="${fill}"/>`;
 const stroke = (d,color,w) => `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
 
-// An original little character for anyone without a photo. Same person, same face, every time.
-function character(p){
-  let n = 7; for (const c of (p ? p.id + p.full_name : "?")) n = (n*31 + c.charCodeAt(0)) >>> 0;
-  const pickOf = (list, shift) => list[(n >>> shift) % list.length];
+// Drawings people can pick from. Used whenever there is no photo.
+const SKINS = ["#f2c49b","#e8ae81","#d99a6c","#b9784e"];
+const BLACK = "#2b2327", BROWN = "#5b3824", DARK = "#3d2a22", GREY = "#c4c6cc", WHITE = "#e9e9ec";
+const LOOKS = {   // key: [group, name shown under the drawing, details]
+  long:       ["Women and girls","Long hair",      {style:"long",    hair:BLACK, top:"#ee7f74", woman:true}],
+  bob:        ["Women and girls","Bob",            {style:"bob",     hair:DARK,  top:"#3f9c8f", woman:true}],
+  bun:        ["Women and girls","Bun",            {style:"bun",     hair:BROWN, top:"#f2b73f", woman:true}],
+  plait:      ["Women and girls","Plait",          {style:"plait",   hair:BLACK, top:"#a678b8", woman:true}],
+  longGlasses:["Women and girls","Long, glasses",  {style:"long",    hair:DARK,  top:"#7fb2e5", woman:true, glasses:true}],
+  greyBun:    ["Women and girls","Grey bun",       {style:"bun",     hair:WHITE, top:"#3f9c8f", woman:true, glasses:true}],
+  greyCurls:  ["Women and girls","Grey curls",     {style:"curls",   hair:GREY,  top:"#7fb2e5", woman:true, glasses:true}],
+  girl:       ["Women and girls","Little girl",    {style:"pigtails",hair:DARK,  top:"#ee7f74"}],
+  crop:       ["Men and boys","Short hair",        {style:"crop",    hair:BLACK, top:"#3f9c8f"}],
+  swoop:      ["Men and boys","Side sweep",        {style:"swoop",   hair:DARK,  top:"#a678b8"}],
+  curly:      ["Men and boys","Curly",             {style:"curly",   hair:BLACK, top:"#ee7f74"}],
+  glasses:    ["Men and boys","Glasses",           {style:"swoop",   hair:BLACK, top:"#f2b73f", glasses:true}],
+  moustache:  ["Men and boys","Moustache",         {style:"crop",    hair:BLACK, top:"#f08b4a", moustache:true}],
+  beard:      ["Men and boys","Beard",             {style:"swoop",   hair:DARK,  top:"#3f9c8f", beard:true}],
+  greyCap:    ["Men and boys","Cap",               {style:"cap",     hair:WHITE, top:"#f08b4a", moustache:true, glasses:true}],
+  greyBald:   ["Men and boys","Grey, moustache",   {style:"bald",    hair:GREY,  top:"#7fb2e5", moustache:true, glasses:true}],
+  boy:        ["Men and boys","Little boy",        {style:"tuft",    hair:DARK,  top:"#f2b73f"}],
+};
+// Until someone picks, a plain standard drawing based on woman/man and age.
+function standardLook(p){
   const born = year(p?.born), died = year(p?.died);
   const age = born === 9999 ? null : (died !== 9999 ? died : new Date().getFullYear()) - born;
   const old = age !== null && age >= 70, child = age !== null && age < 13;
-  const g = p?.gender;
-  const skin = pickOf(["#f2c49b","#e8ae81","#d99a6c"],3);
-  const hair = old ? pickOf(["#e9e9ec","#c4c6cc"],6) : pickOf(["#2b2327","#3d2a22","#5b3824"],6);
-  const top = pickOf(["#ee7f74","#7fb2e5","#f2b73f","#3f9c8f","#a678b8","#f08b4a"],9);
-  const ink = "#3a2620";
-  const style = child ? (g === "female" ? "pigtails" : "tuft")
-    : g === "female" ? (old ? pickOf(["curls","bun"],12) : pickOf(["long","bun","plait","bob"],12))
-    : g === "male" ? (old ? pickOf(["bald","cap"],12) : pickOf(["swoop","curly","crop"],12))
-    : pickOf(["crop","bob","curly"],12);
+  if (p?.gender === "female") return child ? "girl" : old ? "greyBun" : "long";
+  return child ? "boy" : old ? "greyBald" : "crop";
+}
+function character(key, skinIndex, closed){
+  const look = LOOKS[key][2], {style, hair, top, beard, moustache, glasses, woman} = look;
+  const skin = SKINS[skinIndex] || SKINS[1], ink = "#3a2620";
   let back = "", front = "";
   const parted = shape("M31 56C26 16 94 16 89 56C86 40 74 31 60 31C46 31 34 40 31 56Z", hair);
   if (style === "long"){ back = shape("M22 62C14 6 106 6 98 62C96 84 108 96 104 112C90 118 82 108 82 96L38 96C38 108 30 118 16 112C12 96 24 84 22 62Z", hair);
@@ -174,27 +205,49 @@ function character(p){
   if (style === "cap") front = shape("M30 52C28 42 30 38 34 36L86 36C90 38 92 42 90 52C86 44 84 42 80 42L40 42C36 42 34 44 30 52Z", hair) + shape("M26 40C26 14 90 10 94 36C98 40 104 40 106 44C90 46 60 36 26 40Z", "#9a5b33") + stroke("M36 30q22 -12 46 -2","rgba(255,255,255,.3)",3);
   if (style === "tuft") front = shape("M31 52C28 20 92 20 89 52C78 34 64 40 60 30C54 40 40 34 31 52Z", hair) + stroke("M60 26q-2 -14 12 -14", hair, 6);
   if (style === "pigtails"){ back = dot(24,58,15,hair) + dot(96,58,15,hair); front = parted + [32,88].map(x=>shape(`M${x} 42l-11 -7v14zM${x} 42l11 -7v14z`,"#ee5f7a") + dot(x,42,4,"#c93c5a")).join(""); }
-  const beard = g === "male" && !child && !old && (n >>> 15) % 4 === 0;
-  const moustache = g === "male" && !child && (old || (n >>> 15) % 4 === 1);
-  const glasses = !child && (old ? (n >>> 18) % 3 > 0 : (n >>> 18) % 7 === 0);
   return back
     + shape("M16 130C18 104 36 96 60 96C84 96 102 104 104 130Z", top)
     + shape("M50 80h20v20q-10 9 -20 0z", skin) + stroke("M48 100q12 11 24 0","rgba(255,255,255,.75)",4)
-    + dot(31,63,7,skin) + dot(89,63,7,skin) + (g === "female" && !child ? dot(30,72,3.5,"#f2b73f") + dot(90,72,3.5,"#f2b73f") : "")
+    + dot(31,63,7,skin) + dot(89,63,7,skin) + (woman ? dot(30,72,3.5,"#f2b73f") + dot(90,72,3.5,"#f2b73f") : "")
     + shape("M31 52C31 20 89 20 89 52V66C89 85 75 95 60 95C45 95 31 85 31 66Z", skin)
     + (beard ? shape("M31 62C32 108 88 108 89 62C84 76 76 70 60 73C44 70 36 76 31 62Z", hair) : "")
     + front
-    + stroke("M41 52q7 -5 13 -1M66 51q7 -4 13 1", old ? "#8d8f96" : ink, 3)
-    + stroke("M42 61q6 6 12 0M66 61q6 6 12 0", ink, 3) + stroke("M43 63l-3 2M77 63l3 2", ink, 2)
+    + stroke("M41 52q7 -5 13 -1M66 51q7 -4 13 1", hair === GREY || hair === WHITE ? "#8d8f96" : ink, 3)
+    // closed eyes are the only mark for the departed; everyone else looks at you
+    + (closed ? stroke("M42 61q6 6 12 0M66 61q6 6 12 0", ink, 3) + stroke("M43 63l-3 2M77 63l3 2", ink, 2)
+              : [48,72].map(x => dot(x,62,4,ink) + dot(x+1.4,60.6,1.4,"#fff")).join(""))
     + (glasses ? stroke("M37 62a11 10 0 1 0 22 0a11 10 0 1 0 -22 0M61 62a11 10 0 1 0 22 0a11 10 0 1 0 -22 0M59 60q1 -3 2 0", "#5a6b8c", 2.5) : "")
     + `<g opacity=".55">${dot(41,73,6,"#ef6f6c")}${dot(79,73,6,"#ef6f6c")}</g>`
     + stroke("M61 62q-1 9 3 11q-2 3 -6 2", "#b9734f", 2.5)
     + shape("M51 80q9 11 18 0q-9 3 -18 0z", "#a8363f") + stroke("M51 80q9 11 18 0q-9 3 -18 0z", "#a8363f", 2)
     + (moustache ? shape("M60 77c-5 -5 -17 -3 -18 6c7 3 14 1 18 -3c4 4 11 6 18 3c-1 -9 -13 -11 -18 -6z", hair) : "");
 }
+const chosenLook = p => { const [key, skin] = (p?.avatar || "").split(":"); return [LOOKS[key] ? key : "", skin ? +skin : 1]; };
 function face(p){
   const url = p && urls.get(p.photo_path);
-  return url ? h("img",{class:"face", src:url, alt:""}) : pic("8 0 104 122", character(p), "face");
+  if (url) return h("img",{class:"face", src:url, alt:""});
+  const [key, skin] = chosenLook(p);
+  return pic("8 0 104 122", character(key || standardLook(p), skin, !!(p?.deceased || p?.died)), "face");
+}
+function lookPicker(p){
+  let [picked, skin] = chosenLook(p);
+  const box = h("div",{});
+  let now = p;   // follows the form, so "Standard" matches the woman/man and year typed in
+  const tile = (key, name) => h("label",{class:"look"},
+    h("input",{type:"radio", name:"avatar", value:key, checked:key === picked, onchange:()=>{ picked = key; }}),
+    h("span",{class:"tile"}, pic("8 0 104 122", character(key || standardLook(now), skin, false), ""), h("span",{}, name)));
+  const draw = () => box.replaceChildren(
+    h("div",{class:"looks"}, tile("", "Standard")),
+    ...["Women and girls","Men and boys"].flatMap(group => [h("div",{class:"lookgroup"}, group),
+      h("div",{class:"looks"}, Object.entries(LOOKS).filter(([,l]) => l[0] === group).map(([key,l]) => tile(key, l[1])))]));
+  draw();
+  const set = h("fieldset",{},
+    h("legend",{},"Their drawing (shown when there is no photo)"),
+    h("div",{class:"skins"}, h("span",{},"Skin tone"), SKINS.map((c,n) => h("label",{class:"look"},
+      h("input",{type:"radio", name:"skin", value:n, checked:n === skin, "aria-label":`Skin tone ${n+1}`, onchange:()=>{ skin = n; draw(); }}),
+      h("span",{class:"tile swatch", style:`background:${c}`})))), box);
+  set.update = values => { now = values; draw(); };
+  return set;
 }
 const portrait = (p, gen) => h("div",{class:"portrait"}, h("div",{class:`patch g${gen%3}`}), face(p));
 
@@ -675,13 +728,15 @@ function personForm({edit, rel, of, isMe}){
 
   const taken = new Set(!rel ? [] : [of, ...(rel==="parent"?get(parents,of):rel==="child"?get(kids,of):rel==="partner"?get(mates,of):[...get(parents,of).flatMap(x=>get(kids,x))])]);
   const others = rel ? [...people.values()].filter(x=>!taken.has(x.id)).sort((a,b)=>a.full_name.localeCompare(b.full_name)) : [];
+  const looks = lookPicker(p);
   const fields = h("div",{},
     field("Full name","full_name",{required:true, value:p.full_name||"", autocomplete:"off"}),
     field("What the family calls them (Amma, Ajji, Mama…)","called",{value:p.called||"", autocomplete:"off"}),
     h("label",{},"Woman or man?"), radio("female","Woman"), radio("male","Man"), radio("","Not set"),
+    looks,
     field("Born (year or full date)","born",{value:p.born||""}),
-    h("label",{}), check("deceased","Has passed away", p.deceased),
-    field("Year or date they passed away","died",{value:p.died||""}),
+    h("label",{}), check("deceased","Draw with eyes closed", p.deceased),
+    field("Until (year or date, also closes their eyes)","died",{value:p.died||""}),
     field("Town or city","place",{value:p.place||""}),
     field("Stories and notes","notes",{rows:4}),
     h("label",{for:"photo"}, p.photo_path ? "Change main photo" : "Main photo"), h("input",{type:"file", accept:"image/*", id:"photo", name:"photo"}));
@@ -700,6 +755,7 @@ function personForm({edit, rel, of, isMe}){
         const row = {};
         for (const k of ["full_name","called","gender","born","died","place","notes"]) row[k] = String(d.get(k)||"").trim() || null;
         row.deceased = d.has("deceased") || !!row.died;
+        row.avatar = `${d.get("avatar")||""}:${d.get("skin")}`;
         if (!row.full_name) throw new Error("Please type a name.");
         if (edit){ await must(db.from("people").update(row).eq("id",edit.id)); id = edit.id; }
         else id = created = (await must(db.from("people").insert(row).select().single())).id;
@@ -735,6 +791,8 @@ function personForm({edit, rel, of, isMe}){
     fields,
     extras.length ? [h("h3",{},"Also connect"), extras.map(([v,label,on]) => h("label",{class:"inline", style:"display:block"}, h("input",{type:"checkbox", name:"also", value:v, checked:on}), label))] : [],
     err, save);
+  form.addEventListener("change", e => { if (["gender","born","died"].includes(e.target.name)){
+    const d = new FormData(form); looks.update({gender:d.get("gender"), born:d.get("born"), died:d.get("died")}); } });
   formDlg.replaceChildren(closeBtn(formDlg), h("h2",{}, edit ? `Edit ${p.full_name}` : rel ? `${titles[rel]} ${first(base)}` : isMe ? "Add yourself" : "Add a person"), form);
   formDlg.showModal();
 }
