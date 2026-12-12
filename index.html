@@ -6,60 +6,71 @@
 <meta name="robots" content="noindex">
 <title>Our Family Tree</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Luckiest+Guy&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#14120f;--soft:#4a453d;--paper:#f3efe4;--card:#fffdf7;--line:#cfc6b2;--blue:#1d7ea3;--pink:#c4386b;--danger:#a11d1d}
+:root{--ink:#17271f;--soft:#3d5248;--paper:#eef5e3;--card:#fffdf4;--line:#b9ccab;--trunk:#14503f;--blue:#aecbf0;--coral:#ee7f74;--sun:#ffd766;--danger:#a11d1d}
 html{font-size:20px}
 *{box-sizing:border-box}
 body{margin:0;height:100dvh;display:flex;flex-direction:column;color:var(--ink);font-family:"Atkinson Hyperlegible",Verdana,sans-serif;line-height:1.35;
- background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035' numOctaves='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .22 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
-h1{font-family:"UnifrakturMaguntia","Atkinson Hyperlegible",serif;font-weight:400;font-size:2.1rem;margin:0 .6rem 0 0;line-height:1}
+ background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg fill='%237d9077' opacity='.28'%3E%3Ccircle cx='12' cy='20' r='1.6'/%3E%3Ccircle cx='70' cy='9' r='1'/%3E%3Ccircle cx='131' cy='38' r='2'/%3E%3Ccircle cx='40' cy='77' r='1.2'/%3E%3Ccircle cx='104' cy='96' r='1.5'/%3E%3Ccircle cx='18' cy='133' r='1'/%3E%3Ccircle cx='76' cy='146' r='1.8'/%3E%3Ccircle cx='148' cy='128' r='1'/%3E%3Cpath d='M90 52l7-3-4 7zM52 118l8 1-6 5z'/%3E%3C/g%3E%3C/svg%3E")}
+.title{font-family:"Luckiest Guy","Atkinson Hyperlegible",cursive;font-weight:400;font-size:2.3rem;letter-spacing:.05em;margin:0 .6rem 0 0;line-height:1;white-space:nowrap}
+.title span{display:inline-block;text-shadow:3px 3px 0 rgba(0,0,0,.3)}
+.title span:nth-child(3n+1){color:var(--blue)} .title span:nth-child(3n+2){color:#ff978c} .title span:nth-child(3n){color:#fff}
+.title span:nth-child(odd){transform:rotate(-5deg)} .title span:nth-child(even){transform:rotate(4deg) translateY(2px)}
 h2{font-size:1.5rem;margin:0 0 .5rem} h3{font-size:1.15rem;margin:1.2rem 0 .5rem}
 button,input,select,textarea{font:inherit;color:inherit}
-button{background:var(--card);border:2px solid var(--ink);border-radius:.6rem;padding:.45rem .9rem;min-height:2.6rem;cursor:pointer}
-button.primary,button[aria-pressed=true]{background:var(--ink);color:#fff}
+button{background:var(--card);border:2px solid var(--trunk);border-radius:2rem;padding:.45rem 1rem;min-height:2.6rem;cursor:pointer;box-shadow:0 3px 0 rgba(20,80,63,.35)}
+button:active{transform:translateY(2px);box-shadow:none}
+button.primary{background:var(--coral);color:var(--ink);font-weight:700}
+button[aria-pressed=true]{background:var(--sun);font-weight:700}
 button.danger{border-color:var(--danger);color:var(--danger)}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:4px solid var(--blue);outline-offset:2px}
-input,select,textarea{width:100%;background:#fff;border:2px solid var(--ink);border-radius:.5rem;padding:.55rem .7rem;min-height:2.8rem}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:4px solid #1d6fb8;outline-offset:2px}
+input,select,textarea{width:100%;background:#fff;border:2px solid var(--trunk);border-radius:.8rem;padding:.55rem .7rem;min-height:2.8rem}
 input[type=checkbox],input[type=radio]{width:1.4rem;height:1.4rem;min-height:0;vertical-align:middle;margin:0 .5rem 0 0}
 label{display:block;font-weight:700;margin:.8rem 0 .25rem}
 label.inline{font-weight:400;display:inline-block;margin-right:1.2rem}
-header{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;padding:.6rem .9rem;border-bottom:2px solid var(--ink);background:rgba(255,253,247,.75)}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;padding:.7rem .9rem 1rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='70'%3E%3Crect width='90' height='70' fill='%232f6041'/%3E%3Cg fill='%234a7c4c'%3E%3Cpath d='M8 18q10-14 22-6q-10 14-22 6z'/%3E%3Cpath d='M58 52q4-16 20-16q-4 16-20 16z'/%3E%3C/g%3E%3Cg fill='%2324503a'%3E%3Cpath d='M48 14q12-8 22 2q-12 10-22-2z'/%3E%3Cpath d='M14 56q4-14 18-12q-4 14-18 12z'/%3E%3C/g%3E%3C/svg%3E");border-bottom:6px solid var(--trunk);border-radius:0 0 50% 50%/0 0 14px 14px}
 header .grow{flex:1}
 .group{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
 main{flex:1;position:relative;min-height:0}
 .scroller{position:absolute;inset:0;overflow:auto;cursor:grab;touch-action:pan-x pan-y}
 .scroller.drag{cursor:grabbing;user-select:none}
 .canvas{position:relative;margin:auto}
-.canvas>svg{position:absolute;left:0;top:0;overflow:visible}
-.zoombar{position:absolute;right:1rem;bottom:1rem;display:flex;gap:.4rem;flex-wrap:wrap;justify-content:flex-end;max-width:92%}
-.zoombar button{box-shadow:0 2px 8px rgba(0,0,0,.2)}
-.key{position:absolute;left:1rem;top:1rem;background:var(--card);border:2px solid var(--line);border-radius:.6rem;padding:.5rem .8rem;font-size:.9rem;max-width:16rem}
-.key i{display:inline-block;width:2rem;border-top:5px solid;margin-right:.5rem;vertical-align:middle}
+.canvas>svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.zoombar{position:absolute;z-index:5;right:1rem;bottom:1rem;display:flex;gap:.4rem;flex-wrap:wrap;justify-content:flex-end;max-width:92%}
+.key{position:absolute;z-index:5;left:1rem;top:1rem;background:var(--card);border:3px solid var(--trunk);border-radius:1rem;padding:.5rem .8rem;font-size:.9rem;max-width:16rem}
+.key i{display:inline-block;width:2rem;border-top:6px solid;margin-right:.5rem;vertical-align:middle}
 .key select{margin-top:.4rem}
-.person{position:absolute;display:flex;flex-direction:column;align-items:center;text-align:center;background:none;border:0;padding:0;border-radius:1rem;min-height:0}
-.person:hover .blob{transform:scale(1.05)}
-.blob{width:6.4rem;height:6.4rem;padding:.35rem;border-radius:50%;flex:none;transition:transform .15s}
-.face{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
-.initials{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:2rem;letter-spacing:.03em}
-.hero .initials{font-size:2.8rem}
-.person .label{background:var(--card);border-radius:.6rem;padding:.2rem .5rem;margin-top:.3rem;max-width:100%}
-.person.me .blob{background:var(--ink)!important;color:#fff}
-.name{font-weight:700;font-size:1.15rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
-.rel{font-size:1rem;color:var(--soft);line-height:1.25}
-.genlabel{position:absolute;font-weight:700;font-size:1.3rem}
+.person{position:absolute;display:flex;flex-direction:column;align-items:center;text-align:center;background:none;border:0;padding:0;border-radius:1rem;min-height:0;box-shadow:none;pointer-events:none}
+.person>*{pointer-events:auto}
+.person:active{transform:none}
+.portrait{position:relative;width:9.4rem;height:7.4rem;flex:none;display:flex;justify-content:center;align-items:flex-end;transition:transform .2s}
+.person:hover .portrait{transform:translateY(-4px) rotate(-2deg)}
+.patch{position:absolute;inset:.5rem .5rem .2rem;border-radius:.5rem .9rem .4rem .8rem;transform:rotate(-2deg)}
+.g0{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='70'%3E%3Crect width='90' height='70' fill='%233f6e45'/%3E%3Cg fill='%235d8c52'%3E%3Cpath d='M8 18q10-14 22-6q-10 14-22 6z'/%3E%3Cpath d='M58 52q4-16 20-16q-4 16-20 16z'/%3E%3C/g%3E%3Cg fill='%232f5a3a'%3E%3Cpath d='M48 14q12-8 22 2q-12 10-22-2z'/%3E%3Cpath d='M14 56q4-14 18-12q-4 14-18 12z'/%3E%3C/g%3E%3C/svg%3E")} .g1{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='70'%3E%3Crect width='90' height='70' fill='%236b945a'/%3E%3Cg fill='%238fb372'%3E%3Cpath d='M8 18q10-14 22-6q-10 14-22 6z'/%3E%3Cpath d='M58 52q4-16 20-16q-4 16-20 16z'/%3E%3C/g%3E%3Cg fill='%23537f4a'%3E%3Cpath d='M48 14q12-8 22 2q-12 10-22-2z'/%3E%3Cpath d='M14 56q4-14 18-12q-4 14-18 12z'/%3E%3C/g%3E%3C/svg%3E")} .g2{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='70'%3E%3Crect width='90' height='70' fill='%238fae72'/%3E%3Cg fill='%23abc48a'%3E%3Cpath d='M8 18q10-14 22-6q-10 14-22 6z'/%3E%3Cpath d='M58 52q4-16 20-16q-4 16-20 16z'/%3E%3C/g%3E%3Cg fill='%23759c60'%3E%3Cpath d='M48 14q12-8 22 2q-12 10-22-2z'/%3E%3Cpath d='M14 56q4-14 18-12q-4 14-18 12z'/%3E%3C/g%3E%3C/svg%3E")}
+.portrait>.face{position:relative;width:7.2rem;height:7.6rem;margin-bottom:-.3rem}
+.portrait>img.face{width:6.4rem;height:6.4rem;margin-bottom:.4rem;border-radius:50%;object-fit:cover;border:.3rem solid var(--card)}
+.ribbon{position:relative;z-index:1;margin-top:-.2rem;width:calc(100% - 1.4rem);background:var(--blue);padding:.25rem .3rem .35rem;border-radius:.25rem;transform:rotate(-1.5deg);filter:drop-shadow(0 3px 0 rgba(20,39,31,.18))}
+.person:nth-of-type(even) .ribbon{transform:rotate(1.5deg)}
+.ribbon::before,.ribbon::after{content:"";position:absolute;z-index:-1;top:.55rem;bottom:-.45rem;width:1.5rem;background:var(--coral)}
+.ribbon::before{left:-.7rem;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,40% 50%)}
+.ribbon::after{right:-.7rem;clip-path:polygon(0 0,100% 0,60% 50%,100% 100%,0 100%)}
+.person.me .ribbon{background:var(--sun)}
+.name{font-weight:700;font-size:1.15rem;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.rel{font-size:1rem;line-height:1.25}
 .list{position:absolute;inset:0;overflow:auto;padding:1rem}
 .list input{max-width:30rem;display:block;margin:0 auto 1rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:1rem}
-.grid .person{position:static;background:var(--card);border:2px solid var(--line);padding:.8rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:1.4rem .8rem}
+.grid .person{position:static;cursor:pointer}
 .center{margin:auto;text-align:center;padding:1.5rem;max-width:30rem}
-.panel{background:var(--card);border:2px solid var(--ink);border-radius:1rem;padding:1.4rem;text-align:left}
+.center .title{display:inline-block;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='70'%3E%3Crect width='90' height='70' fill='%232f6041'/%3E%3Cg fill='%234a7c4c'%3E%3Cpath d='M8 18q10-14 22-6q-10 14-22 6z'/%3E%3Cpath d='M58 52q4-16 20-16q-4 16-20 16z'/%3E%3C/g%3E%3Cg fill='%2324503a'%3E%3Cpath d='M48 14q12-8 22 2q-12 10-22-2z'/%3E%3Cpath d='M14 56q4-14 18-12q-4 14-18 12z'/%3E%3C/g%3E%3C/svg%3E");padding:1rem 1.4rem .8rem;border-radius:1.5rem .8rem 1.8rem .9rem;margin:0 0 1rem;white-space:normal}
+.panel{background:var(--card);border:3px solid var(--trunk);border-radius:1.4rem;padding:1.4rem;text-align:left}
 .panel button.primary{width:100%;margin-top:1.2rem}
-dialog{width:min(36rem,96vw);max-height:92dvh;border:2px solid var(--ink);border-radius:1rem;background:var(--card);color:var(--ink);padding:1.3rem;overflow:auto}
-dialog::backdrop{background:rgba(20,18,15,.55)}
+dialog{width:min(36rem,96vw);max-height:92dvh;border:4px solid var(--trunk);border-radius:1.4rem;background:var(--card);color:var(--ink);padding:1.3rem;overflow:auto}
+dialog::backdrop{background:rgba(16,45,33,.6)}
 .close{float:right;margin:0 0 .5rem .8rem}
 .hero{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
-.hero .blob{width:9rem;height:9rem}
+.hero .portrait>.face{margin-bottom:.2rem}
 .row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
 .chip{display:inline-flex;gap:.25rem}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));gap:.8rem}
@@ -68,9 +79,10 @@ dialog::backdrop{background:rgba(20,18,15,.55)}
 .gallery audio{width:100%}
 .gallery button{font-size:.85rem;margin-top:.3rem;width:100%}
 .error{color:var(--danger);font-weight:700}
-#toast{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:.7rem;padding:.8rem 1.2rem;width:max-content;max-width:92vw;margin:0;border:0}
+#toast{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:2rem;padding:.8rem 1.2rem;width:max-content;max-width:92vw;margin:0;border:0}
 #toast.bad{background:var(--danger)}
-@media(max-width:700px){html{font-size:18px} h1{font-size:1.6rem;width:100%} header button{padding:.3rem .6rem} header .grow{display:none} .key{display:none}}
+@media(max-width:700px){html{font-size:18px} header .title{font-size:1.8rem;width:100%} header button{padding:.3rem .65rem} header .grow{display:none} .key{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -86,7 +98,6 @@ dialog::backdrop{background:rgba(20,18,15,.55)}
 const SUPABASE_URL = "https://jtcjeownebksbnyzodsj.supabase.co";
 const SUPABASE_KEY = "sb_publishable_ifA9f-XemyTGNVNcctklCw_IgAJKkZW";
 const BUCKET = "family-media";
-const GEN_COLORS = ["#b3d8d0","#bccdec","#bdaee2","#efbde1","#f4bcae","#fdca7e","#fdea7c","#cbc9c6"];
 
 const $ = s => document.querySelector(s);
 const app = $("#app"), dlg = $("#dlg"), formDlg = $("#form");
@@ -121,14 +132,81 @@ const years = p => p.born && (p.died || p.deceased) ? `${p.born} to ${p.died || 
 const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize);
 function applyTextSize(){ const base = innerWidth <= 700 ? 18 : 20; document.documentElement.style.fontSize = (base + textSize*3) + "px"; }
 
-/* ---------- photo, or initials until there is one ---------- */
+/* ---------- the drawings ---------- */
+const pic = (box, inner, cls, style) => { const d = document.createElement("div");
+  d.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}" class="${cls||""}" style="${style||""}" aria-hidden="true">${inner}</svg>`; return d.firstChild; };
+const title = text => h("h1",{class:"title", "aria-label":text}, [...text].map(c => c === " " ? " " : h("span",{"aria-hidden":"true"}, c)));
+const dot = (x,y,r,fill) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`;
+const shape = (d,fill) => `<path d="${d}" fill="${fill}"/>`;
+const stroke = (d,color,w) => `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+// An original little character for anyone without a photo. Same person, same face, every time.
+function character(p){
+  let n = 7; for (const c of (p ? p.id + p.full_name : "?")) n = (n*31 + c.charCodeAt(0)) >>> 0;
+  const pickOf = (list, shift) => list[(n >>> shift) % list.length];
+  const born = year(p?.born), died = year(p?.died);
+  const age = born === 9999 ? null : (died !== 9999 ? died : new Date().getFullYear()) - born;
+  const old = age !== null && age >= 70, child = age !== null && age < 13;
+  const g = p?.gender;
+  const skin = pickOf(["#f2c49b","#e8ae81","#d99a6c"],3);
+  const hair = old ? pickOf(["#e9e9ec","#c4c6cc"],6) : pickOf(["#2b2327","#3d2a22","#5b3824"],6);
+  const top = pickOf(["#ee7f74","#7fb2e5","#f2b73f","#3f9c8f","#a678b8","#f08b4a"],9);
+  const ink = "#3a2620";
+  const style = child ? (g === "female" ? "pigtails" : "tuft")
+    : g === "female" ? (old ? pickOf(["curls","bun"],12) : pickOf(["long","bun","plait","bob"],12))
+    : g === "male" ? (old ? pickOf(["bald","cap"],12) : pickOf(["swoop","curly","crop"],12))
+    : pickOf(["crop","bob","curly"],12);
+  let back = "", front = "";
+  const parted = shape("M31 56C26 16 94 16 89 56C86 40 74 31 60 31C46 31 34 40 31 56Z", hair);
+  if (style === "long"){ back = shape("M22 62C14 6 106 6 98 62C96 84 108 96 104 112C90 118 82 108 82 96L38 96C38 108 30 118 16 112C12 96 24 84 22 62Z", hair);
+    front = shape("M30 56C24 24 52 14 72 20C86 24 94 38 90 56C80 46 74 34 68 30C58 44 40 46 30 56Z", hair); }
+  if (style === "bun"){ back = dot(60,17,17,hair) + stroke("M50 14q10 -9 20 0","rgba(0,0,0,.18)",3) + shape("M28 60C24 14 96 14 92 60Z", hair); front = parted + dot(74,25,5,"#f2b73f") + dot(74,25,2,"#fff"); }
+  if (style === "plait"){ back = shape("M28 62C22 12 98 12 92 62Z", hair);
+    front = parted + [72,84,96].map((y,i)=>`<ellipse cx="${92+(i%2?3:-1)}" cy="${y}" rx="9" ry="8" fill="${hair}"/>`).join("") + dot(92,106,5,"#ee5f7a") + shape("M87 108l-3 12l9-6l8 5l-4-12z",hair); }
+  if (style === "bob"){ back = shape("M24 86C14 12 106 12 96 86C90 94 80 90 80 80L40 80C40 90 30 94 24 86Z", hair);
+    front = shape("M31 52C30 22 60 16 78 22C90 30 92 40 90 52C72 50 56 40 50 32C48 44 40 50 31 52Z", hair); }
+  if (style === "curls"){ back = [[30,46],[32,30],[44,20],[60,16],[76,20],[88,30],[90,46],[28,62],[92,62]].map(([x,y])=>dot(x,y,13,hair)).join("");
+    front = [[40,33],[52,29],[66,29],[79,34]].map(([x,y])=>dot(x,y,9,hair)).join("") + stroke("M36 30q6 -6 10 0M58 22q7 -5 11 1M76 27q7 -2 8 5","rgba(0,0,0,.2)",2); }
+  if (style === "swoop") front = shape("M31 56C22 30 34 14 56 16C62 6 88 8 92 26C98 34 94 46 89 56C87 42 82 36 74 33C62 42 46 42 36 36C32 42 32 48 31 56Z", hair);
+  if (style === "curly") front = [[33,42],[38,30],[49,23],[62,21],[75,25],[84,34],[88,45]].map(([x,y])=>dot(x,y,10,hair)).join("");
+  if (style === "crop") front = shape("M31 52C26 12 94 12 89 52C82 36 72 33 60 35C48 33 38 36 31 52Z", hair);
+  if (style === "bald") front = shape("M31 62C22 54 24 36 36 34C34 44 34 52 31 62ZM89 62C98 54 96 36 84 34C86 44 86 52 89 62Z", hair) + stroke("M52 30q6 -8 12 -3", hair, 3);
+  if (style === "cap") front = shape("M30 52C28 42 30 38 34 36L86 36C90 38 92 42 90 52C86 44 84 42 80 42L40 42C36 42 34 44 30 52Z", hair) + shape("M26 40C26 14 90 10 94 36C98 40 104 40 106 44C90 46 60 36 26 40Z", "#9a5b33") + stroke("M36 30q22 -12 46 -2","rgba(255,255,255,.3)",3);
+  if (style === "tuft") front = shape("M31 52C28 20 92 20 89 52C78 34 64 40 60 30C54 40 40 34 31 52Z", hair) + stroke("M60 26q-2 -14 12 -14", hair, 6);
+  if (style === "pigtails"){ back = dot(24,58,15,hair) + dot(96,58,15,hair); front = parted + [32,88].map(x=>shape(`M${x} 42l-11 -7v14zM${x} 42l11 -7v14z`,"#ee5f7a") + dot(x,42,4,"#c93c5a")).join(""); }
+  const beard = g === "male" && !child && !old && (n >>> 15) % 4 === 0;
+  const moustache = g === "male" && !child && (old || (n >>> 15) % 4 === 1);
+  const glasses = !child && (old ? (n >>> 18) % 3 > 0 : (n >>> 18) % 7 === 0);
+  return back
+    + shape("M16 130C18 104 36 96 60 96C84 96 102 104 104 130Z", top)
+    + shape("M50 80h20v20q-10 9 -20 0z", skin) + stroke("M48 100q12 11 24 0","rgba(255,255,255,.75)",4)
+    + dot(31,63,7,skin) + dot(89,63,7,skin) + (g === "female" && !child ? dot(30,72,3.5,"#f2b73f") + dot(90,72,3.5,"#f2b73f") : "")
+    + shape("M31 52C31 20 89 20 89 52V66C89 85 75 95 60 95C45 95 31 85 31 66Z", skin)
+    + (beard ? shape("M31 62C32 108 88 108 89 62C84 76 76 70 60 73C44 70 36 76 31 62Z", hair) : "")
+    + front
+    + stroke("M41 52q7 -5 13 -1M66 51q7 -4 13 1", old ? "#8d8f96" : ink, 3)
+    + stroke("M42 61q6 6 12 0M66 61q6 6 12 0", ink, 3) + stroke("M43 63l-3 2M77 63l3 2", ink, 2)
+    + (glasses ? stroke("M37 62a11 10 0 1 0 22 0a11 10 0 1 0 -22 0M61 62a11 10 0 1 0 22 0a11 10 0 1 0 -22 0M59 60q1 -3 2 0", "#5a6b8c", 2.5) : "")
+    + `<g opacity=".55">${dot(41,73,6,"#ef6f6c")}${dot(79,73,6,"#ef6f6c")}</g>`
+    + stroke("M61 62q-1 9 3 11q-2 3 -6 2", "#b9734f", 2.5)
+    + shape("M51 80q9 11 18 0q-9 3 -18 0z", "#a8363f") + stroke("M51 80q9 11 18 0q-9 3 -18 0z", "#a8363f", 2)
+    + (moustache ? shape("M60 77c-5 -5 -17 -3 -18 6c7 3 14 1 18 -3c4 4 11 6 18 3c-1 -9 -13 -11 -18 -6z", hair) : "");
+}
 function face(p){
   const url = p && urls.get(p.photo_path);
-  if (url) return h("img",{class:"face", src:url, alt:""});
-  const words = p ? p.full_name.trim().split(/\s+/) : [];
-  const letters = [words[0], words.length > 1 ? words.at(-1) : ""].map(w => [...(w||"")][0] || "").join("").toUpperCase();
-  return h("span",{class:"face initials", "aria-hidden":"true"}, letters);
+  return url ? h("img",{class:"face", src:url, alt:""}) : pic("8 0 104 122", character(p), "face");
 }
+const portrait = (p, gen) => h("div",{class:"portrait"}, h("div",{class:`patch g${gen%3}`}), face(p));
+
+// Little things that live around the tree
+const leaf = (x,y,angle,size,fill) => `<path transform="translate(${x} ${y}) rotate(${angle}) scale(${size})" d="M0 0Q9 -11 22 0Q9 11 0 0Z" fill="${fill}"/>`;
+const PROPS = {
+  coffee: stroke("M34 22q-8 -8 0 -15M48 22q-8 -8 0 -15","#9db2a4",3) + shape("M24 30h36l-5 34h-26z","#c9d2d8") + shape("M22 28h40v7h-40z","#e6ecef") + shape("M28 30h28v4h-28z","#8a5530") + shape("M10 62h64l-9 16h-46z","#aab5bd") + shape("M8 60h68v6h-68z","#dfe6ea") + stroke("M34 40l2 18","#fff",3),
+  mango: shape("M20 78C0 70 6 40 30 34C52 30 56 62 40 74C34 80 26 80 20 78Z","#f5a623") + shape("M52 80C36 66 48 42 68 44C86 48 84 72 70 80C62 85 56 83 52 80Z","#ffc53d") + stroke("M31 34q0 -10 8 -16M68 44q-1 -8 -8 -12","#7a5230",4) + leaf(38,20,-25,1.1,"#3f7d46") + stroke("M16 62q0 -14 11 -20","#ffe08a",4),
+  bird: shape("M14 46C16 20 56 16 62 42L80 36L66 54C62 74 22 76 14 46Z","#5b9bd5") + shape("M30 48q14 18 28 0q-12 -10 -28 0z","#aecbf0") + shape("M16 40l-12 5l12 6z","#f2a33a") + stroke("M24 40q4 4 8 0","#17271f",3) + stroke("M36 68v12M50 66v12","#f2a33a",3),
+  marigold: stroke("M40 50q4 18 -2 34","#3f7d46",5) + leaf(40,72,-30,1.2,"#4f8a4c") + [0,45,90,135,180,225,270,315].map(a=>dot(40+17*Math.cos(a*Math.PI/180), 34+17*Math.sin(a*Math.PI/180), 11, "#f29a1f")).join("") + dot(40,34,17,"#ffbe2e") + dot(40,34,7,"#e8821a"),
+};
+const prop = (name, x, y, w) => pic("0 0 86 86", PROPS[name], "", `position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${w}px;pointer-events:none`);
 
 /* ---------- how is X related to me ---------- */
 function ancestors(id){
@@ -225,7 +303,7 @@ function layoutUnits(){
 
 /* ---------- tree view ---------- */
 function drawTree(canvas){
-  const f = rem(), W = f*10.5, H = f*13.6, PAIR = f*1.6, GAP = f*2.6, ROW = H + f*3.4, PAD = f*2;
+  const f = rem(), W = f*11, H = f*15.4, PAIR = f*1.4, GAP = f*2.4, ROW = H + f*3.4, PAD = f*4;
   const {units, unitOf} = layoutUnits();
   const layers = []; const seen = new Set();
   const visit = u => { if (seen.has(u)) return; seen.add(u); (layers[u.gen] ||= []).push(u); [...u.down].forEach(visit); };
@@ -275,15 +353,26 @@ function drawTree(canvas){
 
   const left = Math.min(...units.map(u=>u.x-width(u)/2)), right = Math.max(...units.map(u=>u.x+width(u)/2));
   units.forEach(u => u.x += PAD - left);
-  const LABEL = f*6, totalW = right-left + PAD*2 + LABEL, totalH = layers.length*ROW + PAD + f*4;
-  const top = gen => PAD + gen*ROW;
-  const lines = svg("svg",{width:totalW, height:totalH});
-  const path = (d, color, w) => lines.append(svg("path",{d, fill:"none", stroke:color, "stroke-width":w, "stroke-linejoin":"round"}));
+  const GROUND = f*7.5, totalW = right-left + PAD*2, totalH = PAD/2 + layers.length*ROW + GROUND;
+  const top = gen => PAD/2 + (layers.length-1-gen)*ROW;   // oldest at the bottom, like a real tree
+  const floor = top(0) + H + GROUND - f*3;
 
-  layers.forEach((l,g) => {
-    if (g) path(`M0 ${top(g)-f*1.2}H${totalW}`, "#cfc6b2", 2), lines.lastChild.setAttribute("stroke-dasharray","8 8");
-    canvas.append(h("div",{class:"genlabel", style:`right:${f}px;top:${top(g)}px`}, ord(g+1), h("div",{class:"rel"},"generation")));
-  });
+  let wood = "", greenery = "", hearts = "";
+  const BARK = "#14503f", GREENS = ["#4f8a4c","#7fa862","#2f6b47"];
+  let seed = 0;
+  function branch(points, lineage){
+    const d = "M" + points.map(p=>p.join(" ")).join("L");
+    wood += stroke(d, BARK, lineage ? f*.85 : f*.45);
+    if (lineage) wood += stroke(d, "#ffd766", f*.22);
+    for (let i=1;i<points.length;i++){
+      const [x1,y1] = points[i-1], [x2,y2] = points[i], length = Math.hypot(x2-x1,y2-y1);
+      const along = Math.atan2(y2-y1,x2-x1)*180/Math.PI;
+      for (let t=f*1.3; t<length-f*.5; t+=f*2.3){
+        seed++; const side = seed%2 ? 1 : -1, x = x1+(x2-x1)*t/length, y = y1+(y2-y1)*t/length;
+        greenery += leaf(x, y, along + side*55, f/24, GREENS[seed%3]);
+      }
+    }
+  }
 
   const line = meId ? ancestors(meId) : new Map();
   const families = new Map();
@@ -300,21 +389,37 @@ function drawTree(canvas){
     const row = (lanes[fm.gen] ||= []);
     let i = row.findIndex(end => end < fm.lo - 10); if (i < 0) i = row.length; row[i] = fm.hi; fm.lane = i;
   }
-  const photoMid = f*3.2;
+  const photoMid = f*4.4;
+  const coupled = ids => ids.length === 2 && unitOf.get(ids[0]) === unitOf.get(ids[1]) && Math.abs(unitOf.get(ids[0]).members.indexOf(ids[0]) - unitOf.get(ids[0]).members.indexOf(ids[1])) === 1;
   for (const fm of fams){
-    const u = unitOf.get(fm.ps[0]);
-    const couple = fm.ps.length === 2 && u === unitOf.get(fm.ps[1]) && Math.abs(u.members.indexOf(fm.ps[0]) - u.members.indexOf(fm.ps[1])) === 1;
-    const starts = couple ? [[fm.ax, top(fm.gen)+photoMid]] : fm.ps.map(p => [px(p), top(unitOf.get(p).gen)+f*6]);
-    const bus = top(fm.gen) + H + f*.4 + (fm.lane % 4)*f*.6;
-    for (const c of fm.children){
-      const own = line.has(c);
-      for (const [sx,sy] of starts) path(`M${sx} ${sy}V${bus}H${px(c)}V${top(unitOf.get(c).gen)}`, "#14120f", own ? 7 : 2.5);
-    }
+    const starts = coupled(fm.ps) ? [[fm.ax, top(fm.gen)+photoMid]] : fm.ps.map(p => [px(p), top(unitOf.get(p).gen)+f*5]);
+    const bus = top(fm.gen) - f*.9 - (fm.lane % 4)*f*.7;
+    for (const c of fm.children)
+      for (const [sx,sy] of starts) branch([[sx,sy],[sx,bus],[px(c),bus],[px(c),top(unitOf.get(c).gen)+f*9]], line.has(c));
   }
   for (const u of units) for (let i=1;i<u.members.length;i++)
-    if (get(mates,u.members[i-1]).includes(u.members[i])) path(`M${px(u.members[i-1])+f*3} ${top(u.gen)+photoMid}H${px(u.members[i])-f*3}`, "#c4386b", 6);
+    if (get(mates,u.members[i-1]).includes(u.members[i])){
+      const a = px(u.members[i-1]), b = px(u.members[i]), y = top(u.gen)+photoMid;
+      wood += stroke(`M${a+f*3} ${y}H${b-f*3}`, "#ee7f74", f*.3);
+      hearts += `<path transform="translate(${(a+b)/2} ${y}) scale(${f/20})" d="M0 12C-22 -4 -12 -19 0 -7C12 -19 22 -4 0 12Z" fill="#ee5f66" stroke="#fffdf4" stroke-width="3"/>`;
+    }
 
-  canvas.prepend(lines);
+  // the trunk grows out of the biggest family among the oldest generation
+  const roots = fams.filter(fm => fm.ps.every(p => !get(parents,p).length)).sort((a,b) => a.gen-b.gen || b.children.length-a.children.length);
+  const tx = roots.length ? roots[0].ax : mean((layers[0]||[]).map(u=>u.x));
+  const base = top(0)+f*7;
+  const trunk = shape(`M${tx-f*1.2} ${base}L${tx+f*1.2} ${base}C${tx+f} ${floor-f*3} ${tx+f*1.6} ${floor-f} ${tx+f*4} ${floor}L${tx-f*4} ${floor}C${tx-f*1.6} ${floor-f} ${tx-f} ${floor-f*3} ${tx-f*1.2} ${base}Z`, BARK)
+    + stroke(`M${tx-f*.4} ${floor-f*.6}q${-f*.2} ${-f*2} ${f*.1} ${-f*3.5}M${tx+f*.6} ${floor-f*.4}v${-f*2}`, "rgba(255,255,255,.16)", f*.18);
+  let grass = stroke(`M${f} ${floor}H${totalW-f}`, "#7fa862", f*.3);
+  for (let x=f*2, i=0; x<totalW-f; x+=f*2.7, i++)
+    grass += stroke(`M${x} ${floor}q${-f*.2} ${-f*.7} ${-f*.6} ${-f*.9}M${x} ${floor}v${-f*(.9+(i%3)*.3)}M${x} ${floor}q${f*.2} ${-f*.7} ${f*.6} ${-f*.8}`, GREENS[i%3], f*.16);
+
+  canvas.append(pic(`0 0 ${totalW} ${totalH}`, grass + trunk + wood + greenery + hearts, "", `width:${totalW}px;height:${totalH}px`));
+  const since = Math.min(...[...people.values()].map(p=>year(p.born)));
+  canvas.append(h("div",{style:`position:absolute;left:${tx}px;top:${floor+f*.3}px;transform:translateX(-50%) rotate(-2deg);background:#c99f62;border:3px solid #7a5530;border-radius:.4rem;padding:.2rem 1.2rem;font-weight:700;white-space:nowrap;box-shadow:0 4px 0 rgba(20,39,31,.2)`},
+    since < 9999 ? `♥ Our roots, since ${since} ♥` : "♥ Our roots ♥"));
+  canvas.append(prop("coffee", tx-f*11, floor-f*3.9, f*4.4), prop("mango", tx-f*15.5, floor-f*3.6, f*4), prop("marigold", tx+f*6.5, floor-f*3.8, f*4), prop("marigold", tx+f*9.3, floor-f*3, f*3.1), prop("bird", tx+f*12.5, floor-f*3.4, f*3.6));
+
   const at = new Map();
   for (const u of units) for (const id of u.members){
     const x = px(id), y = top(u.gen); at.set(id,[x,y+H/2]);
@@ -325,8 +430,8 @@ function drawTree(canvas){
 function card(id, gen, style){
   const p = people.get(id), rel = relation(meId, id);
   return h("button",{class:"person"+(id===meId?" me":""), style, onclick:()=>openPerson(id), "aria-label":`${p.full_name}. ${rel}`},
-    h("div",{class:"blob", style:`background:${GEN_COLORS[gen % GEN_COLORS.length]}`}, face(p)),
-    h("div",{class:"label"},
+    portrait(p, gen),
+    h("div",{class:"ribbon"},
       h("div",{class:"name"}, p.full_name),
       (rel || p.called) && h("div",{class:"rel"}, [p.called, rel].filter(Boolean).join(" · ")),
       years(p) && h("div",{class:"rel"}, years(p))));
@@ -380,16 +485,16 @@ function drawCircle(canvas){
       const r0 = radius[n.depth], r1 = radius[k.depth], mid = r0 + (r1-r0)*.6;
       const [x0,y0] = pt(r0,n.a), [x1,y1] = pt(mid, n.depth ? n.a : k.a), [x2,y2] = pt(mid,k.a), [x3,y3] = pt(r1,k.a);
       const arc = n.depth ? `A${mid} ${mid} 0 ${Math.abs(k.a-n.a)>Math.PI?1:0} ${k.a>n.a?1:0} ${x2} ${y2}` : "";
-      lines.append(svg("path",{d:`M${x0} ${y0}L${x1} ${y1}${arc}L${x3} ${y3}`, fill:"none", stroke:"#1d7ea3", "stroke-width":4}));
+      lines.append(svg("path",{d:`M${x0} ${y0}L${x1} ${y1}${arc}L${x3} ${y3}`, fill:"none", stroke:"#14503f", "stroke-width":7, "stroke-linejoin":"round"}));
       links(k);
     }
   })(root);
   canvas.append(lines);
   rings.forEach(ring => ring.forEach(n => {
     const [x,y] = pt(radius[n.depth], n.a);
-    const name = (id, partner) => h("button",{style:`display:block;width:100%;border:0;border-radius:0;background:${partner?"#fbe3ec":id===meId?"#14120f":"none"};color:${!partner&&id===meId?"#fff":"inherit"};min-height:0;padding:.15rem .3rem`, onclick:()=>openPerson(id)},
+    const name = (id, partner) => h("button",{style:`display:block;width:100%;border:0;border-radius:0;background:${partner?"#fbd5cf":id===meId?"#ffd766":"#aecbf0"};color:inherit;min-height:0;box-shadow:none;padding:.15rem .3rem`, onclick:()=>openPerson(id)},
       h("div",{class:"name", style:partner?"font-weight:400;font-size:1rem":""}, (partner?"♥ ":"") + people.get(id).full_name));
-    canvas.append(h("div",{style:`position:absolute;left:${x-W/2}px;top:${y}px;transform:translateY(-50%);width:${W}px;background:#fffdf7;border:3px solid ${GEN_COLORS[n.depth%GEN_COLORS.length]};border-radius:.6rem;overflow:hidden;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.12)`},
+    canvas.append(h("div",{style:`position:absolute;left:${x-W/2}px;top:${y}px;transform:translateY(-50%);width:${W}px;background:#fffdf4;border:4px solid ${["#3f6e45","#6b945a","#8fae72"][n.depth%3]};border-radius:1rem;overflow:hidden;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.12)`},
       name(n.id), n.partners.map(m=>name(m,true))));
     [n.id,...n.partners].forEach(id=>at.set(id,[x,y]));
   }));
@@ -404,7 +509,7 @@ function render(){
   const main = h("main",{});
   app.replaceChildren(
     h("header",{},
-      h("h1",{},"Our Family Tree"),
+      title("Our Family Tree"),
       h("div",{class:"group"}, tab("tree","Tree"), tab("circle","Circle"), tab("list","Everyone")),
       h("span",{class:"grow"}),
       canEdit() && h("button",{class:"primary", onclick:()=>personForm({})}, "+ Add person"),
@@ -439,7 +544,7 @@ function render(){
   canvas.style.width = dim.w+"px"; canvas.style.height = dim.h+"px";
   if (zoom[v] == null) zoom[v] = Math.max(.75, Math.min(1, scroller.clientWidth/dim.w, scroller.clientHeight/dim.h));
   canvas.style.zoom = zoom[v];
-  const centre = id => { const p = dim.at.get(id); const [x,y] = p || [dim.w/2, 0];
+  const centre = id => { const p = dim.at.get(id); const [x,y] = p || [dim.w/2, dim.h];
     scroller.scrollLeft = x*zoom[v] - scroller.clientWidth/2; scroller.scrollTop = y*zoom[v] - scroller.clientHeight/2; };
   if (scrollPos[v]) [scroller.scrollLeft, scroller.scrollTop] = scrollPos[v];
   else if (v === "circle") centre(rootId); else centre(meId);
@@ -452,8 +557,8 @@ function render(){
     h("button",{onclick:()=>{ zoomTo(Math.min(scroller.clientWidth/dim.w, scroller.clientHeight/dim.h)); }},"Show all"),
     meId && h("button",{onclick:()=>{ zoomTo(1); centre(meId); }},"Find me")));
   if (v === "circle") main.append(h("div",{class:"key"},
-    h("div",{}, h("i",{style:"border-color:#1d7ea3"}), "Children"),
-    h("div",{}, h("i",{style:"border-color:#eda6bf"}), "♥ Partner"),
+    h("div",{}, h("i",{style:"border-color:#14503f"}), "Children"),
+    h("div",{}, h("i",{style:"border-color:#ee7f74"}), "♥ Partner"),
     h("label",{for:"root"},"Start from"),
     h("select",{id:"root", onchange:e=>{ rootId=e.target.value; delete scrollPos.circle; zoom.circle=null; render(); }},
       [...people.keys()].filter(id=>get(kids,id).length || id===rootId).sort(byAge).map(id=>h("option",{value:id, selected:id===rootId}, people.get(id).full_name)))));
@@ -482,7 +587,7 @@ function openPerson(id){
 
   dlg.replaceChildren(...[
     closeBtn(dlg),
-    h("div",{class:"hero"}, h("div",{class:"blob", style:"background:#fdca7e"}, face(p)),
+    h("div",{class:"hero"}, portrait(p, 1),
       h("div",{}, h("h2",{}, p.full_name),
         [p.called && `Called “${p.called}”`, relation(meId,id), years(p), p.place].filter(Boolean).map(t=>h("div",{},t)))),
     p.notes && h("p",{style:"white-space:pre-wrap"}, p.notes),
@@ -648,36 +753,52 @@ async function openAccess(){
         await must(db.from("family_access").upsert({email:mail.value.trim().toLowerCase(), role:kind.value})); await openAccess(); })},
       h("h3",{},"Add a family member’s email"), h("label",{for:"invite"},"Email"), mail, h("label",{for:"kind"},"What can they do?"), kind,
       h("button",{class:"primary", type:"submit", style:"margin-top:1rem"},"Add to list")),
-    h("p",{}, googleOn ? "They can then sign in with Continue with Google, using that same email."
-      : "They also need a password. In Supabase, open Authentication → Users → Add user, use the same email, and tick Auto Confirm User."));
+    h("p",{}, "They can then sign up, or use Continue with Google, with that same email."));
   if (!dlg.open) dlg.showModal();
 }
 
 /* ---------- sign in ---------- */
-function screen(...children){ dlg.close(); formDlg.close(); app.replaceChildren(h("main",{style:"display:flex;overflow:auto"}, h("div",{class:"center"}, h("h1",{style:"margin:0 0 1rem"},"Our Family Tree"), h("div",{class:"panel"}, children)))); }
+function screen(...children){ dlg.close(); formDlg.close(); app.replaceChildren(h("main",{style:"display:flex;overflow:auto"}, h("div",{class:"center"}, title("Our Family Tree"), h("div",{class:"panel"}, children.filter(Boolean))))); }
 // Show "Continue with Google" only once Google is switched on in Supabase.
-let googleOn = false;
+let googleOn = false, signupOn = false;
 const googleCheck = fetch(`${SUPABASE_URL}/auth/v1/settings`, {headers:{apikey:SUPABASE_KEY}})
-  .then(r => r.json()).then(s => { googleOn = !!s.external?.google; }).catch(()=>{});
+  .then(r => r.json()).then(s => { googleOn = !!s.external?.google;
+    signupOn = s.external?.email === true && s.disable_signup === false && s.mailer_autoconfirm === false; }).catch(()=>{});
 const authError = new URLSearchParams(location.hash.slice(1) || location.search).get("error_description");
 
-function login(){
+function login(signup){
   const err = h("p",{class:"error", role:"alert"}, authError);
-  const google = h("div",{});
-  googleCheck.then(() => { if (googleOn) google.append(
-    h("button",{class:"primary", type:"button", style:"margin:0", onclick: async () => {
-      const {error} = await db.auth.signInWithOAuth({provider:"google",
-        options:{redirectTo: location.origin + location.pathname, queryParams:{prompt:"select_account"}}});
-      if (error) err.textContent = error.message; }}, "Continue with Google"),
-    h("p",{style:"text-align:center;margin:1rem 0 0"}, "or use a password")); });
-  const pw = h("input",{type:"password", id:"pw", autocomplete:"current-password", required:true});
+  const google = h("div",{}), swap = h("div",{});
+  const pw = h("input",{type:"password", id:"pw", autocomplete:signup ? "new-password" : "current-password", minlength:signup ? 8 : null, required:true});
   const mail = h("input",{type:"email", id:"email", autocomplete:"username", required:true});
-  screen(google, h("form",{onsubmit: async e => { e.preventDefault(); err.textContent = "";
-      const {error} = await db.auth.signInWithPassword({email:mail.value.trim(), password:pw.value});
-      if (error) err.textContent = error.message === "Invalid login credentials" ? "That email or password is not right." : error.message; }},
-    h("label",{for:"email"},"Your email"), mail, h("label",{for:"pw"},"Password"), pw,
+  const go = h("button",{class:"primary", type:"submit"}, signup ? "Sign up" : "Sign in");
+  googleCheck.then(() => {
+    if (googleOn) google.append(
+      h("button",{class:"primary", type:"button", style:"margin:0", onclick: async () => {
+        const {error} = await db.auth.signInWithOAuth({provider:"google",
+          options:{redirectTo: location.origin + location.pathname, queryParams:{prompt:"select_account"}}});
+        if (error) err.textContent = error.message; }}, signup ? "Sign up with Google" : "Continue with Google"),
+      h("p",{style:"text-align:center;margin:1rem 0 0"}, signup ? "or choose a password" : "or use a password"));
+    if (signupOn || signup) swap.append(h("button",{type:"button", style:"width:100%;margin-top:.8rem", onclick:()=>login(!signup)},
+      signup ? "I already have an account" : "New here? Sign up"));
+  });
+  screen(signup && h("h2",{},"Create your account"), google, h("form",{onsubmit: async e => { e.preventDefault(); err.textContent = ""; go.disabled = true;
+      const creds = {email:mail.value.trim(), password:pw.value};
+      const {data, error} = signup
+        ? await db.auth.signUp({...creds, options:{emailRedirectTo: location.origin + location.pathname}})
+        : await db.auth.signInWithPassword(creds);
+      go.disabled = false;
+      if (error) err.textContent =
+        error.code === "email_address_not_authorized" || error.code === "over_email_send_rate_limit"
+          ? "We could not send the confirmation email. Please use the Google button instead, or ask the owner of this tree for help."
+          : error.message === "Invalid login credentials" ? "That email or password is not right." : error.message;
+      else if (signup && !data.session) screen(h("h2",{},"Check your email"),
+        h("p",{},`We sent a link to ${creds.email}. Tap it to finish signing up. If nothing arrives, you may already have an account.`),
+        h("button",{class:"primary", onclick:()=>login(false)},"Back to sign in"));
+    }},
+    h("label",{for:"email"},"Your email"), mail, h("label",{for:"pw"}, signup ? "Choose a password (8 or more characters)" : "Password"), pw,
     h("label",{class:"inline", style:"margin-top:.8rem"}, h("input",{type:"checkbox", onchange:e=>pw.type=e.target.checked?"text":"password"}), "Show password"),
-    err, h("button",{class:"primary", type:"submit"},"Sign in")));
+    err, go), swap);
 }
 const problem = (title, text) => screen(h("h2",{},title), h("p",{},text),
   h("button",{class:"primary", onclick:()=>location.reload()},"Try again"),
@@ -685,7 +806,7 @@ const problem = (title, text) => screen(h("h2",{},title), h("p",{},text),
 
 let current = null;
 async function enter(session){
-  if (!session){ current = null; login(); return; }
+  if (!session){ current = null; login(false); return; }
   if (session.user.id === current) return;   // token refresh, nothing to redraw
   current = session.user.id; email = session.user.email.toLowerCase();
   screen(h("p",{},"Opening your family tree…"));
