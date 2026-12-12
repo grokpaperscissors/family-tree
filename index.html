@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Our Family Tree</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#14503f">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Luckiest+Guy&display=swap" rel="stylesheet">
 <style>
@@ -881,6 +885,7 @@ async function enter(session){
 }
 
 applyTextSize();
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 if (!window.supabase) problem("No connection", "Check your internet and try again.");
 else {
   db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
