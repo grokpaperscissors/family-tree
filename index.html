@@ -63,13 +63,16 @@ main{flex:1;position:relative;min-height:0}
 .scroller.drag{cursor:grabbing;user-select:none}
 .canvas{position:relative;margin:auto}
 .canvas>svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
-.zoombar{position:absolute;z-index:5;right:1rem;bottom:1rem;display:flex;gap:.4rem;flex-wrap:wrap;justify-content:flex-end;max-width:92%}
 .key{position:absolute;z-index:5;left:1rem;top:1rem;background:var(--card);border:3px solid var(--trunk);border-radius:1rem;padding:.5rem .8rem;font-size:.9rem;max-width:16rem}
 .key i{display:inline-block;width:2rem;border-top:6px solid;margin-right:.5rem;vertical-align:middle}
 .key select{margin-top:.4rem}
 .person{position:absolute;display:flex;flex-direction:column;align-items:center;text-align:center;background:none;border:0;padding:0;border-radius:1rem;min-height:0;box-shadow:none;pointer-events:none}
 .person>*{pointer-events:auto}
 .person:active{transform:none}
+.portrait.round{align-items:flex-end}
+.disc2{flex:none;border-radius:50%;overflow:hidden;border:.28rem solid var(--card);box-shadow:0 3px 0 rgba(20,39,31,.25),0 0 0 .12rem var(--trunk);margin-bottom:.2rem}
+.person.me .disc2{border-color:#ffd766}
+.disc2>.face{display:block;width:100%;height:100%;margin:0;border:0;border-radius:0;object-fit:cover}
 .portrait{position:relative;width:9.4rem;height:7.4rem;flex:none;display:flex;justify-content:center;align-items:flex-end;transition:transform .2s}
 .person:hover .portrait{transform:translateY(-4px) rotate(-2deg)}
 .person{transition:filter .25s}
@@ -169,7 +172,7 @@ const store = {get(k){try{return localStorage.getItem(k)}catch{return null}}, se
 let db, role = null, email = "", view = store.get("view") || "tree", meId = store.get("me"), rootId = null, search = "";
 let people = new Map(), parents = new Map(), kids = new Map(), mates = new Map(), media = [], urls = new Map();
 const zoom = {tree:1, circle:null}, scrollPos = {};
-let textSize = +store.get("textSize") || 0;
+let textSize = 0;
 
 /* ---------- small helpers ---------- */
 function h(tag, attrs, ...children){
@@ -541,6 +544,11 @@ function drawTree(canvas){
   const topY = []; { let y = PAD/2; for (let g=layers.length-1; g>=0; g--){ topY[g] = y; y += H + (g ? gapAbove(g-1) : 0); } }   // oldest at the bottom, like a real tree
   const floor = topY[0] + H + GROUND - f*3, totalH = topY[0] + H + GROUND;
   const photoMid = f*4.4;
+  // the more generations come after someone, the bigger their circle
+  const below = new Map(), gensBelow = id => { if (!below.has(id)){ below.set(id,0); below.set(id, get(kids,id).reduce((m,c) => Math.max(m, 1 + gensBelow(c)), 0)); } return below.get(id); };
+  const maxBelow = Math.max(0, ...[...people.keys()].map(gensBelow));
+  const diam = id => f*(maxBelow ? 4.4 + 2.8*gensBelow(id)/maxBelow : 7.2);
+  const circTop = id => f*7.2 - diam(id);       // where the circle starts, measured from the top of the card
 
   // ----- colours: every family line has one, and a child gets a blend of its parents'
   const mixes = new Map();
@@ -579,7 +587,7 @@ function drawTree(canvas){
     const mine = fm.children.some(c => line.has(c)), parts = [];
     const endY = d => topY[unitOf.get(d.c).gen] + f*9;
     for (const s of fm.stems){
-      const y0 = fm.pair ? topY[fm.gen] + photoMid : topY[s.gen] + f*.6;
+      const y0 = fm.pair ? topY[fm.gen] + photoMid : topY[s.gen] + circTop(s.p) + f*.5;
       const paint = fm.pair || !s.p ? col : grad(s.x, y0, s.x, busY, lineCol(personHue(s.p)), col);
       if (!bus){
         for (const d of fm.drops){ const y1 = endY(d), m = (y0+y1)/2;
@@ -608,7 +616,9 @@ function drawTree(canvas){
   for (const u of units) for (let i=1;i<u.members.length;i++)
     if (get(mates,u.members[i-1]).includes(u.members[i])){
       const [A,B] = [u.members[i-1], u.members[i]], a = px(A), b = px(B), y = topY[u.gen]+photoMid;
-      hearts += stroke(`M${a+f*3} ${y}H${b-f*3}`, grad(a+f*3,y,b-f*3,y,lineCol(personHue(A)),lineCol(personHue(B))), f*.36);
+      const reach = id => { const r = diam(id)/2, dy = photoMid - (f*7.2 - r); return Math.max(f*1.2, Math.sqrt(Math.max(0, r*r - dy*dy)) - f*.3); };
+      const x1 = a + reach(A), x2 = b - reach(B);
+      hearts += stroke(`M${x1} ${y}H${x2}`, grad(x1,y,x2,y,lineCol(personHue(A)),lineCol(personHue(B))), f*.36);
       hearts += `<path transform="translate(${(a+b)/2} ${y}) scale(${f/20})" d="M0 12C-22 -4 -12 -19 0 -7C12 -19 22 -4 0 12Z" fill="#ee5f66" stroke="#fffdf4" stroke-width="3"/>`;
     }
 
@@ -662,14 +672,19 @@ function drawTree(canvas){
   const at = new Map();
   for (const u of units) for (const id of u.members){
     const x = px(id), y = topY[u.gen]; at.set(id,[x,y+H/2]);
-    canvas.append(card(id, u.gen, `left:${x-W/2}px;top:${y}px;width:${W}px;height:${H}px`));
+    canvas.append(card(id, u.gen, `left:${x-W/2}px;top:${y}px;width:${W}px;height:${H}px`, diam(id)));
   }
   return {w:Math.max(totalW, last_.x+f*16.5), h:totalH+f*(2.6*Math.max(0,tagEnds.length-1)), at};
 }
-function card(id, gen, style){
+// a round picture; d is its width in pixels
+const roundPortrait = (p, gen, d) => {
+  const fc = face(p); if (fc.tagName.toLowerCase() === "svg") fc.setAttribute("preserveAspectRatio","xMidYMin slice");
+  return h("div",{class:"portrait round"}, h("div",{class:`disc2 g${gen%3}`, style:`width:${d}px;height:${d}px`}, fc));
+};
+function card(id, gen, style, diameter){
   const p = people.get(id), rel = relation(meId, id);
   return h("button",{class:"person"+(id===meId?" me":""), style, "data-id":id, onclick:()=>openPerson(id), "aria-label":`${p.full_name}. ${rel}`},
-    portrait(p, gen),
+    diameter ? roundPortrait(p, gen, diameter) : portrait(p, gen),
     h("div",{class:"ribbon"},
       h("div",{class:"name"}, p.full_name),
       (rel || p.called) && h("div",{class:"rel"}, [p.called, rel].filter(Boolean).join(" · ")),
@@ -752,7 +767,7 @@ function drawCircle(canvas){
 
 /* ---------- screens ---------- */
 /* drop-down menus: the view switcher and the "more" menu */
-let openMenu = null;
+let openMenu = null, viewTools = null;
 function closeMenu(refocus){
   if (!openMenu) return;
   const {btn, pop} = openMenu; openMenu = null; pop.remove(); btn.setAttribute("aria-expanded","false"); if (refocus) btn.focus();
@@ -776,9 +791,8 @@ function dropdown(btn, items, align){
 addEventListener("pointerdown", e => { if (openMenu && !openMenu.pop.contains(e.target) && !openMenu.btn.contains(e.target)) closeMenu(); });
 
 function render(){
-  openMenu = null;
+  openMenu = null; viewTools = null;
   const old = $(".scroller"); if (old) scrollPos[old.dataset.view] = [old.scrollLeft, old.scrollTop];
-  const size = d => () => { textSize = Math.max(-1, Math.min(3, textSize+d)); store.set("textSize", textSize); applyTextSize(); delete scrollPos.tree; delete scrollPos.circle; render(); };
   const VIEWS = {tree:["🌳","Tree"], circle:["◎","Circle"], list:["👥","Everyone"]};
   const viewBtn = h("button",{class:"viewbtn"}, h("span",{class:"mico","aria-hidden":"true"}, VIEWS[view][0]), VIEWS[view][1], h("span",{class:"caret","aria-hidden":"true"}, "▾"));
   const dots = pic("0 0 24 24", '<circle cx="5" cy="12" r="2.3" fill="currentColor"/><circle cx="12" cy="12" r="2.3" fill="currentColor"/><circle cx="19" cy="12" r="2.3" fill="currentColor"/>', "");
@@ -789,13 +803,15 @@ function render(){
       title("Our Family Tree"),
       dropdown(viewBtn, Object.entries(VIEWS).map(([id,[icon,label]]) => ({icon, label, checked:view===id, run:()=>{ view=id; store.set("view",id); render(); }})), "left"),
       h("span",{class:"grow"}),
-      canEdit() && h("button",{class:"primary", onclick:()=>personForm({})}, "+ Add person"),
       dropdown(meatball, [
-        {icon:"A+", label:"Bigger text", disabled:textSize >= 3, run:size(1)},
-        {icon:"A−", label:"Smaller text", disabled:textSize <= -1, run:size(-1)},
-        document.fullscreenEnabled && {divider:true},
+        ...(view === "list" ? [] : [
+          {icon:"＋", label:"Zoom in", run:()=>viewTools?.zoomTo(viewTools.zoom()*1.25)},
+          {icon:"－", label:"Zoom out", run:()=>viewTools?.zoomTo(viewTools.zoom()/1.25)},
+          {icon:"⤢", label:"Fit everyone on screen", run:()=>viewTools?.fit()},
+          meId && {icon:"📍", label:"Find me", run:()=>viewTools?.findMe()},
+          {divider:true}]),
         document.fullscreenEnabled && {icon:"⛶", label:document.fullscreenElement ? "Leave full screen" : "Full screen", run:()=>document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()},
-        {divider:true},
+        document.fullscreenEnabled && {divider:true},
         role === "owner" && {icon:"🔑", label:"Who can see", run:guard(openAccess)},
         {icon:"↩", label:"Sign out", run:()=>db.auth.signOut()}], "right")),
     main);
@@ -836,11 +852,7 @@ function render(){
     const cx = (scroller.scrollLeft+fx)/zoom[v], cy = (scroller.scrollTop+fy)/zoom[v];
     zoom[v] = Math.max(.2, Math.min(3,z)); canvas.style.zoom = zoom[v];
     scroller.scrollLeft = cx*zoom[v]-fx; scroller.scrollTop = cy*zoom[v]-fy; };
-  main.append(h("div",{class:"zoombar"},
-    h("button",{onclick:()=>zoomTo(zoom[v]/1.25), "aria-label":"Zoom out"},"− Smaller"),
-    h("button",{onclick:()=>zoomTo(zoom[v]*1.25), "aria-label":"Zoom in"},"+ Bigger"),
-    h("button",{onclick:()=>{ zoomTo(Math.min(scroller.clientWidth/dim.w, scroller.clientHeight/dim.h)); }},"Show all"),
-    meId && h("button",{onclick:()=>{ zoomTo(1); centre(meId); }},"Find me")));
+  viewTools = {zoomTo, zoom:()=>zoom[v], fit:()=>zoomTo(Math.min(scroller.clientWidth/dim.w, scroller.clientHeight/dim.h)), findMe:()=>{ zoomTo(1); centre(meId); }};
   main.append(h("div",{class:"hint"}, "Arrow keys move · Enter opens · Esc goes back"));
   if (v === "circle") main.append(h("div",{class:"key"},
     h("div",{}, h("i",{style:"border-color:#14503f"}), "Children"),
