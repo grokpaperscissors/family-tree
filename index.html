@@ -35,9 +35,31 @@ label{display:block;font-weight:700;margin:.8rem 0 .25rem}
 label.inline{font-weight:400;display:inline-block;margin-right:1.2rem}
 header{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;padding:.7rem .9rem 1rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='70'%3E%3Crect width='90' height='70' fill='%232f6041'/%3E%3Cg fill='%234a7c4c'%3E%3Cpath d='M8 18q10-14 22-6q-10 14-22 6z'/%3E%3Cpath d='M58 52q4-16 20-16q-4 16-20 16z'/%3E%3C/g%3E%3Cg fill='%2324503a'%3E%3Cpath d='M48 14q12-8 22 2q-12 10-22-2z'/%3E%3Cpath d='M14 56q4-14 18-12q-4 14-18 12z'/%3E%3C/g%3E%3C/svg%3E");border-bottom:6px solid var(--trunk);border-radius:0 0 50% 50%/0 0 14px 14px}
 header .grow{flex:1}
+header{position:relative;z-index:30}
+.menuwrap{position:relative}
+.viewbtn{display:flex;align-items:center;gap:.5rem;font-weight:700}
+.viewbtn .caret{font-size:.8em;opacity:.7}
+.meatball{width:2.9rem;height:2.9rem;padding:0;display:grid;place-items:center;border-radius:50%}
+.meatball>svg{width:1.7rem;height:1.7rem;display:block}
+.menu{position:absolute;top:calc(100% + .5rem);z-index:40;min-width:16.5rem;background:#fbf7e8;border:2px solid var(--trunk);border-radius:1.1rem;padding:.4rem;box-shadow:0 10px 24px rgba(20,39,31,.35);animation:menuin .16s ease-out}
+.menu.right{right:0}.menu.left{left:0}
+@keyframes menuin{from{opacity:0;transform:translateY(-6px) scale(.97)}}
+@media(prefers-reduced-motion:reduce){.menu{animation:none}}
+.menu hr{border:0;border-top:2px solid var(--line);margin:.35rem .6rem}
+.mitem{display:flex;align-items:center;gap:.8rem;width:100%;min-height:3.1rem;padding:.4rem .8rem;background:none;border:0;border-radius:.8rem;box-shadow:none;text-align:left;font-size:1rem}
+.mitem:hover{background:#eaf1db}
+.mitem:active{transform:none}
+.mitem.on{background:#ffe9a0;font-weight:700}
+.mitem:focus-visible{outline:4px solid #1d6fb8;outline-offset:-3px;background:#eaf1db}
+.mitem[disabled]{opacity:.4;cursor:default}
+.mico{display:inline-grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;background:#dfe9cf;font-size:.95rem;font-weight:700;flex:none}
+.mitem.on .mico{background:var(--sun)}
+.mlabel{flex:1}.mcheck{font-weight:700}
+.disc{flex:none;border-radius:50%;overflow:hidden;border:4px solid;background:#e3eed6;box-shadow:0 2px 6px rgba(0,0,0,.2);cursor:pointer}
+.disc>svg.face,.disc>img.face{display:block;width:100%;height:100%;object-fit:cover}
 .group{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
 main{flex:1;position:relative;min-height:0}
-.scroller{position:absolute;inset:0;overflow:auto;cursor:grab;touch-action:pan-x pan-y}
+.scroller{position:absolute;inset:0;overflow:auto;cursor:grab;touch-action:none}
 .scroller.drag{cursor:grabbing;user-select:none}
 .canvas{position:relative;margin:auto}
 .canvas>svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
@@ -170,6 +192,13 @@ const get = (map,id) => map.get(id) || [];
 const first = p => p.called || p.full_name.split(" ")[0];
 const year = s => +((String(s||"").match(/\d{4}/)||[])[0]) || 9999;
 const byAge = (a,b) => year(people.get(a).born) - year(people.get(b).born) || people.get(a).full_name.localeCompare(people.get(b).full_name);
+const shareParent = (a,b) => get(parents,a).some(x => get(parents,b).includes(x));
+// brothers and sisters: a place set by hand wins when both have one, otherwise birth year, then name
+const bySib = (a,b) => {
+  const ra = people.get(a).sibling_rank, rb = people.get(b).sibling_rank;
+  return ra != null && rb != null && shareParent(a,b) && ra !== rb ? ra - rb : byAge(a,b);
+};
+const siblingsOf = id => [...new Set(get(parents,id).flatMap(x=>get(kids,x)))].filter(x=>x!==id);
 const years = p => p.born && p.died ? `${p.born} to ${p.died}` : p.born ? `Born ${p.born}` : p.died ? `Until ${p.died}` : "";
 const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize);
 function applyTextSize(){ const base = innerWidth <= 700 ? 18 : 20; document.documentElement.style.fontSize = (base + textSize*3) + "px"; }
@@ -403,6 +432,16 @@ function layoutUnits(){
     while (todo.length){ const x = todo.pop(); c.members.push(x); for (const n of get(mates,x)) if (founder(n) && !clusterOf.has(n)){ clusterOf.set(n,c); todo.push(n); } }
   }
   clusters.forEach((c,i) => c.index = i);
+  // how many generations a family line spans (the founders, their children, grandchildren ...); only longer lines grow a tree
+  for (const c of clusters){
+    const seen = new Set(c.members), todo = [...c.members]; let top = Math.min(...c.members.map(m => unitOf.get(m).gen)), deepest = top;
+    while (todo.length){ const x = todo.pop(); deepest = Math.max(deepest, unitOf.get(x).gen); for (const k of get(kids,x)) if (!seen.has(k)){ seen.add(k); todo.push(k); } }
+    c.span = deepest - top + 1;
+  }
+  const MIN_TREE = 3;
+  const grows = clusters.filter(c => c.span >= MIN_TREE);
+  if (!grows.length) grows.push(clusters.reduce((a,b) => b.span > a.span ? b : a));   // there is always at least one tree
+  clusters.forEach(c => c.tree = grows.includes(c));
   return {units, unitOf, clusters, clusterOf};
 }
 
@@ -436,7 +475,7 @@ function drawTree(canvas){
   function orderLayer(layer){
     const blocks = new Map();
     layer.forEach((u,i) => { const k = u.group || "#"+i; (blocks.get(k) || blocks.set(k,[]).get(k)).push(u); });
-    const list = [...blocks.values()].map(us => ({us: us.sort((a,b)=>byAge(a.sib,b.sib)), want: mean(us.map(u=>u.want))}));
+    const list = [...blocks.values()].map(us => ({us: us.sort((a,b)=>bySib(a.sib,b.sib)), want: mean(us.map(u=>u.want))}));
     list.sort((a,b)=>a.want-b.want);
     layer.splice(0, layer.length, ...list.flatMap(b=>b.us));
   }
@@ -588,6 +627,7 @@ function drawTree(canvas){
   const stump = (x, top, bottom, h) => shape(`M${x-f*1.2} ${top}L${x+f*1.2} ${top}C${x+f*1.2} ${bottom-f*1.6} ${x+f*2} ${bottom-f*.5} ${x+f*2.8} ${bottom}L${x-f*2.8} ${bottom}C${x-f*2} ${bottom-f*.5} ${x-f*1.2} ${bottom-f*1.6} ${x-f*1.2} ${top}Z`, hsl(h,38,26));
   const trunks = [];
   for (const c of clusters){
+    if (!c.tree) continue;   // spouses who married in, and short family lines, don't get a tree of their own
     const h = HUES[c.index % HUES.length], x0 = clusterX(c), g = c.unit.gen;
     if (!g){ wood += trunkBase(x0, topY[0] + f*7, h); trunks.push({c, x:x0}); continue; }
     // a family line that starts higher up grows straight down to the ground if the way is free, else it stands on a little stump
@@ -650,13 +690,19 @@ function drawCircle(canvas){
     seen.add(id);
     const node = {id, depth, partners:get(mates,id), children:[]};
     node.partners.forEach(m=>seen.add(m));
-    const all = [...new Set([id,...node.partners].flatMap(x=>get(kids,x)))].sort(byAge);
+    const all = [...new Set([id,...node.partners].flatMap(x=>get(kids,x)))].sort(bySib);
     for (const c of all) if (!seen.has(c)) node.children.push(build(c, depth+1));
     node.leaves = node.children.reduce((s,c)=>s+c.leaves,0) || 1;
-    node.h = f*(2.4 + 1.7*node.partners.length);
+    node.count = 1 + node.partners.length + node.children.reduce((s,c)=>s+c.count,0);   // everyone in this branch
     return node;
   }
   const root = build(rootId,0), rings = [];
+  // the more people in someone's branch, the bigger their circle
+  (function size(n){
+    n.r = f*(2 + 3.2*Math.sqrt((n.count-1)/Math.max(1, root.count-1)));
+    n.h = 2*n.r + f*.35 + f*(2.4 + 1.7*n.partners.length);
+    n.children.forEach(size);
+  })(root);
   (function place(n, from, to){
     n.a = (from+to)/2; (rings[n.depth] ||= []).push(n);
     let a = from;
@@ -675,7 +721,7 @@ function drawCircle(canvas){
   const all = rings.flatMap((ring,d) => ring.map(n => ({x:radius[d]*Math.cos(n.a), y:radius[d]*Math.sin(n.a), h:n.h})));
   const keyW = innerWidth > 700 ? f*13 : f; // leave room for the key
   const ox = keyW + W/2 - Math.min(...all.map(p=>p.x)), oy = f + Math.max(...all.map(p=>p.h/2 - p.y));
-  const width = ox + Math.max(...all.map(p=>p.x)) + W/2 + f, height = oy + Math.max(...all.map(p=>p.y + p.h/2)) + f*4;
+  const width = ox + Math.max(...all.map(p=>p.x)) + W/2 + f, height = oy + Math.max(...all.map(p=>p.y + p.h/2)) + f*7;
   const pt = (r,a) => [ox + r*Math.cos(a), oy + r*Math.sin(a)];
   const lines = svg("svg",{width, height});
   const at = new Map();
@@ -693,29 +739,65 @@ function drawCircle(canvas){
     const [x,y] = pt(radius[n.depth], n.a);
     const name = (id, partner) => h("button",{style:`display:block;width:100%;border:0;border-radius:0;background:${partner?"#fbd5cf":id===meId?"#ffd766":"#aecbf0"};color:inherit;min-height:0;box-shadow:none;padding:.15rem .3rem`, onclick:()=>openPerson(id)},
       h("div",{class:"name", style:partner?"font-weight:400;font-size:1rem":""}, (partner?"♥ ":"") + people.get(id).full_name));
-    canvas.append(h("div",{class:"circlecard", style:`position:absolute;left:${x-W/2}px;top:${y}px;transform:translateY(-50%);width:${W}px;background:#fffdf4;border:4px solid ${["#3f6e45","#6b945a","#8fae72"][n.depth%3]};border-radius:1rem;overflow:hidden;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.12)`},
-      name(n.id), n.partners.map(m=>name(m,true))));
+    const edge = ["#3f6e45","#6b945a","#8fae72"][n.depth%3], pic_ = face(people.get(n.id));
+    if (pic_.tagName.toLowerCase() === "svg") pic_.setAttribute("preserveAspectRatio","xMidYMin slice");
+    else if (pic_.firstElementChild) pic_.firstElementChild.setAttribute("preserveAspectRatio","xMidYMin slice");
+    canvas.append(h("div",{class:"circlecard", "data-count":n.count, style:`position:absolute;left:${x-W/2}px;top:${y}px;transform:translateY(-50%);width:${W}px;display:flex;flex-direction:column;align-items:center;text-align:center`},
+      h("div",{class:"disc", "aria-hidden":"true", style:`width:${2*n.r}px;height:${2*n.r}px;border-color:${n.id===meId?"#e0a800":edge};margin-bottom:${f*.35}px`, onclick:()=>openPerson(n.id)}, pic_),
+      h("div",{style:`width:100%;background:#fffdf4;border:4px solid ${edge};border-radius:1rem;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.12)`}, name(n.id), n.partners.map(m=>name(m,true)))));
     [n.id,...n.partners].forEach(id=>at.set(id,[x,y]));
   }));
   return {w:width, h:height, at};
 }
 
 /* ---------- screens ---------- */
+/* drop-down menus: the view switcher and the "more" menu */
+let openMenu = null;
+function closeMenu(refocus){
+  if (!openMenu) return;
+  const {btn, pop} = openMenu; openMenu = null; pop.remove(); btn.setAttribute("aria-expanded","false"); if (refocus) btn.focus();
+}
+function dropdown(btn, items, align){
+  btn.setAttribute("aria-haspopup","menu"); btn.setAttribute("aria-expanded","false");
+  const wrap = h("div",{class:"menuwrap"}, btn);
+  btn.addEventListener("click", e => {
+    e.stopPropagation();
+    if (openMenu?.btn === btn) return closeMenu(true);
+    closeMenu();
+    const pop = h("div",{class:"menu "+align, role:"menu"}, items.filter(Boolean).map(it => it.divider ? h("hr") :
+      h("button",{class:"mitem"+(it.checked ? " on" : ""), role:it.checked == null ? "menuitem" : "menuitemradio", "aria-checked":it.checked == null ? null : String(!!it.checked), disabled:!!it.disabled,
+        onclick:()=>{ closeMenu(); it.run(); }},
+        h("span",{class:"mico","aria-hidden":"true"}, it.icon), h("span",{class:"mlabel"}, it.label), it.checked && h("span",{class:"mcheck","aria-hidden":"true"}, "✓"))));
+    wrap.append(pop); btn.setAttribute("aria-expanded","true"); openMenu = {btn, pop};
+    (pop.querySelector(".mitem.on") || pop.querySelector(".mitem:not([disabled])"))?.focus();
+  });
+  return wrap;
+}
+addEventListener("pointerdown", e => { if (openMenu && !openMenu.pop.contains(e.target) && !openMenu.btn.contains(e.target)) closeMenu(); });
+
 function render(){
+  openMenu = null;
   const old = $(".scroller"); if (old) scrollPos[old.dataset.view] = [old.scrollLeft, old.scrollTop];
-  const tab = (id,label) => h("button",{"aria-pressed":String(view===id), onclick:()=>{ view=id; store.set("view",id); render(); }}, label);
   const size = d => () => { textSize = Math.max(-1, Math.min(3, textSize+d)); store.set("textSize", textSize); applyTextSize(); delete scrollPos.tree; delete scrollPos.circle; render(); };
+  const VIEWS = {tree:["🌳","Tree"], circle:["◎","Circle"], list:["👥","Everyone"]};
+  const viewBtn = h("button",{class:"viewbtn"}, h("span",{class:"mico","aria-hidden":"true"}, VIEWS[view][0]), VIEWS[view][1], h("span",{class:"caret","aria-hidden":"true"}, "▾"));
+  const dots = pic("0 0 24 24", '<circle cx="5" cy="12" r="2.3" fill="currentColor"/><circle cx="12" cy="12" r="2.3" fill="currentColor"/><circle cx="19" cy="12" r="2.3" fill="currentColor"/>', "");
+  const meatball = h("button",{class:"meatball", "aria-label":"More options"}, dots);
   const main = h("main",{});
   app.replaceChildren(
     h("header",{},
       title("Our Family Tree"),
-      h("div",{class:"group"}, tab("tree","Tree"), tab("circle","Circle"), tab("list","Everyone")),
+      dropdown(viewBtn, Object.entries(VIEWS).map(([id,[icon,label]]) => ({icon, label, checked:view===id, run:()=>{ view=id; store.set("view",id); render(); }})), "left"),
       h("span",{class:"grow"}),
       canEdit() && h("button",{class:"primary", onclick:()=>personForm({})}, "+ Add person"),
-      h("div",{class:"group"}, h("button",{onclick:size(-1), "aria-label":"Smaller text"},"A−"), h("button",{onclick:size(1), "aria-label":"Bigger text"},"A+")),
-      document.fullscreenEnabled && h("button",{onclick:()=>document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()}, "Full screen"),
-      role === "owner" && h("button",{onclick:guard(openAccess)},"Who can see"),
-      h("button",{onclick:()=>db.auth.signOut()},"Sign out")),
+      dropdown(meatball, [
+        {icon:"A+", label:"Bigger text", disabled:textSize >= 3, run:size(1)},
+        {icon:"A−", label:"Smaller text", disabled:textSize <= -1, run:size(-1)},
+        document.fullscreenEnabled && {divider:true},
+        document.fullscreenEnabled && {icon:"⛶", label:document.fullscreenElement ? "Leave full screen" : "Full screen", run:()=>document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()},
+        {divider:true},
+        role === "owner" && {icon:"🔑", label:"Who can see", run:guard(openAccess)},
+        {icon:"↩", label:"Sign out", run:()=>db.auth.signOut()}], "right")),
     main);
 
   if (!people.size){
@@ -748,9 +830,12 @@ function render(){
     scroller.scrollLeft = x*zoom[v] - scroller.clientWidth/2; scroller.scrollTop = y*zoom[v] - scroller.clientHeight/2; };
   if (scrollPos[v]) [scroller.scrollLeft, scroller.scrollTop] = scrollPos[v];
   else if (v === "circle") centre(rootId); else centre(meId);
-  const zoomTo = z => { const cx = (scroller.scrollLeft+scroller.clientWidth/2)/zoom[v], cy = (scroller.scrollTop+scroller.clientHeight/2)/zoom[v];
-    zoom[v] = Math.max(.25, Math.min(2,z)); canvas.style.zoom = zoom[v];
-    scroller.scrollLeft = cx*zoom[v]-scroller.clientWidth/2; scroller.scrollTop = cy*zoom[v]-scroller.clientHeight/2; };
+  // zoom around a point of the screen (the middle by default), so what you pinch stays under your fingers
+  const zoomTo = (z, fx, fy) => {
+    const box = scroller.getBoundingClientRect(); fx ??= box.width/2; fy ??= box.height/2;
+    const cx = (scroller.scrollLeft+fx)/zoom[v], cy = (scroller.scrollTop+fy)/zoom[v];
+    zoom[v] = Math.max(.2, Math.min(3,z)); canvas.style.zoom = zoom[v];
+    scroller.scrollLeft = cx*zoom[v]-fx; scroller.scrollTop = cy*zoom[v]-fy; };
   main.append(h("div",{class:"zoombar"},
     h("button",{onclick:()=>zoomTo(zoom[v]/1.25), "aria-label":"Zoom out"},"− Smaller"),
     h("button",{onclick:()=>zoomTo(zoom[v]*1.25), "aria-label":"Zoom in"},"+ Bigger"),
@@ -760,28 +845,72 @@ function render(){
   if (v === "circle") main.append(h("div",{class:"key"},
     h("div",{}, h("i",{style:"border-color:#14503f"}), "Children"),
     h("div",{}, h("i",{style:"border-color:#ee7f74"}), "♥ Partner"),
+    h("div",{style:"margin-top:.3rem"}, "Bigger circle = more people in that branch"),
     h("label",{for:"root"},"Start from"),
     h("select",{id:"root", onchange:e=>{ rootId=e.target.value; delete scrollPos.circle; zoom.circle=null; render(); }},
       [...people.keys()].filter(id=>get(kids,id).length || id===rootId).sort(byAge).map(id=>h("option",{value:id, selected:id===rootId}, people.get(id).full_name)))));
 
-  let drag = null;
-  scroller.addEventListener("pointerdown", e => { if (e.pointerType === "mouse" && !e.target.closest("button")){ drag = [e.clientX+scroller.scrollLeft, e.clientY+scroller.scrollTop]; scroller.classList.add("drag"); scroller.setPointerCapture(e.pointerId); } });
-  scroller.addEventListener("pointermove", e => { if (drag){ scroller.scrollLeft = drag[0]-e.clientX; scroller.scrollTop = drag[1]-e.clientY; } });
-  scroller.addEventListener("pointerup", () => { drag = null; scroller.classList.remove("drag"); });
+  // one finger or the mouse drags the picture; two fingers pinch it bigger or smaller; ctrl + wheel (a trackpad pinch) does too
+  const pts = new Map(); let pan = null, pinch = null, moved = false, last = null, fling = 0;
+  const here = () => { const b = scroller.getBoundingClientRect(); return b; };
+  const startPan = e => { pan = {x:e.clientX+scroller.scrollLeft, y:e.clientY+scroller.scrollTop, sx:e.clientX, sy:e.clientY}; last = null; };
+  const startPinch = () => { const [a,b] = [...pts.values()]; pinch = {d:Math.hypot(a.x-b.x, a.y-b.y) || 1, z:zoom[v]}; };
+  scroller.addEventListener("pointerdown", e => {
+    if (e.pointerType === "mouse" && (e.button !== 0 || e.target.closest("button"))) return;
+    cancelAnimationFrame(fling);
+    pts.set(e.pointerId, {x:e.clientX, y:e.clientY});
+    if (pts.size === 1){ moved = false; startPan(e); } else if (pts.size === 2){ moved = true; pan = null; startPinch(); }
+  });
+  scroller.addEventListener("pointermove", e => {
+    if (!pts.has(e.pointerId)) return;
+    pts.set(e.pointerId, {x:e.clientX, y:e.clientY});
+    if (pts.size >= 2 && pinch){
+      const [a,b] = [...pts.values()], box = here();
+      zoomTo(pinch.z * Math.hypot(a.x-b.x, a.y-b.y) / pinch.d, (a.x+b.x)/2 - box.left, (a.y+b.y)/2 - box.top);
+    } else if (pan){
+      if (!moved && Math.hypot(e.clientX-pan.sx, e.clientY-pan.sy) > 6){ moved = true; scroller.classList.add("drag"); try { scroller.setPointerCapture(e.pointerId); } catch {} }
+      if (moved){
+        const now = performance.now(), nx = pan.x-e.clientX, ny = pan.y-e.clientY;
+        if (last){ const dt = Math.max(1, now-last.t); last.vx = (nx-last.x)/dt; last.vy = (ny-last.y)/dt; }
+        last = {x:nx, y:ny, t:now, vx:last?.vx||0, vy:last?.vy||0};
+        scroller.scrollLeft = nx; scroller.scrollTop = ny;
+      }
+    }
+  });
+  const lift = e => {
+    if (!pts.delete(e.pointerId)) return;
+    pinch = null;
+    if (pts.size === 1){ const [id, q] = [...pts][0]; startPan({clientX:q.x, clientY:q.y}); moved = true; return; }
+    if (pts.size) return;
+    scroller.classList.remove("drag");
+    if (moved){ const swallow = ev => { ev.stopPropagation(); ev.preventDefault(); }; scroller.addEventListener("click", swallow, {capture:true, once:true}); setTimeout(()=>scroller.removeEventListener("click", swallow, true), 60); }
+    if (e.pointerType !== "mouse" && last && e.type === "pointerup" && performance.now()-last.t < 80){   // let it glide a little, like a phone scrolls
+      let vx = last.vx, vy = last.vy;
+      const glide = () => { scroller.scrollLeft += vx*16; scroller.scrollTop += vy*16; vx *= .94; vy *= .94; if (Math.hypot(vx,vy) > .03) fling = requestAnimationFrame(glide); };
+      fling = requestAnimationFrame(glide);
+    }
+    pan = null;
+  };
+  scroller.addEventListener("pointerup", lift); scroller.addEventListener("pointercancel", lift);
+  scroller.addEventListener("wheel", e => {
+    if (!e.ctrlKey) return;
+    e.preventDefault(); const box = here();
+    zoomTo(zoom[v] * Math.exp(-e.deltaY*(e.deltaMode ? .05 : .01)), e.clientX-box.left, e.clientY-box.top);
+  }, {passive:false});
 }
 
 /* ---------- one person ---------- */
 const closeBtn = d => h("button",{class:"close", onclick:()=>d.close()},"Close ✕");
 function openPerson(id){
-  const p = people.get(id), ps = get(parents,id), ms = get(mates,id), cs = [...get(kids,id)].sort(byAge);
-  const sibs = [...new Set(ps.flatMap(x=>get(kids,x)))].filter(x=>x!==id).sort(byAge);
+  const p = people.get(id), ps = get(parents,id), ms = get(mates,id), cs = [...get(kids,id)].sort(bySib);
+  const sibs = siblingsOf(id).sort(bySib);
   const chip = (o, unlink) => h("span",{class:"chip"},
     h("button",{onclick:()=>openPerson(o)}, people.get(o).full_name),
     canEdit() && unlink && h("button",{class:"danger", "aria-label":`Remove link to ${people.get(o).full_name}`, onclick:guard(async()=>{
       if (!confirm(`Remove the link between ${p.full_name} and ${people.get(o).full_name}? Both people stay in the tree.`)) return;
       await must(unlink(o)); await refresh(id); })}, "✕"));
   const block = (cls, title, ids, unlink) => ids.length ? h("div",{class:cls}, h("h3",{},title), h("div",{class:"row"}, ids.map(o => chip(o, unlink)))) : null;
-  const older = sibs.filter(x => byAge(x,id) < 0), younger = sibs.filter(x => byAge(x,id) >= 0);
+  const older = sibs.filter(x => bySib(x,id) < 0), younger = sibs.filter(x => bySib(x,id) >= 0);
   // children are above, parents below, like in the tree; older brothers and sisters on the left, younger on the right
   const compass = h("div",{class:"compass"},
     block("c-up", "Children", cs, o=>db.from("parent_child").delete().match({parent_id:id, child_id:o})),
@@ -882,6 +1011,17 @@ async function setMainPhoto(p, path){
 }
 
 /* ---------- add / edit ---------- */
+// put someone just before or after a brother or sister, then number the whole family 1, 2, 3 ... so the order sticks
+async function placeAmong(id, where, otherId){
+  const group = [...new Set([id, otherId, ...siblingsOf(otherId), ...siblingsOf(id)])];
+  const order = group.filter(x=>x!==id).sort(bySib);
+  const at = order.indexOf(otherId) + (where === "younger" ? 1 : 0);
+  order.splice(at, 0, id);
+  for (const [i,x] of order.entries()){
+    if (people.get(x)?.sibling_rank === i+1 && x !== id) continue;
+    await must(db.from("people").update({sibling_rank:i+1}).eq("id",x));
+  }
+}
 function personForm({edit, rel, of, isMe}){
   const base = of && people.get(of), p = edit || {};
   const field = (label, name, extra={}) => [h("label",{for:name},label), h(extra.rows?"textarea":"input",{id:name, name, ...extra}, extra.rows ? p[name]||"" : null)];
@@ -897,11 +1037,20 @@ function personForm({edit, rel, of, isMe}){
   const taken = new Set(!rel ? [] : [of, ...(rel==="parent"?get(parents,of):rel==="child"?get(kids,of):rel==="partner"?get(mates,of):[...get(parents,of).flatMap(x=>get(kids,x))])]);
   const others = rel ? [...people.values()].filter(x=>!taken.has(x.id)).sort((a,b)=>a.full_name.localeCompare(b.full_name)) : [];
   const looks = lookPicker(p);
+  // who counts as a brother or sister here (when adding one, that is the person they are added next to, and theirs)
+  const sibPool = (edit ? siblingsOf(edit.id) : rel === "sibling" ? [of, ...siblingsOf(of)] : []).sort(bySib);
+  const placeBox = sibPool.length ? h("div",{},
+    h("label",{for:"place_by"},"Older or younger brother or sister?"),
+    h("select",{id:"place_by", name:"place_by"},
+      h("option",{value:""}, edit?.sibling_rank != null ? "Keep their place" : "Go by birth year"),
+      edit?.sibling_rank != null && h("option",{value:"clear"}, "Go by birth year instead"),
+      sibPool.flatMap(x => [h("option",{value:"older:"+x}, `Older than ${people.get(x).full_name}`), h("option",{value:"younger:"+x}, `Younger than ${people.get(x).full_name}`)]))) : null;
   const fields = h("div",{},
     field("Full name","full_name",{required:true, value:p.full_name||"", autocomplete:"off"}),
     field("What the family calls them (Amma, Ajji, Mama…)","called",{value:p.called||"", autocomplete:"off"}),
     h("label",{},"Woman or man?"), radio("female","Woman"), radio("male","Man"), radio("","Not set"),
     looks,
+    placeBox,
     field("Born (year or full date)","born",{value:p.born||""}),
     h("label",{}), check("deceased","Draw with eyes closed", p.deceased),
     field("Until (year or date, also closes their eyes)","died",{value:p.died||""}),
@@ -942,6 +1091,12 @@ function personForm({edit, rel, of, isMe}){
         if (pc.length) await must(db.from("parent_child").upsert(pc, {onConflict:"parent_id,child_id", ignoreDuplicates:true}));
         if (pt.length) await must(db.from("partners").upsert(pt, {onConflict:"a_id,b_id", ignoreDuplicates:true}));
       }
+      let orderNote = "";
+      const by = String(d.get("place_by")||"");
+      if (by){
+        try { if (by === "clear") await must(db.from("people").update({sibling_rank:null}).eq("id",id)); else await placeAmong(id, by.split(":")[0], by.split(":")[1]); }
+        catch(x){ console.error(x); orderNote = " The order could not be saved yet (the database needs a small update)."; }
+      }
       created = null;
       if (isMe){ meId = id; store.set("me",id); }
       const photo = d.get("photo");
@@ -949,7 +1104,7 @@ function personForm({edit, rel, of, isMe}){
         try { const blob = await shrink(photo); await setMainPhoto(edit || {id}, await putFile(id, blob, blob===photo ? photo.name.split(".").pop().toLowerCase() : "jpg")); }
         catch(x){ toast("Saved, but the photo did not upload: " + x.message, true); }
       }
-      formDlg.close(); await refresh(dlg.open ? (of || id) : null); toast("Saved");
+      formDlg.close(); await refresh(dlg.open ? (of || id) : null); toast("Saved." + orderNote, !!orderNote);
     } catch(x){
       if (created) await db.from("people").delete().eq("id",created);
       console.error(x); err.textContent = x.message; save.disabled = false;
@@ -1065,7 +1220,7 @@ function goTo(el){
   (el.closest(".person, label.look, .circlecard") || el).scrollIntoView({block: el.closest("dialog") ? "nearest" : "center", inline:"center", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"});
 }
 function moveFocus(dir){
-  const scope = formDlg.open ? formDlg : dlg.open ? dlg : document.body, list = focusables(scope), cur = document.activeElement;
+  const scope = openMenu ? openMenu.pop : formDlg.open ? formDlg : dlg.open ? dlg : document.body, list = focusables(scope), cur = document.activeElement;
   if (!list.includes(cur)){
     const start = scope === document.body ? ($(".person.me") || $(".canvas .person") || $(".grid .person") || $(".circlecard button")) : null;
     const el = start || list[0]; if (el) goTo(el); return;
@@ -1088,8 +1243,10 @@ addEventListener("keydown", e => {
   const dir = DIRS[e.key];
   if (dir){ if (ownsArrows(document.activeElement)) return; e.preventDefault(); moveFocus(dir); return; }
   const back = e.key === "GoBack" || e.key === "BrowserBack" || e.key === "XF86Back" || BACK_CODES.has(e.keyCode) || (e.key === "Backspace" && !typing(document.activeElement));
+  if (e.key === "Escape" && openMenu){ e.preventDefault(); closeMenu(true); return; }
   if (back){
-    if (formDlg.open){ e.preventDefault(); formDlg.close(); }
+    if (openMenu){ e.preventDefault(); closeMenu(true); }
+    else if (formDlg.open){ e.preventDefault(); formDlg.close(); }
     else if (dlg.open){ e.preventDefault(); dlg.close(); }
   }
 });
