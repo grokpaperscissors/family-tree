@@ -637,6 +637,19 @@ function drawTree(canvas){
   // ----- untangle: try other orders for the groups of brothers and sisters and for the two sides of a couple,
   // and keep whatever makes the fewest family lines cross each other.
   (function untangle(){
+    const hash = str => { let x = 2166136261; for (let i=0;i<str.length;i++) x = Math.imul(x ^ str.charCodeAt(i), 16777619); return (x >>> 0).toString(36); };
+    const sig = hash([...people.values()].map(p => p.id + (p.sibling_rank ?? "") + (p.born ?? "")).sort().join() + "|" + [...parents].map(([c,ps]) => c + ">" + [...ps].sort()).sort().join() + "|" + [...units].map(u => u.members.join("+") + "@" + u.gen).sort().join());
+    const ukey = m => [...m].sort().join();
+    try {
+      const saved = JSON.parse(localStorage.getItem("ft-order") || "null");
+      if (saved && saved.sig === sig){
+        const byKey = new Map(units.map(u => [ukey(u.members), u]));
+        if (saved.order.length === layers.length && saved.order.every((l,L) => l.length === layers[L].length && l.every(m => byKey.get(ukey(m))?.gen === L))){
+          saved.order.forEach((l,L) => layers[L].splice(0, layers[L].length, ...l.map(m => { const u = byKey.get(ukey(m)); u.members = [...m]; return u; })));
+          return;
+        }
+      }
+    } catch {}
     const famMap = new Map();
     for (const [child,ps] of parents){ const k = [...ps].sort().join(); (famMap.get(k) || famMap.set(k,{ps:[...ps].sort(), children:[]}).get(k)).children.push(child); }
     const pos = new Map();
@@ -668,7 +681,7 @@ function drawTree(canvas){
     const blocksOf = layer => { const out = []; for (const u of layer){ const last = out.at(-1); if (u.group && last && last[0].group === u.group) last.push(u); else out.push([u]); } return out; };
     const snapshot = () => layers.map(l => l.map(u => [u, [...u.members]]));
     const restore = snap => { snap.forEach((l,L) => { layers[L].splice(0, layers[L].length, ...l.map(([u,m]) => { u.members = [...m]; return u; })); }); layers.forEach(place); };
-    const start = performance.now(), late = () => performance.now() - start > 450;
+    const start = performance.now(), late = () => performance.now() - start > 300;
     function climb(){
       for (let round=0, improved=true; improved && round<8 && !late(); round++){
         improved = false;
@@ -710,6 +723,7 @@ function drawTree(canvas){
       if (c < bestCost - 1e-9){ bestCost = c; bestSnap = snapshot(); }
     }
     restore(bestSnap);
+    try { localStorage.setItem("ft-order", JSON.stringify({sig, order: layers.map(l => l.map(u => u.members))})); } catch {}
   })();
   locked = true;
   for (let i=0;i<3;i++){ sweep(true); sweep(false); }
@@ -747,7 +761,8 @@ function drawTree(canvas){
     F.forEach((fm,i) => { fm.lane = 0; for (let j=0;j<i;j++) if (overlap(F[j],fm)) fm.lane = Math.max(fm.lane, F[j].lane+1); });
     lanes[g] = Math.max(...F.map(fm=>fm.lane)) + 1;
   }
-  const gapAbove = g => f*1.9 + (lanes[g]||0)*f*.85;
+  const LANE = f*1.15;   // room between the bars of families that share a row
+  const gapAbove = g => f*1.9 + (lanes[g]||0)*LANE;
   const topY = []; { let y = PAD/2; for (let g=layers.length-1; g>=0; g--){ topY[g] = y; y += H + (g ? gapAbove(g-1) : 0); } }   // oldest at the bottom, like a real tree
   const floor = topY[0] + H + GROUND - f*3, totalH = topY[0] + H + GROUND;
   const photoMid = f*4.4;
@@ -770,7 +785,9 @@ function drawTree(canvas){
   const clusterX = c => mean(c.members.map(px));
   const hsl = (h,s,l,a=1) => `hsla(${h},${s}%,${l}%,${a})`;
   const personHue = id => hueOf(mixOf(id));
-  const famHue = fm => { const m = new Map(); for (const p of fm.ps) for (const [i,w] of mixOf(p)) m.set(i, (m.get(i)||0) + w/fm.ps.length); return hueOf(m); };
+  const famHue = fm => { const m = new Map(); for (const p of fm.ps) for (const [i,w] of mixOf(p)) m.set(i, (m.get(i)||0) + w/fm.ps.length);
+    let x = 2166136261; for (const c of [...fm.ps].sort().join()) x = Math.imul(x ^ c.charCodeAt(0), 16777619);
+    return (hueOf(m) + ((x >>> 0) % 5 - 2) * 11 + 360) % 360; };   // neighbouring families of one line get slightly different shades
   const lineCol = h => hsl(h, 62, 38);
 
   let defs = "", n = 0, clouds = "", wood = "", wires = "", greenery = "", hearts = "";
@@ -786,11 +803,12 @@ function drawTree(canvas){
     return d + `L${pts.at(-1)[0]} ${pts.at(-1)[1]}`;
   };
   const line = meId ? ancestors(meId) : new Map();
+  const bars = [], drops = [];
   const HALO = "#eef5e3";
   let seed = 7; const rnd = () => (seed = (seed*1664525 + 1013904223) >>> 0) / 4294967296;
   for (const fm of fams){
     const hue = famHue(fm), col = lineCol(hue), r = f*.7;
-    const bus = fm.hi - fm.lo > f*3, busY = topY[fm.gen] - f*1.3 - (fm.lane||0)*f*.85;
+    const bus = fm.hi - fm.lo > f*3, busY = topY[fm.gen] - f*1.3 - (fm.lane||0)*LANE;
     const mine = fm.children.some(c => line.has(c)), parts = [];
     const endY = d => topY[unitOf.get(d.c).gen] + f*9;
     for (const s of fm.stems){
@@ -806,7 +824,7 @@ function drawTree(canvas){
       parts.push({d:rounded(pts,r), paint, w:mine});
     }
     if (bus){
-      parts.push({d:`M${fm.lo+r} ${busY}H${fm.hi-r}`, paint:col, w:mine});
+      parts.push({d:`M${fm.lo+r} ${busY}H${fm.hi-r}`, paint:col, w:mine, bar:true});
       for (const d of fm.drops){
         const pts = [[d.x,endY(d)],[d.x,busY]];
         if (d.x - fm.lo < 1) pts.push([d.x + Math.min(r*3, (fm.hi-fm.lo)/2), busY]);
@@ -816,9 +834,13 @@ function drawTree(canvas){
           greenery += `<path transform="translate(${d.x} ${y}) rotate(${k%2 ? -125 : -55}) scale(${f/26})" d="M0 0Q9 -11 22 0Q9 11 0 0Z" fill="${hsl(hue,52,46)}"/>`;
       }
     }
-    const thick = p => p.w ? f*.64 : f*.44;
-    for (const p of parts) wires += `<path d="${p.d}" fill="none" stroke="${p.w ? "#ffe27a" : HALO}" stroke-width="${thick(p)+f*.5}" stroke-linecap="round" stroke-linejoin="round"/>`;
-    for (const p of parts) wires += `<path d="${p.d}" fill="none" stroke="${p.paint}" stroke-width="${thick(p)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    for (const p of parts) (p.bar ? bars : drops).push(p);
+  }
+  // every bar is drawn first and every vertical line after it, so where two lines cross the vertical one stays whole and hops over the bar
+  const thick = p => p.w ? f*.56 : f*.4;
+  for (const group of [bars, drops]){
+    for (const p of group) wires += `<path d="${p.d}" fill="none" stroke="${p.w ? "#ffe27a" : HALO}" stroke-width="${thick(p)+f*.5}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    for (const p of group) wires += `<path d="${p.d}" fill="none" stroke="${p.paint}" stroke-width="${thick(p)}" stroke-linecap="round" stroke-linejoin="round"/>`;
   }
   for (const u of units) for (let i=1;i<u.members.length;i++)
     if (get(mates,u.members[i-1]).includes(u.members[i])){
