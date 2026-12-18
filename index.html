@@ -50,11 +50,21 @@ main{flex:1;position:relative;min-height:0}
 .person:active{transform:none}
 .portrait{position:relative;width:9.4rem;height:7.4rem;flex:none;display:flex;justify-content:center;align-items:flex-end;transition:transform .2s}
 .person:hover .portrait{transform:translateY(-4px) rotate(-2deg)}
+.person{transition:filter .25s}
+.person:focus-visible{outline:none;z-index:8;filter:drop-shadow(0 0 .35rem #fff6c8) drop-shadow(0 0 1.2rem #ffd766) drop-shadow(0 0 2.6rem rgba(255,215,102,.95))}
+.person:focus-visible .portrait{transform:scale(1.22) translateY(-.4rem)}
+.person:focus-visible .ribbon{transform:scale(1.12)}
+.person:hover{filter:drop-shadow(0 0 .8rem rgba(255,215,102,.8))}
+.circlecard{transition:filter .25s}
+.circlecard:focus-within{z-index:8;filter:drop-shadow(0 0 .35rem #fff6c8) drop-shadow(0 0 1.2rem #ffd766) drop-shadow(0 0 2.4rem rgba(255,215,102,.95))}
+.circlecard button:focus-visible{outline:none;background:#ffe9a0!important}
+.hint{position:absolute;z-index:5;left:1rem;bottom:1rem;background:var(--card);border:3px solid var(--trunk);border-radius:2rem;padding:.35rem 1rem;font-size:.9rem;display:none}
+@media(min-width:900px) and (hover:hover){.hint{display:block}}
 .patch{position:absolute;inset:.5rem .5rem .2rem;border-radius:.5rem .9rem .4rem .8rem;transform:rotate(-2deg)}
 .g0{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='70'%3E%3Crect width='90' height='70' fill='%233f6e45'/%3E%3Cg fill='%235d8c52'%3E%3Cpath d='M8 18q10-14 22-6q-10 14-22 6z'/%3E%3Cpath d='M58 52q4-16 20-16q-4 16-20 16z'/%3E%3C/g%3E%3Cg fill='%232f5a3a'%3E%3Cpath d='M48 14q12-8 22 2q-12 10-22-2z'/%3E%3Cpath d='M14 56q4-14 18-12q-4 14-18 12z'/%3E%3C/g%3E%3C/svg%3E")} .g1{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='70'%3E%3Crect width='90' height='70' fill='%236b945a'/%3E%3Cg fill='%238fb372'%3E%3Cpath d='M8 18q10-14 22-6q-10 14-22 6z'/%3E%3Cpath d='M58 52q4-16 20-16q-4 16-20 16z'/%3E%3C/g%3E%3Cg fill='%23537f4a'%3E%3Cpath d='M48 14q12-8 22 2q-12 10-22-2z'/%3E%3Cpath d='M14 56q4-14 18-12q-4 14-18 12z'/%3E%3C/g%3E%3C/svg%3E")} .g2{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='70'%3E%3Crect width='90' height='70' fill='%238fae72'/%3E%3Cg fill='%23abc48a'%3E%3Cpath d='M8 18q10-14 22-6q-10 14-22 6z'/%3E%3Cpath d='M58 52q4-16 20-16q-4 16-20 16z'/%3E%3C/g%3E%3Cg fill='%23759c60'%3E%3Cpath d='M48 14q12-8 22 2q-12 10-22-2z'/%3E%3Cpath d='M14 56q4-14 18-12q-4 14-18 12z'/%3E%3C/g%3E%3C/svg%3E")}
 .portrait>.face{position:relative;width:7.2rem;height:7.6rem;margin-bottom:-.3rem}
 .portrait>img.face{width:6.4rem;height:6.4rem;margin-bottom:.4rem;border-radius:50%;object-fit:cover;border:.3rem solid var(--card)}
-.ribbon{position:relative;z-index:1;margin-top:-.2rem;width:calc(100% - 1.4rem);background:var(--blue);padding:.25rem .3rem .35rem;border-radius:.25rem;transform:rotate(-1.5deg);filter:drop-shadow(0 3px 0 rgba(20,39,31,.18))}
+.ribbon{transition:transform .25s;position:relative;z-index:1;margin-top:-.2rem;width:calc(100% - 1.4rem);background:var(--blue);padding:.25rem .3rem .35rem;border-radius:.25rem;transform:rotate(-1.5deg);filter:drop-shadow(0 3px 0 rgba(20,39,31,.18))}
 .person:nth-of-type(even) .ribbon{transform:rotate(1.5deg)}
 .ribbon::before,.ribbon::after{content:"";position:absolute;z-index:-1;top:.55rem;bottom:-.45rem;width:1.5rem;background:var(--coral)}
 .ribbon::before{left:-.7rem;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,40% 50%)}
@@ -71,7 +81,21 @@ main{flex:1;position:relative;min-height:0}
 .panel{background:var(--card);border:3px solid var(--trunk);border-radius:1.4rem;padding:1.4rem;text-align:left}
 .panel button.primary{width:100%;margin-top:1.2rem}
 dialog{width:min(36rem,96vw);max-height:92dvh;border:4px solid var(--trunk);border-radius:1.4rem;background:var(--card);color:var(--ink);padding:1.3rem;overflow:auto}
-dialog::backdrop{background:rgba(16,45,33,.6)}
+dialog[open]{box-shadow:0 0 0 .35rem var(--sun),0 0 3rem 1rem rgba(255,215,102,.5)}
+dialog::backdrop{background:rgba(16,45,33,.6);backdrop-filter:blur(3px)}
+dialog.personview{width:min(62rem,96vw)}
+.compass{display:grid;gap:.4rem 1.2rem;grid-template-columns:1fr auto 1fr;grid-template-areas:". up ." "left me right" ". down .";align-items:center;clear:both}
+.compass h3{margin:.3rem 0}
+.compass .row{margin-top:.3rem}
+.c-up{grid-area:up;text-align:center} .c-down{grid-area:down;text-align:center} .c-left{grid-area:left;text-align:right} .c-right{grid-area:right}
+.c-up .row,.c-down .row,.partner .row{justify-content:center} .c-left .row{justify-content:flex-end}
+.c-me{grid-area:me;text-align:center;min-width:15rem;padding:.8rem;border-radius:1.6rem;outline:none}
+.c-me .hero{flex-direction:column;justify-content:center;text-align:center;gap:.4rem}
+.c-me .portrait{zoom:1.35;filter:drop-shadow(0 0 .5rem #ffd766)}
+.c-me:focus-visible{filter:drop-shadow(0 0 1.4rem rgba(255,215,102,.9))}
+@media(max-width:820px){.compass{display:flex;flex-direction:column;align-items:stretch}
+ .c-me{order:0}.c-down{order:1}.c-left{order:2}.c-right{order:3}.c-up{order:4}
+ .c-up,.c-down,.c-left,.c-right{text-align:left}.c-up .row,.c-down .row,.c-left .row,.partner .row{justify-content:flex-start}.c-me .portrait{zoom:1}}
 .close{float:right;margin:0 0 .5rem .8rem}
 .hero{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
 .hero .portrait>.face{margin-bottom:.2rem}
@@ -355,13 +379,38 @@ function layoutUnits(){
   for (let i=0, moved=true; moved && i<units.length; i++){ moved = false; for (const u of units) for (const d of u.down) if (d.gen <= u.gen){ d.gen = u.gen+1; moved = true; } }
   for (const u of [...units].sort((a,b)=>b.gen-a.gen)) if (u.down.size) u.gen = Math.min(...[...u.down].map(d=>d.gen)) - 1;
   const min = Math.min(0,...units.map(u=>u.gen)); units.forEach(u => u.gen -= min);
-  return {units, unitOf};
+
+  // Brothers and sisters stay together, oldest first: each unit joins the family its own person was born into.
+  const famKey = id => [...get(parents,id)].sort().join();
+  const famSize = new Map();
+  for (const id of parents.keys()) famSize.set(famKey(id), (famSize.get(famKey(id)) || 0) + 1);
+  for (const u of units){
+    let best = null;
+    for (const m of u.members){
+      if (!get(parents,m).length) continue;
+      const n = famSize.get(famKey(m));
+      if (!best || n > best.n || (n === best.n && byAge(m,best.m) < 0)) best = {m, n};
+    }
+    if (best){ u.group = famKey(best.m); u.sib = best.m; }
+  }
+
+  // Everyone with no known parents starts a family line of their own (a couple who both have none start one together).
+  const clusterOf = new Map(), clusters = [];
+  const founder = id => !get(parents,id).length;
+  for (const id of [...people.keys()].sort(byAge)) if (founder(id) && !clusterOf.has(id)){
+    const c = {members:[], unit:unitOf.get(id)}; clusters.push(c);
+    const todo = [id]; clusterOf.set(id,c);
+    while (todo.length){ const x = todo.pop(); c.members.push(x); for (const n of get(mates,x)) if (founder(n) && !clusterOf.has(n)){ clusterOf.set(n,c); todo.push(n); } }
+  }
+  clusters.forEach((c,i) => c.index = i);
+  return {units, unitOf, clusters, clusterOf};
 }
 
 /* ---------- tree view ---------- */
+const HUES = [158, 8, 214, 40, 282, 334, 96, 190, 22];   // one colour for each family line
 function drawTree(canvas){
-  const f = rem(), W = f*11, H = f*15.4, PAIR = f*1.4, GAP = f*2.4, ROW = H + f*3.4, PAD = f*4;
-  const {units, unitOf} = layoutUnits();
+  const f = rem(), W = f*11, H = f*15.4, PAIR = f*1.4, GAP = f*2.4, PAD = f*4, GROUND = f*7.5;
+  const {units, unitOf, clusters, clusterOf} = layoutUnits();
   const layers = []; const seen = new Set();
   const visit = u => { if (seen.has(u)) return; seen.add(u); (layers[u.gen] ||= []).push(u); [...u.down].forEach(visit); };
   [...units].sort((a,b)=>a.gen-b.gen).forEach(visit);
@@ -370,7 +419,7 @@ function drawTree(canvas){
   const offset = (u,id) => -width(u)/2 + W/2 + u.members.indexOf(id)*(W+PAIR);
   const px = id => unitOf.get(id).x + offset(unitOf.get(id), id);
   const mean = a => a.reduce((s,v)=>s+v,0)/a.length;
-
+  
   // Keep the given order, never overlap, stay as close as possible to where each wants to be.
   function pack(layer){
     const sep = []; let acc = 0;
@@ -383,7 +432,17 @@ function drawTree(canvas){
     });
     let i = 0; for (const b of blocks) for (let k=0;k<b.n;k++,i++) layer[i].x = b.sum/b.n + sep[i];
   }
-  layers.forEach(l => { let x = 0; l.forEach(u => { u.x = x + width(u)/2; x += width(u)+GAP; }); });
+  // Brothers and sisters are kept in one block, oldest on the left; blocks are ordered by where they want to be.
+  function orderLayer(layer){
+    const blocks = new Map();
+    layer.forEach((u,i) => { const k = u.group || "#"+i; (blocks.get(k) || blocks.set(k,[]).get(k)).push(u); });
+    const list = [...blocks.values()].map(us => ({us: us.sort((a,b)=>byAge(a.sib,b.sib)), want: mean(us.map(u=>u.want))}));
+    list.sort((a,b)=>a.want-b.want);
+    layer.splice(0, layer.length, ...list.flatMap(b=>b.us));
+  }
+  const place = l => { let x = 0; l.forEach(u => { u.x = x + width(u)/2; x += width(u)+GAP; }); };
+  layers.forEach(place);
+  layers.forEach(l => { l.forEach(u => u.want = u.x); orderLayer(l); place(l); });
   function sweep(down){
     const order = down ? layers : [...layers].reverse();
     for (const layer of order){
@@ -399,9 +458,7 @@ function drawTree(canvas){
           const [a,b] = u.members.map(k); if (a != null && b != null && a > b) u.members.reverse();
         }
       }
-      layer.sort((a,b) => a.want - b.want);
-      // brothers and sisters: oldest on the left
-      layer.sort((a,b) => Math.abs(a.want-b.want) < 1 ? byAge(a.members[0], b.members[0]) : 0);
+      orderLayer(layer);
       pack(layer);
     }
   }
@@ -410,83 +467,168 @@ function drawTree(canvas){
 
   const left = Math.min(...units.map(u=>u.x-width(u)/2)), right = Math.max(...units.map(u=>u.x+width(u)/2));
   units.forEach(u => u.x += PAD - left);
-  const GROUND = f*7.5, totalW = right-left + PAD*2, totalH = PAD/2 + layers.length*ROW + GROUND;
-  const top = gen => PAD/2 + (layers.length-1-gen)*ROW;   // oldest at the bottom, like a real tree
-  const floor = top(0) + H + GROUND - f*3;
+  const totalW = right-left + PAD*2;
 
-  let wood = "", greenery = "", hearts = "";
-  const BARK = "#14503f", GREENS = ["#4f8a4c","#7fa862","#2f6b47"];
-  let seed = 0;
-  function branch(points, lineage){
-    const d = "M" + points.map(p=>p.join(" ")).join("L");
-    wood += stroke(d, BARK, lineage ? f*.85 : f*.45);
-    if (lineage) wood += stroke(d, "#ffd766", f*.22);
-    for (let i=1;i<points.length;i++){
-      const [x1,y1] = points[i-1], [x2,y2] = points[i], length = Math.hypot(x2-x1,y2-y1);
-      const along = Math.atan2(y2-y1,x2-x1)*180/Math.PI;
-      for (let t=f*1.3; t<length-f*.5; t+=f*2.3){
-        seed++; const side = seed%2 ? 1 : -1, x = x1+(x2-x1)*t/length, y = y1+(y2-y1)*t/length;
-        greenery += leaf(x, y, along + side*55, f/24, GREENS[seed%3]);
-      }
-    }
-  }
-
-  const line = meId ? ancestors(meId) : new Map();
+  // ----- one drawing of every family: a stem up from the parents, one bar, one drop to each child
+  const coupled = ids => ids.length === 2 && unitOf.get(ids[0]) === unitOf.get(ids[1]) && Math.abs(unitOf.get(ids[0]).members.indexOf(ids[0]) - unitOf.get(ids[0]).members.indexOf(ids[1])) === 1;
   const families = new Map();
   for (const [child,ps] of parents){
     const key = [...ps].sort().join();
     (families.get(key) || families.set(key,{ps, children:[]}).get(key)).children.push(child);
   }
-  const lanes = [];
   const fams = [...families.values()].map(fm => {
-    const ax = mean(fm.ps.map(px)), xs = fm.children.map(px);
-    return {...fm, ax, gen:Math.max(...fm.ps.map(p=>unitOf.get(p).gen)), lo:Math.min(ax,...xs), hi:Math.max(ax,...xs)};
-  }).sort((a,b)=>a.gen-b.gen || a.lo-b.lo);
-  for (const fm of fams){ // families that would overlap get their own height
-    const row = (lanes[fm.gen] ||= []);
-    let i = row.findIndex(end => end < fm.lo - 10); if (i < 0) i = row.length; row[i] = fm.hi; fm.lane = i;
+    const gen = Math.max(...fm.ps.map(p=>unitOf.get(p).gen)), pair = coupled(fm.ps);
+    const stems = pair ? [{x:mean(fm.ps.map(px))}] : fm.ps.map(p => ({x:px(p), p, gen:unitOf.get(p).gen}));
+    const drops = fm.children.map(c => ({x:px(c), c}));
+    const xs = [...stems, ...drops].map(s=>s.x);
+    return {...fm, gen, pair, stems, drops, lo:Math.min(...xs), hi:Math.max(...xs)};
+  });
+  // Families whose bars would overlap get their own height, ordered so that as few lines as possible cross.
+  const lanes = [], margin = f*1.2;
+  const overlap = (a,b) => a.lo - margin < b.hi && b.lo - margin < a.hi;
+  const crossings = (up, low) => up.stems.filter(s => s.x > low.lo+1 && s.x < low.hi-1).length + low.drops.filter(d => d.x > up.lo+1 && d.x < up.hi-1).length;
+  for (let g=0; g<layers.length; g++){
+    const F = fams.filter(fm => fm.gen === g && fm.hi - fm.lo > f*3).sort((a,b)=>a.lo-b.lo);   // first = lowest
+    if (!F.length) continue;
+    for (let pass=0, moved=true; moved && pass<40; pass++){
+      moved = false;
+      for (let i=0;i<F.length-1;i++){ const a = F[i], b = F[i+1];
+        if (overlap(a,b) && crossings(b,a) > crossings(a,b)){ F[i] = b; F[i+1] = a; moved = true; } }
+    }
+    F.forEach((fm,i) => { fm.lane = 0; for (let j=0;j<i;j++) if (overlap(F[j],fm)) fm.lane = Math.max(fm.lane, F[j].lane+1); });
+    lanes[g] = Math.max(...F.map(fm=>fm.lane)) + 1;
   }
+  const gapAbove = g => f*2.3 + (lanes[g]||0)*f*.85;
+  const topY = []; { let y = PAD/2; for (let g=layers.length-1; g>=0; g--){ topY[g] = y; y += H + (g ? gapAbove(g-1) : 0); } }   // oldest at the bottom, like a real tree
+  const floor = topY[0] + H + GROUND - f*3, totalH = topY[0] + H + GROUND;
   const photoMid = f*4.4;
-  const coupled = ids => ids.length === 2 && unitOf.get(ids[0]) === unitOf.get(ids[1]) && Math.abs(unitOf.get(ids[0]).members.indexOf(ids[0]) - unitOf.get(ids[0]).members.indexOf(ids[1])) === 1;
+
+  // ----- colours: every family line has one, and a child gets a blend of its parents'
+  const mixes = new Map();
+  function mixOf(id, trail = new Set()){
+    if (mixes.has(id)) return mixes.get(id);
+    const ps = get(parents,id), m = new Map();
+    if (!ps.length || trail.has(id)) m.set(clusterOf.get(id)?.index ?? 0, 1);
+    else { trail.add(id); for (const p of ps) for (const [i,w] of mixOf(p,trail)) m.set(i, (m.get(i)||0) + w/ps.length); trail.delete(id); }
+    mixes.set(id,m); return m;
+  }
+  const hueOf = mix => { let sx = 0, sy = 0; for (const [i,w] of mix){ const a = HUES[i % HUES.length]*Math.PI/180; sx += w*Math.cos(a); sy += w*Math.sin(a); } return Math.round((Math.atan2(sy,sx)*180/Math.PI + 360) % 360); };
+  const clusterX = c => mean(c.members.map(px));
+  const hsl = (h,s,l,a=1) => `hsla(${h},${s}%,${l}%,${a})`;
+  const personHue = id => hueOf(mixOf(id));
+  const famHue = fm => { const m = new Map(); for (const p of fm.ps) for (const [i,w] of mixOf(p)) m.set(i, (m.get(i)||0) + w/fm.ps.length); return hueOf(m); };
+  const lineCol = h => hsl(h, 62, 38);
+
+  let defs = "", n = 0, clouds = "", wood = "", wires = "", greenery = "", hearts = "";
+  const grad = (x1,y1,x2,y2,c1,c2) => { const id = "g"+(n++); defs += `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient>`; return `url(#${id})`; };
+  const rounded = (pts, r) => {
+    pts = pts.filter((p,i) => !i || Math.hypot(p[0]-pts[i-1][0], p[1]-pts[i-1][1]) > .01);
+    let d = `M${pts[0][0]} ${pts[0][1]}`;
+    for (let i=1;i<pts.length-1;i++){
+      const [ax,ay] = pts[i-1], [x,y] = pts[i], [bx,by] = pts[i+1];
+      const l1 = Math.hypot(x-ax,y-ay), l2 = Math.hypot(bx-x,by-y), k = Math.min(r, l1/2, l2/2);
+      d += `L${x-(x-ax)/l1*k} ${y-(y-ay)/l1*k}Q${x} ${y} ${x+(bx-x)/l2*k} ${y+(by-y)/l2*k}`;
+    }
+    return d + `L${pts.at(-1)[0]} ${pts.at(-1)[1]}`;
+  };
+  const line = meId ? ancestors(meId) : new Map();
+  const HALO = "#eef5e3";
+  let seed = 7; const rnd = () => (seed = (seed*1664525 + 1013904223) >>> 0) / 4294967296;
   for (const fm of fams){
-    const starts = coupled(fm.ps) ? [[fm.ax, top(fm.gen)+photoMid]] : fm.ps.map(p => [px(p), top(unitOf.get(p).gen)+f*5]);
-    const bus = top(fm.gen) - f*.9 - (fm.lane % 4)*f*.7;
-    for (const c of fm.children)
-      for (const [sx,sy] of starts) branch([[sx,sy],[sx,bus],[px(c),bus],[px(c),top(unitOf.get(c).gen)+f*9]], line.has(c));
+    const hue = famHue(fm), col = lineCol(hue), r = f*.7;
+    const bus = fm.hi - fm.lo > f*3, busY = topY[fm.gen] - f*1.3 - (fm.lane||0)*f*.85;
+    const mine = fm.children.some(c => line.has(c)), parts = [];
+    const endY = d => topY[unitOf.get(d.c).gen] + f*9;
+    for (const s of fm.stems){
+      const y0 = fm.pair ? topY[fm.gen] + photoMid : topY[s.gen] + f*.6;
+      const paint = fm.pair || !s.p ? col : grad(s.x, y0, s.x, busY, lineCol(personHue(s.p)), col);
+      if (!bus){
+        for (const d of fm.drops){ const y1 = endY(d), m = (y0+y1)/2;
+          parts.push({d:`M${s.x} ${y0}C${s.x} ${m} ${d.x} ${m} ${d.x} ${y1}`, paint, w:mine || line.has(d.c)}); }
+        continue; }
+      const pts = [[s.x,y0],[s.x,busY]];
+      if (s.x - fm.lo < 1) pts.push([s.x + Math.min(r*3, (fm.hi-fm.lo)/2), busY]);
+      else if (fm.hi - s.x < 1) pts.push([s.x - Math.min(r*3, (fm.hi-fm.lo)/2), busY]);
+      parts.push({d:rounded(pts,r), paint, w:mine});
+    }
+    if (bus){
+      parts.push({d:`M${fm.lo+r} ${busY}H${fm.hi-r}`, paint:col, w:mine});
+      for (const d of fm.drops){
+        const pts = [[d.x,endY(d)],[d.x,busY]];
+        if (d.x - fm.lo < 1) pts.push([d.x + Math.min(r*3, (fm.hi-fm.lo)/2), busY]);
+        else if (fm.hi - d.x < 1) pts.push([d.x - Math.min(r*3, (fm.hi-fm.lo)/2), busY]);
+        parts.push({d:rounded(pts,r), paint:col, w:line.has(d.c)});
+        for (let y=busY-f*2.2, k=0; y > endY(d)+f*3.5; y -= f*3.4, k++)   // a few leaves along the way
+          greenery += `<path transform="translate(${d.x} ${y}) rotate(${k%2 ? -125 : -55}) scale(${f/26})" d="M0 0Q9 -11 22 0Q9 11 0 0Z" fill="${hsl(hue,52,46)}"/>`;
+      }
+    }
+    const thick = p => p.w ? f*.64 : f*.44;
+    for (const p of parts) wires += `<path d="${p.d}" fill="none" stroke="${p.w ? "#ffe27a" : HALO}" stroke-width="${thick(p)+f*.5}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    for (const p of parts) wires += `<path d="${p.d}" fill="none" stroke="${p.paint}" stroke-width="${thick(p)}" stroke-linecap="round" stroke-linejoin="round"/>`;
   }
   for (const u of units) for (let i=1;i<u.members.length;i++)
     if (get(mates,u.members[i-1]).includes(u.members[i])){
-      const a = px(u.members[i-1]), b = px(u.members[i]), y = top(u.gen)+photoMid;
-      wood += stroke(`M${a+f*3} ${y}H${b-f*3}`, "#ee7f74", f*.3);
+      const [A,B] = [u.members[i-1], u.members[i]], a = px(A), b = px(B), y = topY[u.gen]+photoMid;
+      hearts += stroke(`M${a+f*3} ${y}H${b-f*3}`, grad(a+f*3,y,b-f*3,y,lineCol(personHue(A)),lineCol(personHue(B))), f*.36);
       hearts += `<path transform="translate(${(a+b)/2} ${y}) scale(${f/20})" d="M0 12C-22 -4 -12 -19 0 -7C12 -19 22 -4 0 12Z" fill="#ee5f66" stroke="#fffdf4" stroke-width="3"/>`;
     }
 
-  // the trunk grows out of the biggest family among the oldest generation
-  const roots = fams.filter(fm => fm.ps.every(p => !get(parents,p).length)).sort((a,b) => a.gen-b.gen || b.children.length-a.children.length);
-  const tx = roots.length ? roots[0].ax : mean((layers[0]||[]).map(u=>u.x));
-  const base = top(0)+f*7;
-  const trunk = shape(`M${tx-f*1.2} ${base}L${tx+f*1.2} ${base}C${tx+f} ${floor-f*3} ${tx+f*1.6} ${floor-f} ${tx+f*4} ${floor}L${tx-f*4} ${floor}C${tx-f*1.6} ${floor-f} ${tx-f} ${floor-f*3} ${tx-f*1.2} ${base}Z`, BARK)
-    + stroke(`M${tx-f*.4} ${floor-f*.6}q${-f*.2} ${-f*2} ${f*.1} ${-f*3.5}M${tx+f*.6} ${floor-f*.4}v${-f*2}`, "rgba(255,255,255,.16)", f*.18);
+  // ----- the leaves behind everyone take their family's colour and melt into each other
+  for (const u of units) for (const id of u.members){
+    const x = px(id), cy = topY[u.gen] + H*.42, h = personHue(id), gid = "c"+(n++);
+    defs += `<radialGradient id="${gid}"><stop offset="0" stop-color="${hsl(h,60,58,.5)}"/><stop offset="1" stop-color="${hsl(h,60,58,0)}"/></radialGradient>`;
+    clouds += `<ellipse cx="${x}" cy="${cy}" rx="${W*1.15}" ry="${H*.9}" fill="url(#${gid})"/>`;
+    for (let k=0;k<16;k++)
+      clouds += `<path transform="translate(${x+(rnd()*2-1)*W*1.05} ${cy+(rnd()*2-1)*H*.8}) rotate(${Math.round(rnd()*360)}) scale(${f/(9+rnd()*6)})" d="M0 0Q9 -11 22 0Q9 11 0 0Z" fill="${hsl(h+Math.round(rnd()*24-12),55,46+Math.round(rnd()*18),.5)}"/>`;
+  }
+
+  // ----- a trunk for every family line, in that family's colour
+  const trunkBase = (x, top, h) => shape(`M${x-f*1.2} ${top}L${x+f*1.2} ${top}C${x+f} ${floor-f*3} ${x+f*1.6} ${floor-f} ${x+f*4} ${floor}L${x-f*4} ${floor}C${x-f*1.6} ${floor-f} ${x-f} ${floor-f*3} ${x-f*1.2} ${top}Z`, hsl(h,38,26))
+    + stroke(`M${x-f*.4} ${floor-f*.6}q${-f*.2} ${-f*2} ${f*.1} ${-f*3.5}M${x+f*.6} ${floor-f*.4}v${-f*2}`, "rgba(255,255,255,.16)", f*.18);
+  const stump = (x, top, bottom, h) => shape(`M${x-f*1.2} ${top}L${x+f*1.2} ${top}C${x+f*1.2} ${bottom-f*1.6} ${x+f*2} ${bottom-f*.5} ${x+f*2.8} ${bottom}L${x-f*2.8} ${bottom}C${x-f*2} ${bottom-f*.5} ${x-f*1.2} ${bottom-f*1.6} ${x-f*1.2} ${top}Z`, hsl(h,38,26));
+  const trunks = [];
+  for (const c of clusters){
+    const h = HUES[c.index % HUES.length], x0 = clusterX(c), g = c.unit.gen;
+    if (!g){ wood += trunkBase(x0, topY[0] + f*7, h); trunks.push({c, x:x0}); continue; }
+    // a family line that starts higher up grows straight down to the ground if the way is free, else it stands on a little stump
+    const rows = []; for (let k=0;k<g;k++) rows.push(layers[k].flatMap(u => u.members.map(id => [px(id)-W/2-f*.4, px(id)+W/2+f*.4])));
+    let found = null;
+    for (let d=0; d<=f*3.3 && found === null; d+=f*.4) for (const x of d ? [x0-d, x0+d] : [x0])
+      if (rows.every(row => row.every(([a,b]) => x+f*1.4 < a || x-f*1.4 > b))){ found = x; break; }
+    if (found !== null){ wood += trunkBase(found, topY[g] + f*7, h); trunks.push({c, x:found}); }
+    else wood += stump(x0, topY[g] + f*7, topY[g] + H + f*2.6, h);
+  }
   let grass = stroke(`M${f} ${floor}H${totalW-f}`, "#7fa862", f*.3);
+  const GREENS = ["#4f8a4c","#7fa862","#2f6b47"];
   for (let x=f*2, i=0; x<totalW-f; x+=f*2.7, i++)
     grass += stroke(`M${x} ${floor}q${-f*.2} ${-f*.7} ${-f*.6} ${-f*.9}M${x} ${floor}v${-f*(.9+(i%3)*.3)}M${x} ${floor}q${f*.2} ${-f*.7} ${f*.6} ${-f*.8}`, GREENS[i%3], f*.16);
 
-  canvas.append(pic(`0 0 ${totalW} ${totalH}`, grass + trunk + wood + greenery + hearts, "", `width:${totalW}px;height:${totalH}px`));
+  const root = `<defs>${defs}</defs>`;
+  canvas.append(pic(`0 0 ${totalW} ${totalH}`, root + grass + clouds + wood + wires + greenery + hearts, "", `width:${totalW}px;height:${totalH}px`));
+
+  // name tags on the trunks (one big sign when there is only one)
   const since = Math.min(...[...people.values()].map(p=>year(p.born)));
-  canvas.append(h("div",{style:`position:absolute;left:${tx}px;top:${floor+f*.3}px;transform:translateX(-50%) rotate(-2deg);background:#c99f62;border:3px solid #7a5530;border-radius:.4rem;padding:.2rem 1.2rem;font-weight:700;white-space:nowrap;box-shadow:0 4px 0 rgba(20,39,31,.2)`},
-    since < 9999 ? `♥ Our roots, since ${since} ♥` : "♥ Our roots ♥"));
-  canvas.append(prop("coffee", tx-f*11, floor-f*3.9, f*4.4), prop("mango", tx-f*15.5, floor-f*3.6, f*4), prop("marigold", tx+f*6.5, floor-f*3.8, f*4), prop("marigold", tx+f*9.3, floor-f*3, f*3.1), prop("bird", tx+f*12.5, floor-f*3.4, f*3.6));
+  const tagEnds = [];
+  trunks.sort((a,b)=>a.x-b.x).forEach(t => {
+    const text = trunks.length === 1 ? (since < 9999 ? `♥ Our roots, since ${since} ♥` : "♥ Our roots ♥")
+      : "♥ " + t.c.members.map(m => people.get(m).full_name.split(" ")[0]).join(" & ") + " ♥";
+    const w = (text.length*.62 + 2.6)*f; let row = tagEnds.findIndex(e => e < t.x - w/2 - f*.5); if (row < 0) row = tagEnds.length; tagEnds[row] = t.x + w/2;
+    canvas.append(h("div",{style:`position:absolute;left:${t.x}px;top:${floor+f*.3+row*f*2.6}px;transform:translateX(-50%) rotate(${row%2 ? 2 : -2}deg);background:#c99f62;border:3px solid #7a5530;border-radius:.4rem;padding:.2rem 1.2rem;font-weight:700;white-space:nowrap;box-shadow:0 4px 0 rgba(20,39,31,.2)`}, text));
+  });
+  const first_ = trunks[0], last_ = trunks.at(-1);
+  canvas.append(prop("coffee", Math.max(f, first_.x-f*11), floor-f*3.9, f*4.4), prop("mango", Math.max(f*.2, first_.x-f*15.5), floor-f*3.6, f*4),
+    prop("marigold", last_.x+f*6.5, floor-f*3.8, f*4), prop("marigold", last_.x+f*9.3, floor-f*3, f*3.1), prop("bird", last_.x+f*12.5, floor-f*3.4, f*3.6));
 
   const at = new Map();
   for (const u of units) for (const id of u.members){
-    const x = px(id), y = top(u.gen); at.set(id,[x,y+H/2]);
+    const x = px(id), y = topY[u.gen]; at.set(id,[x,y+H/2]);
     canvas.append(card(id, u.gen, `left:${x-W/2}px;top:${y}px;width:${W}px;height:${H}px`));
   }
-  return {w:totalW, h:totalH, at};
+  return {w:Math.max(totalW, last_.x+f*16.5), h:totalH+f*(2.6*Math.max(0,tagEnds.length-1)), at};
 }
 function card(id, gen, style){
   const p = people.get(id), rel = relation(meId, id);
-  return h("button",{class:"person"+(id===meId?" me":""), style, onclick:()=>openPerson(id), "aria-label":`${p.full_name}. ${rel}`},
+  return h("button",{class:"person"+(id===meId?" me":""), style, "data-id":id, onclick:()=>openPerson(id), "aria-label":`${p.full_name}. ${rel}`},
     portrait(p, gen),
     h("div",{class:"ribbon"},
       h("div",{class:"name"}, p.full_name),
@@ -551,7 +693,7 @@ function drawCircle(canvas){
     const [x,y] = pt(radius[n.depth], n.a);
     const name = (id, partner) => h("button",{style:`display:block;width:100%;border:0;border-radius:0;background:${partner?"#fbd5cf":id===meId?"#ffd766":"#aecbf0"};color:inherit;min-height:0;box-shadow:none;padding:.15rem .3rem`, onclick:()=>openPerson(id)},
       h("div",{class:"name", style:partner?"font-weight:400;font-size:1rem":""}, (partner?"♥ ":"") + people.get(id).full_name));
-    canvas.append(h("div",{style:`position:absolute;left:${x-W/2}px;top:${y}px;transform:translateY(-50%);width:${W}px;background:#fffdf4;border:4px solid ${["#3f6e45","#6b945a","#8fae72"][n.depth%3]};border-radius:1rem;overflow:hidden;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.12)`},
+    canvas.append(h("div",{class:"circlecard", style:`position:absolute;left:${x-W/2}px;top:${y}px;transform:translateY(-50%);width:${W}px;background:#fffdf4;border:4px solid ${["#3f6e45","#6b945a","#8fae72"][n.depth%3]};border-radius:1rem;overflow:hidden;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.12)`},
       name(n.id), n.partners.map(m=>name(m,true))));
     [n.id,...n.partners].forEach(id=>at.set(id,[x,y]));
   }));
@@ -571,6 +713,7 @@ function render(){
       h("span",{class:"grow"}),
       canEdit() && h("button",{class:"primary", onclick:()=>personForm({})}, "+ Add person"),
       h("div",{class:"group"}, h("button",{onclick:size(-1), "aria-label":"Smaller text"},"A−"), h("button",{onclick:size(1), "aria-label":"Bigger text"},"A+")),
+      document.fullscreenEnabled && h("button",{onclick:()=>document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()}, "Full screen"),
       role === "owner" && h("button",{onclick:guard(openAccess)},"Who can see"),
       h("button",{onclick:()=>db.auth.signOut()},"Sign out")),
     main);
@@ -613,6 +756,7 @@ function render(){
     h("button",{onclick:()=>zoomTo(zoom[v]*1.25), "aria-label":"Zoom in"},"+ Bigger"),
     h("button",{onclick:()=>{ zoomTo(Math.min(scroller.clientWidth/dim.w, scroller.clientHeight/dim.h)); }},"Show all"),
     meId && h("button",{onclick:()=>{ zoomTo(1); centre(meId); }},"Find me")));
+  main.append(h("div",{class:"hint"}, "Arrow keys move · Enter opens · Esc goes back"));
   if (v === "circle") main.append(h("div",{class:"key"},
     h("div",{}, h("i",{style:"border-color:#14503f"}), "Children"),
     h("div",{}, h("i",{style:"border-color:#ee7f74"}), "♥ Partner"),
@@ -631,22 +775,35 @@ const closeBtn = d => h("button",{class:"close", onclick:()=>d.close()},"Close �
 function openPerson(id){
   const p = people.get(id), ps = get(parents,id), ms = get(mates,id), cs = [...get(kids,id)].sort(byAge);
   const sibs = [...new Set(ps.flatMap(x=>get(kids,x)))].filter(x=>x!==id).sort(byAge);
-  const chips = (title, ids, unlink) => ids.length ? [h("h3",{},title), h("div",{class:"row"}, ids.map(o => h("span",{class:"chip"},
+  const chip = (o, unlink) => h("span",{class:"chip"},
     h("button",{onclick:()=>openPerson(o)}, people.get(o).full_name),
     canEdit() && unlink && h("button",{class:"danger", "aria-label":`Remove link to ${people.get(o).full_name}`, onclick:guard(async()=>{
       if (!confirm(`Remove the link between ${p.full_name} and ${people.get(o).full_name}? Both people stay in the tree.`)) return;
-      await must(unlink(o)); await refresh(id); })}, "✕"))))] : null;
+      await must(unlink(o)); await refresh(id); })}, "✕"));
+  const block = (cls, title, ids, unlink) => ids.length ? h("div",{class:cls}, h("h3",{},title), h("div",{class:"row"}, ids.map(o => chip(o, unlink)))) : null;
+  const older = sibs.filter(x => byAge(x,id) < 0), younger = sibs.filter(x => byAge(x,id) >= 0);
+  // children are above, parents below, like in the tree; older brothers and sisters on the left, younger on the right
+  const compass = h("div",{class:"compass"},
+    block("c-up", "Children", cs, o=>db.from("parent_child").delete().match({parent_id:id, child_id:o})),
+    block("c-left", "Older brothers and sisters", older),
+    h("div",{class:"c-me", tabindex:"0", role:"group", "aria-label":p.full_name},
+      h("div",{class:"hero"}, portrait(p, 1),
+        h("div",{}, h("h2",{}, p.full_name),
+          [p.called && `Called “${p.called}”`, relation(meId,id), years(p), p.place].filter(Boolean).map(t=>h("div",{},t)))),
+      block("partner", "Partner", ms, o=>{ const [a,b]=[id,o].sort(); return db.from("partners").delete().match({a_id:a,b_id:b}); })),
+    block("c-right", "Younger brothers and sisters", younger),
+    block("c-down", "Parents", ps, o=>db.from("parent_child").delete().match({parent_id:o, child_id:id})));
   const mine = media.filter(m=>m.person_id===id).sort((a,b)=>a.created_at.localeCompare(b.created_at));
   const upload = h("input",{type:"file", multiple:true, accept:"image/*,video/*,audio/*,.pdf", id:"files", onchange:guard(async e=>{
     const files = [...e.target.files];
     for (const [i,file] of files.entries()){ toast(`Uploading ${i+1} of ${files.length}…`); await addMedia(id, file); }
     toast("Saved"); await refresh(id); })});
 
+  const wasOpen = dlg.open;
+  dlg.className = "personview";
   dlg.replaceChildren(...[
     closeBtn(dlg),
-    h("div",{class:"hero"}, portrait(p, 1),
-      h("div",{}, h("h2",{}, p.full_name),
-        [p.called && `Called “${p.called}”`, relation(meId,id), years(p), p.place].filter(Boolean).map(t=>h("div",{},t)))),
+    compass,
     p.notes && h("p",{style:"white-space:pre-wrap"}, p.notes),
     h("div",{class:"row"},
       meId !== id && h("button",{onclick:()=>{ meId=id; store.set("me",id); render(); openPerson(id); }},"This is me"),
@@ -656,10 +813,6 @@ function openPerson(id){
       h("button",{class:"primary", onclick:()=>personForm({rel:"partner", of:id})},"+ Partner"),
       h("button",{class:"primary", onclick:()=>personForm({rel:"child", of:id})},"+ Child"),
       h("button",{class:"primary", onclick:()=> ps.length ? personForm({rel:"sibling", of:id}) : toast("Add a parent first, then you can add brothers and sisters.", true)},"+ Brother or sister"))],
-    chips("Parents", ps, o=>db.from("parent_child").delete().match({parent_id:o, child_id:id})),
-    chips("Partner", ms, o=>{ const [a,b]=[id,o].sort(); return db.from("partners").delete().match({a_id:a,b_id:b}); }),
-    chips("Children", cs, o=>db.from("parent_child").delete().match({parent_id:id, child_id:o})),
-    chips("Brothers and sisters", sibs),
     h("h3",{},"Photos and memories"),
     mine.length ? h("div",{class:"gallery"}, mine.map(m=>figure(p,m))) : h("p",{},"Nothing added yet."),
     canEdit() && [h("label",{for:"files"},"Add photos, videos, voice notes or documents"), upload],
@@ -672,6 +825,17 @@ function openPerson(id){
   ].flat(9).filter(Boolean));
   if (!dlg.open) dlg.showModal();
   dlg.scrollTop = 0;
+  dlg.querySelector(".c-me").focus({preventScroll:true});
+  popIn(id, wasOpen);
+}
+// the view grows out of the picture it was opened from
+function popIn(id, wasOpen){
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const card = $(`.person[data-id="${id}"]`), d = dlg.getBoundingClientRect();
+  if (!wasOpen && card && card.getClientRects().length){
+    const r = card.getBoundingClientRect(), k = Math.max(.08, Math.min(.6, r.width/d.width));
+    dlg.animate([{transform:`translate(${r.left+r.width/2-(d.left+d.width/2)}px,${r.top+r.height/2-(d.top+d.height/2)}px) scale(${k})`, opacity:.2}, {transform:"none", opacity:1}], {duration:420, easing:"cubic-bezier(.2,.9,.25,1)"});
+  } else dlg.animate([{transform:"scale(.94)", opacity:.4}, {transform:"none", opacity:1}], {duration:240, easing:"ease-out"});
 }
 function figure(p, m){
   const url = urls.get(m.path), type = (m.mime||"").split("/")[0], isImg = type==="image" && !/hei[cf]/.test(m.mime);
@@ -807,6 +971,7 @@ async function openAccess(){
   const names = {owner:"Owner", editor:"Can add and change", viewer:"Can only look"};
   const mail = h("input",{type:"email", id:"invite", required:true});
   const kind = h("select",{id:"kind"}, h("option",{value:"viewer"},names.viewer), h("option",{value:"editor"},names.editor));
+  dlg.className = "";
   dlg.replaceChildren(closeBtn(dlg), h("h2",{},"Who can see the tree"),
     ...rows.map(r => h("div",{class:"row", style:"align-items:center;justify-content:space-between"},
       h("div",{}, h("strong",{},r.email), h("div",{}, names[r.role])),
@@ -883,6 +1048,51 @@ async function enter(session){
     problem(missing ? "One setup step left" : "Could not open the tree", missing ? "Run setup.sql in the Supabase SQL Editor, then try again." : e.message);
   }
 }
+
+/* ---------- keyboard and TV remote ---------- */
+// Arrow keys (or the arrows on a TV remote) jump to the nearest thing in that direction; Enter/OK opens; Back or Esc closes.
+const DIRS = {ArrowLeft:"left", ArrowRight:"right", ArrowUp:"up", ArrowDown:"down"};
+const BACK_CODES = new Set([10009, 461]);   // Samsung and LG TV "back" buttons
+const ownsArrows = el => !!el && (el.isContentEditable || ["TEXTAREA","SELECT"].includes(el.tagName) || (el.tagName === "INPUT" && !/^(button|checkbox|submit|reset|file|range|color)$/.test(el.type)));
+const typing = el => !!el && (el.isContentEditable || el.tagName === "TEXTAREA" || (el.tagName === "INPUT" && !/^(button|checkbox|radio|submit|reset|file|range|color)$/.test(el.type)));
+const boxOf = el => (el.closest("label.look") || el).getBoundingClientRect();
+function focusables(scope){
+  return [...scope.querySelectorAll("button, a[href], input, select, textarea, [tabindex='0']")]
+    .filter(el => !el.disabled && el.tabIndex >= 0 && el.type !== "hidden" && el.getClientRects().length && getComputedStyle(el).visibility !== "hidden");
+}
+function goTo(el){
+  el.focus({preventScroll:true});
+  (el.closest(".person, label.look, .circlecard") || el).scrollIntoView({block: el.closest("dialog") ? "nearest" : "center", inline:"center", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"});
+}
+function moveFocus(dir){
+  const scope = formDlg.open ? formDlg : dlg.open ? dlg : document.body, list = focusables(scope), cur = document.activeElement;
+  if (!list.includes(cur)){
+    const start = scope === document.body ? ($(".person.me") || $(".canvas .person") || $(".grid .person") || $(".circlecard button")) : null;
+    const el = start || list[0]; if (el) goTo(el); return;
+  }
+  const c = boxOf(cur), cx = c.left + c.width/2, cy = c.top + c.height/2;
+  let best = null, bestScore = Infinity;
+  for (const el of list){
+    if (el === cur) continue;
+    const r = boxOf(el), dx = r.left + r.width/2 - cx, dy = r.top + r.height/2 - cy;
+    const along = dir === "right" ? dx : dir === "left" ? -dx : dir === "down" ? dy : -dy;
+    const across = dir === "left" || dir === "right" ? Math.abs(dy) : Math.abs(dx);
+    if (along < 4) continue;
+    const score = along + across*2.5;
+    if (score < bestScore){ bestScore = score; best = el; }
+  }
+  if (best) goTo(best);
+}
+addEventListener("keydown", e => {
+  if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+  const dir = DIRS[e.key];
+  if (dir){ if (ownsArrows(document.activeElement)) return; e.preventDefault(); moveFocus(dir); return; }
+  const back = e.key === "GoBack" || e.key === "BrowserBack" || e.key === "XF86Back" || BACK_CODES.has(e.keyCode) || (e.key === "Backspace" && !typing(document.activeElement));
+  if (back){
+    if (formDlg.open){ e.preventDefault(); formDlg.close(); }
+    else if (dlg.open){ e.preventDefault(); dlg.close(); }
+  }
+});
 
 applyTextSize();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
