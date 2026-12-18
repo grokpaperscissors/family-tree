@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Luckiest+Guy&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#17271f;--soft:#3d5248;--paper:#eef5e3;--card:#fffdf4;--line:#b9ccab;--trunk:#14503f;--blue:#aecbf0;--coral:#ee7f74;--sun:#ffd766;--danger:#a11d1d}
-html{font-size:20px}
+html{font-size:125%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 *{box-sizing:border-box}
 body{margin:0;height:100dvh;display:flex;flex-direction:column;color:var(--ink);font-family:"Atkinson Hyperlegible",Verdana,sans-serif;line-height:1.35;
  background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg fill='%237d9077' opacity='.28'%3E%3Ccircle cx='12' cy='20' r='1.6'/%3E%3Ccircle cx='70' cy='9' r='1'/%3E%3Ccircle cx='131' cy='38' r='2'/%3E%3Ccircle cx='40' cy='77' r='1.2'/%3E%3Ccircle cx='104' cy='96' r='1.5'/%3E%3Ccircle cx='18' cy='133' r='1'/%3E%3Ccircle cx='76' cy='146' r='1.8'/%3E%3Ccircle cx='148' cy='128' r='1'/%3E%3Cpath d='M90 52l7-3-4 7zM52 118l8 1-6 5z'/%3E%3C/g%3E%3C/svg%3E")}
@@ -70,9 +70,7 @@ main{flex:1;position:relative;min-height:0}
 .person>*{pointer-events:auto}
 .person:active{transform:none}
 .portrait.round{align-items:flex-end}
-.disc2{flex:none;border-radius:50%;overflow:hidden;border:.28rem solid var(--card);box-shadow:0 3px 0 rgba(20,39,31,.25),0 0 0 .12rem var(--trunk);margin-bottom:.2rem}
-.person.me .disc2{border-color:#ffd766}
-.disc2>.face{display:block;width:100%;height:100%;margin:0;border:0;border-radius:0;object-fit:cover}
+.shaped{display:block;flex:none;overflow:visible;filter:drop-shadow(0 3px 0 rgba(20,39,31,.25));margin-bottom:.2rem}
 .portrait{position:relative;width:9.4rem;height:7.4rem;flex:none;display:flex;justify-content:center;align-items:flex-end;transition:transform .2s}
 .person:hover .portrait{transform:translateY(-4px) rotate(-2deg)}
 .person{transition:filter .25s}
@@ -85,11 +83,7 @@ main{flex:1;position:relative;min-height:0}
 .circlecard button:focus-visible{outline:none;background:#ffe9a0!important}
 .hint{position:absolute;z-index:5;left:1rem;bottom:1rem;background:var(--card);border:3px solid var(--trunk);border-radius:2rem;padding:.35rem 1rem;font-size:.9rem;display:none}
 @media(min-width:900px) and (hover:hover){.hint{display:block}}
-.patch{position:absolute;inset:.5rem .5rem .2rem;border-radius:.5rem .9rem .4rem .8rem;transform:rotate(-2deg)}
-.g0{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='70'%3E%3Crect width='90' height='70' fill='%233f6e45'/%3E%3Cg fill='%235d8c52'%3E%3Cpath d='M8 18q10-14 22-6q-10 14-22 6z'/%3E%3Cpath d='M58 52q4-16 20-16q-4 16-20 16z'/%3E%3C/g%3E%3Cg fill='%232f5a3a'%3E%3Cpath d='M48 14q12-8 22 2q-12 10-22-2z'/%3E%3Cpath d='M14 56q4-14 18-12q-4 14-18 12z'/%3E%3C/g%3E%3C/svg%3E")} .g1{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='70'%3E%3Crect width='90' height='70' fill='%236b945a'/%3E%3Cg fill='%238fb372'%3E%3Cpath d='M8 18q10-14 22-6q-10 14-22 6z'/%3E%3Cpath d='M58 52q4-16 20-16q-4 16-20 16z'/%3E%3C/g%3E%3Cg fill='%23537f4a'%3E%3Cpath d='M48 14q12-8 22 2q-12 10-22-2z'/%3E%3Cpath d='M14 56q4-14 18-12q-4 14-18 12z'/%3E%3C/g%3E%3C/svg%3E")} .g2{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='70'%3E%3Crect width='90' height='70' fill='%238fae72'/%3E%3Cg fill='%23abc48a'%3E%3Cpath d='M8 18q10-14 22-6q-10 14-22 6z'/%3E%3Cpath d='M58 52q4-16 20-16q-4 16-20 16z'/%3E%3C/g%3E%3Cg fill='%23759c60'%3E%3Cpath d='M48 14q12-8 22 2q-12 10-22-2z'/%3E%3Cpath d='M14 56q4-14 18-12q-4 14-18 12z'/%3E%3C/g%3E%3C/svg%3E")}
-.portrait>.face{position:relative;width:7.2rem;height:7.6rem;margin-bottom:-.3rem}
-.portrait>img.face{width:6.4rem;height:6.4rem;margin-bottom:.4rem;border-radius:50%;object-fit:cover;border:.3rem solid var(--card)}
-.ribbon{transition:transform .25s;position:relative;z-index:1;margin-top:-.2rem;width:calc(100% - 1.4rem);background:var(--blue);padding:.25rem .3rem .35rem;border-radius:.25rem;transform:rotate(-1.5deg);filter:drop-shadow(0 3px 0 rgba(20,39,31,.18))}
+.ribbon{transition:transform .25s;position:relative;z-index:1;margin-top:-.2rem;width:calc(100% - 1rem);background:var(--blue);padding:.25rem .3rem .35rem;border-radius:.25rem;transform:rotate(-1.5deg);filter:drop-shadow(0 3px 0 rgba(20,39,31,.18))}
 .person:nth-of-type(even) .ribbon{transform:rotate(1.5deg)}
 .ribbon::before,.ribbon::after{content:"";position:absolute;z-index:-1;top:.55rem;bottom:-.45rem;width:1.5rem;background:var(--coral)}
 .ribbon::before{left:-.7rem;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,40% 50%)}
@@ -123,7 +117,6 @@ dialog.personview{width:min(62rem,96vw)}
  .c-up,.c-down,.c-left,.c-right{text-align:left}.c-up .row,.c-down .row,.c-left .row,.partner .row{justify-content:flex-start}.c-me .portrait{zoom:1}}
 .close{float:right;margin:0 0 .5rem .8rem}
 .hero{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
-.hero .portrait>.face{margin-bottom:.2rem}
 .row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
 fieldset{border:0;padding:0;margin:1rem 0 0;min-width:0}
 legend{font-weight:700;padding:0;margin-bottom:.4rem}
@@ -133,7 +126,7 @@ legend{font-weight:700;padding:0;margin-bottom:.4rem}
 label.look{position:relative;margin:0;font-weight:400;cursor:pointer}
 label.look input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;margin:0}
 .tile{display:flex;flex-direction:column;align-items:center;height:100%;border:3px solid var(--line);border-radius:1rem;background:#fff;padding:.3rem;text-align:center;font-size:.85rem;line-height:1.15}
-.tile svg{width:4.4rem;height:5.1rem}
+.tile svg{width:4.6rem;height:4.6rem;border-radius:50%}
 .swatch{width:2.6rem;height:2.6rem;border-radius:50%}
 label.look input:checked+.tile{border-color:var(--trunk);box-shadow:0 0 0 3px var(--trunk)}
 label.look input:checked+.tile:not(.swatch){background:var(--sun)}
@@ -148,7 +141,80 @@ label.look input:focus-visible+.tile{outline:4px solid #1d6fb8;outline-offset:2p
 .error{color:var(--danger);font-weight:700}
 #toast{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:2rem;padding:.8rem 1.2rem;width:max-content;max-width:92vw;margin:0;border:0}
 #toast.bad{background:var(--danger)}
-@media(max-width:700px){html{font-size:18px} header .title{font-size:1.8rem;width:100%} header button{padding:.3rem .65rem} header .grow{display:none} .key{display:none}}
+/* people chips, small, with a tiny picture and a remove icon */
+.ichip{display:inline-flex;align-items:center;max-width:100%;border:1px solid #79747e;border-radius:.6rem;background:var(--card)}
+.ichip>button{background:none;border:0;box-shadow:none;min-height:0;border-radius:0}
+.ichip .ichip-main{display:flex;align-items:center;gap:.45rem;height:2.3rem;padding:0 .6rem 0 .35rem;font-size:.95rem;border-radius:.55rem 0 0 .55rem;text-align:left}
+.ichip .ichip-main:hover,.ichip .ichip-x:hover{background:rgba(20,80,63,.1)}
+.ichip .ichip-main .shaped{margin:0;filter:none;width:1.65rem!important;height:1.65rem!important}
+.ichip .ichip-x{width:2rem;height:2.3rem;padding:0;display:grid;place-items:center;border-radius:0 .55rem .55rem 0}
+.ichip .ichip-x svg{width:1.05rem;height:1.05rem}
+.ichip:not(:has(.ichip-x)) .ichip-main{border-radius:.55rem;padding-right:.7rem}
+.sub{font-weight:400;color:#625b70;margin-left:.35rem;font-size:.9em}
+/* top row of a person's view: trash on the left, close on the right */
+.dtop{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-bottom:.5rem}
+.dtop .close{float:none;margin:0}
+.iconbtn{width:2.9rem;height:2.9rem;padding:0;display:grid;place-items:center;border-radius:50%}
+.iconbtn svg{width:1.5rem;height:1.5rem}
+/* editing the layout */
+.editbar{position:absolute;z-index:6;left:0;right:0;margin:0 auto;width:max-content;top:.8rem;display:flex;align-items:center;gap:.8rem;background:#ece6f0;color:#1d1b20;border-radius:1.2rem;padding:.5rem .6rem .5rem 1.1rem;box-shadow:0 4px 14px rgba(0,0,0,.28);max-width:min(40rem,94%);box-sizing:border-box;font-size:.95rem;line-height:1.25}
+.editbar .tbtn{flex:none}
+.editing .person{cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.editing .person:hover .portrait{transform:none}
+.person.lifted{z-index:30;cursor:grabbing;filter:drop-shadow(0 .9rem .8rem rgba(0,0,0,.35));transition:none}
+.person.lifted .portrait{transform:none!important}
+.dropmark{position:absolute;z-index:29;width:.5rem;margin-left:-.25rem;border-radius:.3rem;background:#6750a4;box-shadow:0 0 .8rem #b69df8;pointer-events:none}
+/* Material-style dialog, text fields, menu and buttons */
+.tbtn{background:none;border:0;box-shadow:none;color:#6750a4;font-weight:700;border-radius:100px;padding:.5rem 1.1rem;min-height:2.7rem}
+.tbtn:hover{background:rgba(103,80,164,.09)} .tbtn:active{transform:none;background:rgba(103,80,164,.16)}
+dialog.m3{width:min(34rem,94vw);max-height:90dvh;border:0;border-radius:1.75rem;background:#ece6f0;color:#1d1b20;padding:0;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+dialog.m3[open]{display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+dialog.m3::backdrop{background:rgba(29,27,32,.45);backdrop-filter:none}
+.m3 form,.m3 .m3body{display:flex;flex-direction:column;min-height:0;flex:1}
+.m3 .scrollpart{overflow:auto;padding:1.5rem 1.5rem .5rem;flex:1}
+.m3 h2{font-size:1.5rem;font-weight:400;margin:0 0 .5rem;line-height:1.25}
+.m3 .support{margin:0 0 .4rem;color:#49454f;font-size:1rem}
+.m3 .actions{display:flex;justify-content:flex-end;gap:.5rem;padding:.8rem 1.5rem 1.2rem}
+.m3 h3{font-size:1.05rem;margin:1.3rem 0 .3rem;font-weight:700}
+.m3 label.inline{margin:.2rem 1rem .2rem 0}
+.m3 input[type=radio],.m3 input[type=checkbox]{accent-color:#6750a4}
+.m3 fieldset legend{font-weight:700;color:#49454f}
+.m3 .tile{background:#fff;border-color:#cac4d0}
+.m3 label.look input:checked+.tile:not(.swatch){border-color:#6750a4;box-shadow:0 0 0 3px #6750a4;background:#e8def8}
+.m3 label.look input:checked+.swatch{border-color:#fff;box-shadow:0 0 0 3px #6750a4}
+.m3 label.look input:focus-visible+.tile{outline:3px solid #6750a4}
+.m3 .lookgroup{color:#49454f}
+.tf{position:relative;margin:1.05rem 0 0}
+.tf>input,.tf>textarea{width:100%;display:block;min-height:3.5rem;background:transparent;border:1px solid #79747e;border-radius:.25rem;padding:.9rem 2.8rem .9rem .95rem;color:#1d1b20;font-size:1rem}
+.tf>textarea{min-height:6.5rem;resize:vertical;padding-right:.95rem}
+.tf>input:hover,.tf>textarea:hover{border-color:#1d1b20}
+.tf>input:focus,.tf>textarea:focus{border:2px solid #6750a4;padding:calc(.9rem - 1px) calc(2.8rem - 1px) calc(.9rem - 1px) calc(.95rem - 1px);outline:0}
+.tf>textarea:focus{padding-right:calc(.95rem - 1px)}
+.tf>label{position:absolute;left:.7rem;top:1.75rem;transform:translateY(-50%);margin:0;padding:0 .3rem;background:#ece6f0;color:#49454f;font-weight:400;font-size:1rem;line-height:1.1;pointer-events:none;transition:top .12s,font-size .12s,color .12s;max-width:calc(100% - 3.4rem);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tf>textarea~label{top:1.75rem}
+.tf>input:focus~label,.tf>input:not(:placeholder-shown)~label,.tf>textarea:focus~label,.tf>textarea:not(:placeholder-shown)~label{top:0;font-size:.8rem}
+.tf>input:focus~label,.tf>textarea:focus~label{color:#6750a4}
+.tf-btn{position:absolute;right:.5rem;top:.45rem;width:2.6rem;height:2.6rem;min-height:0;padding:0;border:0;border-radius:50%;box-shadow:none;background:none;display:grid;place-items:center;color:#49454f}
+.tf-btn:hover{background:rgba(29,27,32,.08)} .tf-btn:active{transform:none}
+.tf-btn svg{width:1.5rem;height:1.5rem}
+.tf-combo>input{cursor:pointer}
+.tf-combo>input[aria-autocomplete=list]{cursor:text}
+.tf-menu{position:absolute;z-index:8;left:0;right:0;top:calc(100% + 1px);background:#f3edf7;border-radius:.25rem .25rem .75rem .75rem;box-shadow:0 3px 8px 2px rgba(0,0,0,.18);max-height:17rem;overflow:auto;padding:.4rem 0}
+.tf-menu .opt{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 .6rem;width:100%;min-height:3.5rem;padding:.55rem 1rem;border:0;border-radius:0;box-shadow:none;background:none;color:#1d1b20;font-size:1rem;text-align:left;align-content:center}
+.tf-menu .opt:hover,.tf-menu .opt.on{background:rgba(29,27,32,.09)}
+.tf-menu .opt:active{transform:none}
+.tf-menu .opt .o-name{font-weight:700}
+.tf-menu .opt .o-sub{font-weight:400;color:#625b70;font-size:.9rem}
+.tf-menu .none{padding:.8rem 1rem;color:#625b70}
+.m3 .pickfile{margin-top:1rem}
+.m3 .pickfile label{font-weight:700;color:#49454f;margin:.6rem 0 .3rem;font-size:.95rem}
+.m3 .pickfile input{background:transparent;border:1px solid #79747e;border-radius:.25rem}
+.m3 .error{margin:.8rem 0 0}
+.m3 .choice{display:flex;align-items:center;gap:1rem;width:100%;min-height:4.2rem;padding:.6rem 1rem;margin:.3rem 0;border:0;border-radius:1rem;background:#f3edf7;box-shadow:none;text-align:left}
+.m3 .choice:hover{background:#e8def8} .m3 .choice:active{transform:none}
+.m3 .choice .cico{flex:none;width:2.6rem;height:2.6rem;border-radius:50%;background:#d0bcff;color:#381e72;display:grid;place-items:center;font-weight:700}
+.m3 .choice b{display:block}.m3 .choice span span{display:block;color:#49454f;font-size:.9rem;line-height:1.25}
+@media(max-width:700px){html{font-size:112.5%} header .title{font-size:1.8rem;width:100%} header button{padding:.3rem .65rem} header .grow{display:none} .key{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -172,7 +238,6 @@ const store = {get(k){try{return localStorage.getItem(k)}catch{return null}}, se
 let db, role = null, email = "", view = store.get("view") || "tree", meId = store.get("me"), rootId = null, search = "";
 let people = new Map(), parents = new Map(), kids = new Map(), mates = new Map(), media = [], urls = new Map();
 const zoom = {tree:1, circle:null}, scrollPos = {};
-let textSize = 0;
 
 /* ---------- small helpers ---------- */
 function h(tag, attrs, ...children){
@@ -204,7 +269,6 @@ const bySib = (a,b) => {
 const siblingsOf = id => [...new Set(get(parents,id).flatMap(x=>get(kids,x)))].filter(x=>x!==id);
 const years = p => p.born && p.died ? `${p.born} to ${p.died}` : p.born ? `Born ${p.born}` : p.died ? `Until ${p.died}` : "";
 const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize);
-function applyTextSize(){ const base = innerWidth <= 700 ? 18 : 20; document.documentElement.style.fontSize = (base + textSize*3) + "px"; }
 
 /* ---------- the drawings ---------- */
 const pic = (box, inner, cls, style) => { const d = document.createElement("div");
@@ -244,58 +308,120 @@ function standardLook(p){
   if (p?.gender === "female") return child ? "girl" : old ? "greyBun" : "long";
   return child ? "boy" : old ? "greyBald" : "crop";
 }
+let uid = 0;
+// the soft pastel backdrops the little people sit on
+const BGS = ["#8fb5ee","#f4d35e","#f2c4c4","#a9d9b4","#ef8071","#efe5b8","#d8c5f0","#b9e2e6"];
+const VIEW = "-4 -2 128 128";
 function character(key, skinIndex, closed){
   const look = LOOKS[key][2], {style, hair, top, beard, moustache, glasses, woman} = look;
-  const skin = SKINS[skinIndex] || SKINS[1], ink = "#3a2620";
+  const skin = SKINS[skinIndex] || SKINS[1], ink = "#3a2620", n = "s" + (uid++);
+  // S and D draw a soft, rounded, clay-like surface: a light edge at the top left, a shadow at the bottom right
+  const S = (d,fill) => `<path d="${d}" fill="${fill}"/><path d="${d}" fill="url(#${n}a)"/>`;
+  const D = (x,y,r,fill) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#${n}a)"/>`;
+  const defs = `<defs><linearGradient id="${n}a" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#2a1018" stop-opacity=".32"/></linearGradient>`
+    + `<radialGradient id="${n}b" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>`;
+  const bg = BGS[Math.max(0, Object.keys(LOOKS).indexOf(key)) % BGS.length];
   let back = "", front = "";
-  const parted = shape("M31 56C26 16 94 16 89 56C86 40 74 31 60 31C46 31 34 40 31 56Z", hair);
-  if (style === "long"){ back = shape("M22 62C14 6 106 6 98 62C96 84 108 96 104 112C90 118 82 108 82 96L38 96C38 108 30 118 16 112C12 96 24 84 22 62Z", hair);
-    front = shape("M30 56C24 24 52 14 72 20C86 24 94 38 90 56C80 46 74 34 68 30C58 44 40 46 30 56Z", hair); }
-  if (style === "bun"){ back = dot(60,17,17,hair) + stroke("M50 14q10 -9 20 0","rgba(0,0,0,.18)",3) + shape("M28 60C24 14 96 14 92 60Z", hair); front = parted + dot(74,25,5,"#f2b73f") + dot(74,25,2,"#fff"); }
-  if (style === "plait"){ back = shape("M28 62C22 12 98 12 92 62Z", hair);
-    front = parted + [72,84,96].map((y,i)=>`<ellipse cx="${92+(i%2?3:-1)}" cy="${y}" rx="9" ry="8" fill="${hair}"/>`).join("") + dot(92,106,5,"#ee5f7a") + shape("M87 108l-3 12l9-6l8 5l-4-12z",hair); }
-  if (style === "bob"){ back = shape("M24 86C14 12 106 12 96 86C90 94 80 90 80 80L40 80C40 90 30 94 24 86Z", hair);
-    front = shape("M31 52C30 22 60 16 78 22C90 30 92 40 90 52C72 50 56 40 50 32C48 44 40 50 31 52Z", hair); }
-  if (style === "curls"){ back = [[30,46],[32,30],[44,20],[60,16],[76,20],[88,30],[90,46],[28,62],[92,62]].map(([x,y])=>dot(x,y,13,hair)).join("");
-    front = [[40,33],[52,29],[66,29],[79,34]].map(([x,y])=>dot(x,y,9,hair)).join("") + stroke("M36 30q6 -6 10 0M58 22q7 -5 11 1M76 27q7 -2 8 5","rgba(0,0,0,.2)",2); }
-  if (style === "swoop") front = shape("M31 56C22 30 34 14 56 16C62 6 88 8 92 26C98 34 94 46 89 56C87 42 82 36 74 33C62 42 46 42 36 36C32 42 32 48 31 56Z", hair);
-  if (style === "curly") front = [[33,42],[38,30],[49,23],[62,21],[75,25],[84,34],[88,45]].map(([x,y])=>dot(x,y,10,hair)).join("");
-  if (style === "crop") front = shape("M31 52C26 12 94 12 89 52C82 36 72 33 60 35C48 33 38 36 31 52Z", hair);
-  if (style === "bald") front = shape("M31 62C22 54 24 36 36 34C34 44 34 52 31 62ZM89 62C98 54 96 36 84 34C86 44 86 52 89 62Z", hair) + stroke("M52 30q6 -8 12 -3", hair, 3);
-  if (style === "cap") front = shape("M30 52C28 42 30 38 34 36L86 36C90 38 92 42 90 52C86 44 84 42 80 42L40 42C36 42 34 44 30 52Z", hair) + shape("M26 40C26 14 90 10 94 36C98 40 104 40 106 44C90 46 60 36 26 40Z", "#9a5b33") + stroke("M36 30q22 -12 46 -2","rgba(255,255,255,.3)",3);
-  if (style === "tuft") front = shape("M31 52C28 20 92 20 89 52C78 34 64 40 60 30C54 40 40 34 31 52Z", hair) + stroke("M60 26q-2 -14 12 -14", hair, 6);
-  if (style === "pigtails"){ back = dot(24,58,15,hair) + dot(96,58,15,hair); front = parted + [32,88].map(x=>shape(`M${x} 42l-11 -7v14zM${x} 42l11 -7v14z`,"#ee5f7a") + dot(x,42,4,"#c93c5a")).join(""); }
-  return back
-    + shape("M16 130C18 104 36 96 60 96C84 96 102 104 104 130Z", top)
-    + shape("M50 80h20v20q-10 9 -20 0z", skin) + stroke("M48 100q12 11 24 0","rgba(255,255,255,.75)",4)
-    + dot(31,63,7,skin) + dot(89,63,7,skin) + (woman ? dot(30,72,3.5,"#f2b73f") + dot(90,72,3.5,"#f2b73f") : "")
-    + shape("M31 52C31 20 89 20 89 52V66C89 85 75 95 60 95C45 95 31 85 31 66Z", skin)
-    + (beard ? shape("M31 62C32 108 88 108 89 62C84 76 76 70 60 73C44 70 36 76 31 62Z", hair) : "")
+  const parted = S("M31 56C26 16 94 16 89 56C86 40 74 31 60 31C46 31 34 40 31 56Z", hair);
+  if (style === "long"){ back = S("M22 62C14 6 106 6 98 62C96 84 108 96 104 112C90 118 82 108 82 96L38 96C38 108 30 118 16 112C12 96 24 84 22 62Z", hair);
+    front = S("M30 56C24 24 52 14 72 20C86 24 94 38 90 56C80 46 74 34 68 30C58 44 40 46 30 56Z", hair); }
+  if (style === "bun"){ back = D(60,17,17,hair) + stroke("M50 14q10 -9 20 0","rgba(0,0,0,.18)",3) + S("M28 60C24 14 96 14 92 60Z", hair); front = parted + dot(74,25,5,"#f2b73f") + dot(74,25,2,"#fff"); }
+  if (style === "plait"){ back = S("M28 62C22 12 98 12 92 62Z", hair);
+    front = parted + [72,84,96].map((y,i)=>`<ellipse cx="${92+(i%2?3:-1)}" cy="${y}" rx="9" ry="8" fill="${hair}"/>`).join("") + dot(92,106,5,"#ee5f7a") + S("M87 108l-3 12l9-6l8 5l-4-12z",hair); }
+  if (style === "bob"){ back = S("M24 86C14 12 106 12 96 86C90 94 80 90 80 80L40 80C40 90 30 94 24 86Z", hair);
+    front = S("M31 52C30 22 60 16 78 22C90 30 92 40 90 52C72 50 56 40 50 32C48 44 40 50 31 52Z", hair); }
+  if (style === "curls"){ back = [[30,46],[32,30],[44,20],[60,16],[76,20],[88,30],[90,46],[28,62],[92,62]].map(([x,y])=>D(x,y,13,hair)).join("");
+    front = [[40,33],[52,29],[66,29],[79,34]].map(([x,y])=>D(x,y,9,hair)).join("") + stroke("M36 30q6 -6 10 0M58 22q7 -5 11 1M76 27q7 -2 8 5","rgba(0,0,0,.2)",2); }
+  if (style === "swoop") front = S("M31 56C22 30 34 14 56 16C62 6 88 8 92 26C98 34 94 46 89 56C87 42 82 36 74 33C62 42 46 42 36 36C32 42 32 48 31 56Z", hair);
+  if (style === "curly") front = [[33,42],[38,30],[49,23],[62,21],[75,25],[84,34],[88,45]].map(([x,y])=>D(x,y,10,hair)).join("");
+  if (style === "crop") front = S("M31 52C26 12 94 12 89 52C82 36 72 33 60 35C48 33 38 36 31 52Z", hair);
+  if (style === "bald") front = S("M31 62C22 54 24 36 36 34C34 44 34 52 31 62ZM89 62C98 54 96 36 84 34C86 44 86 52 89 62Z", hair) + stroke("M52 30q6 -8 12 -3", hair, 3);
+  if (style === "cap") front = S("M30 52C28 42 30 38 34 36L86 36C90 38 92 42 90 52C86 44 84 42 80 42L40 42C36 42 34 44 30 52Z", hair) + S("M26 40C26 14 90 10 94 36C98 40 104 40 106 44C90 46 60 36 26 40Z", "#9a5b33") + stroke("M36 30q22 -12 46 -2","rgba(255,255,255,.3)",3);
+  if (style === "tuft") front = S("M31 52C28 20 92 20 89 52C78 34 64 40 60 30C54 40 40 34 31 52Z", hair) + stroke("M60 26q-2 -14 12 -14", hair, 6);
+  if (style === "pigtails"){ back = D(24,58,15,hair) + D(96,58,15,hair); front = parted + [32,88].map(x=>shape(`M${x} 42l-11 -7v14zM${x} 42l11 -7v14z`,"#ee5f7a") + dot(x,42,4,"#c93c5a")).join(""); }
+  return defs
+    + `<rect x="-30" y="-30" width="190" height="190" fill="${bg}"/><rect x="-30" y="-30" width="190" height="190" fill="url(#${n}b)"/>`
+    + back
+    + S("M16 130C18 104 36 96 60 96C84 96 102 104 104 130Z", top)
+    + S("M50 80h20v20q-10 9 -20 0z", skin) + stroke("M48 100q12 11 24 0","rgba(255,255,255,.75)",4)
+    + `<ellipse cx="60" cy="94" rx="17" ry="4.5" fill="#3a1a1a" opacity=".22"/>`
+    + D(31,63,7,skin) + D(89,63,7,skin) + (woman ? dot(30,72,3.5,"#f2b73f") + dot(90,72,3.5,"#f2b73f") : "")
+    + S("M31 52C31 20 89 20 89 52V66C89 85 75 95 60 95C45 95 31 85 31 66Z", skin)
+    + `<ellipse cx="46" cy="38" rx="11" ry="5" fill="#fff" opacity=".22" transform="rotate(-28 46 38)"/>`
+    + (beard ? S("M31 62C32 108 88 108 89 62C84 76 76 70 60 73C44 70 36 76 31 62Z", hair) : "")
     + front
     + stroke("M41 52q7 -5 13 -1M66 51q7 -4 13 1", hair === GREY || hair === WHITE ? "#8d8f96" : ink, 3)
     // closed eyes are the only mark for the departed; everyone else looks at you
     + (closed ? stroke("M42 61q6 6 12 0M66 61q6 6 12 0", ink, 3) + stroke("M43 63l-3 2M77 63l3 2", ink, 2)
-              : [48,72].map(x => dot(x,62,4,ink) + dot(x+1.4,60.6,1.4,"#fff")).join(""))
+              : [48,72].map((x,i) => {
+                  // the eyeball, then a skin-coloured eyelid over its top, with a lash line and a soft crease above it
+                  const c = `${n}e${i}`, out = i ? 1 : -1;
+                  return `<clipPath id="${c}"><ellipse cx="${x}" cy="62" rx="5.6" ry="6.4"/></clipPath>`
+                    + `<ellipse cx="${x}" cy="62" rx="5.6" ry="6.4" fill="#fff"/>` + dot(x+.9,63.6,3.5,ink) + dot(x+2.2,62.2,1.3,"#fff")
+                    + `<g clip-path="url(#${c})"><path d="M${x-8} 52H${x+8}V61.2Q${x} 56.6 ${x-8} 61.2Z" fill="${skin}"/></g>`
+                    + stroke(`M${x-6} 61.2Q${x} 56.8 ${x+6} 61.2`, ink, 1.9)
+                    + stroke(`M${x+out*5.6} 60.6l${out*2.2} -1.8`, ink, 1.4)
+                    + stroke(`M${x-5} 56.4Q${x} 53.2 ${x+5} 56.4`, "rgba(110,55,35,.3)", 1.2); }).join(""))
     + (glasses ? stroke("M37 62a11 10 0 1 0 22 0a11 10 0 1 0 -22 0M61 62a11 10 0 1 0 22 0a11 10 0 1 0 -22 0M59 60q1 -3 2 0", "#5a6b8c", 2.5) : "")
     + `<g opacity=".55">${dot(41,73,6,"#ef6f6c")}${dot(79,73,6,"#ef6f6c")}</g>`
     + stroke("M61 62q-1 9 3 11q-2 3 -6 2", "#b9734f", 2.5)
     + shape("M51 80q9 11 18 0q-9 3 -18 0z", "#a8363f") + stroke("M51 80q9 11 18 0q-9 3 -18 0z", "#a8363f", 2)
-    + (moustache ? shape("M60 77c-5 -5 -17 -3 -18 6c7 3 14 1 18 -3c4 4 11 6 18 3c-1 -9 -13 -11 -18 -6z", hair) : "");
+    + (moustache ? S("M60 77c-5 -5 -17 -3 -18 6c7 3 14 1 18 -3c4 4 11 6 18 3c-1 -9 -13 -11 -18 -6z", hair) : "");
 }
+const avatarSvg = (key, skin, closed) => pic(VIEW, character(key, skin, closed), "");
 const chosenLook = p => { const [key, skin] = (p?.avatar || "").split(":"); return [LOOKS[key] ? key : "", skin ? +skin : 1]; };
-function face(p){
-  const url = p && urls.get(p.photo_path);
-  if (url) return h("img",{class:"face", src:url, alt:""});
+
+/* ---------- the shapes the pictures sit in ---------- */
+const polar = fn => { let d = ""; for (let i=0; i<180; i++){ const t = i/180*Math.PI*2, r = fn(t); d += (i?"L":"M") + (50+r*Math.cos(t)).toFixed(1) + " " + (50+r*Math.sin(t)).toFixed(1); } return d + "Z"; };
+const cookie = (k, a, R=46, turn=0) => polar(t => R*(1 + a*Math.cos(k*(t+turn)))/(1+a));
+const squarish = (n, R, turn=0) => polar(t => R/Math.pow(Math.pow(Math.abs(Math.cos(t-turn)),n) + Math.pow(Math.abs(Math.sin(t-turn)),n), 1/n));
+const heart = (() => { const pts = []; for (let i=0; i<120; i++){ const t = i/120*Math.PI*2;
+    pts.push([16*Math.pow(Math.sin(t),3), -(13*Math.cos(t) - 5*Math.cos(2*t) - 2*Math.cos(3*t) - Math.cos(4*t))]); }
+  const xs = pts.map(p=>p[0]), ys = pts.map(p=>p[1]), k = 90/Math.max(Math.max(...xs)-Math.min(...xs), Math.max(...ys)-Math.min(...ys));
+  const cx = (Math.max(...xs)+Math.min(...xs))/2, cy = (Math.max(...ys)+Math.min(...ys))/2;
+  return pts.map(([x,y],i) => (i?"L":"M") + (50+(x-cx)*k).toFixed(1) + " " + (50+(y-cy)*k).toFixed(1)).join("") + "Z"; })();
+const SHAPE_PATHS = {
+  circle: polar(()=>48),
+  squircle: squarish(4, 44),
+  cookie9: cookie(9, .08),
+  cookie7: cookie(7, .09),
+  flower: polar(t => 48*(.68 + .32*Math.cos(8*t))),
+  puffy: polar(t => 48*(.74 + .26*Math.abs(Math.cos(5*t)))),
+  clover: polar(t => 48*(.5 + .5*Math.abs(Math.cos(2*t)))),
+  cookie12: cookie(12, .06),
+  sunny: cookie(8, .15),
+  cookie6: cookie(6, .1),
+  diamond: squarish(5, 39, Math.PI/4),
+  heart,
+  arch: "M14 90Q6 90 6 82V52A44 44 0 0 1 94 52V82Q94 90 86 90Z",
+  cookie4: cookie(4, .13),
+  pentagon: cookie(5, .09, 46, Math.PI/2),
+};
+const SHAPE_KEYS = Object.keys(SHAPE_PATHS);
+const shapeOf = p => { let x = 2166136261; for (const c of String(p?.id || "")) x = Math.imul(x ^ c.charCodeAt(0), 16777619); return SHAPE_KEYS[(x >>> 0) % SHAPE_KEYS.length]; };
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+// a picture (the photo, or their drawing) inside one of the shapes, with a thin edge in the family colour
+function shapedBody(p, o={}){
+  const path = SHAPE_PATHS[o.shape || shapeOf(p)], cid = "cp" + (uid++);
+  const photo = o.src ?? (p && urls.get(p.photo_path));
   const [key, skin] = chosenLook(p);
-  return pic("8 0 104 122", character(key || standardLook(p), skin, !!(p?.deceased || p?.died)), "face");
+  const inner = photo ? `<image href="${esc(photo)}" width="100" height="100" preserveAspectRatio="xMidYMin slice"/>`
+    : `<svg width="100" height="100" viewBox="${VIEW}" preserveAspectRatio="xMidYMin slice">${character(key || standardLook(p), skin, !!(p?.deceased || p?.died))}</svg>`;
+  const edge = o.me ? "#e0a800" : o.stroke || "#14503f";
+  return `<defs><clipPath id="${cid}"><path d="${path}"/></clipPath></defs>`
+    + (o.ring === false ? `<g clip-path="url(#${cid})">${inner}</g>`
+      : `<path d="${path}" fill="${o.me ? "#ffd766" : "#fffdf4"}" stroke="${edge}" stroke-width="3.2" stroke-linejoin="round"/><g transform="translate(5.5 5.5) scale(.89)" clip-path="url(#${cid})">${inner}</g>`);
 }
+const shaped = (p, d, o) => pic("0 0 100 100", shapedBody(p, o), "shaped", `width:${d}px;height:${d}px`);
+const portrait = (p, gen) => h("div",{class:"portrait"}, shaped(p, rem()*6.6, {me:p?.id === meId}));
+
 function lookPicker(p){
   let [picked, skin] = chosenLook(p);
   const box = h("div",{});
   let now = p;   // follows the form, so "Standard" matches the woman/man and year typed in
   const tile = (key, name) => h("label",{class:"look"},
     h("input",{type:"radio", name:"avatar", value:key, checked:key === picked, onchange:()=>{ picked = key; }}),
-    h("span",{class:"tile"}, pic("8 0 104 122", character(key || standardLook(now), skin, false), ""), h("span",{}, name)));
+    h("span",{class:"tile"}, avatarSvg(key || standardLook(now), skin, false), h("span",{}, name)));
   const draw = () => box.replaceChildren(
     h("div",{class:"looks"}, tile("", "Standard")),
     ...["Women and girls","Men and boys"].flatMap(group => [h("div",{class:"lookgroup"}, group),
@@ -309,7 +435,6 @@ function lookPicker(p){
   set.update = values => { now = values; draw(); };
   return set;
 }
-const portrait = (p, gen) => h("div",{class:"portrait"}, h("div",{class:`patch g${gen%3}`}), face(p));
 
 // Little things that live around the tree
 const leaf = (x,y,angle,size,fill) => `<path transform="translate(${x} ${y}) rotate(${angle}) scale(${size})" d="M0 0Q9 -11 22 0Q9 11 0 0Z" fill="${fill}"/>`;
@@ -451,7 +576,7 @@ function layoutUnits(){
 /* ---------- tree view ---------- */
 const HUES = [158, 8, 214, 40, 282, 334, 96, 190, 22];   // one colour for each family line
 function drawTree(canvas){
-  const f = rem(), W = f*11, H = f*15.4, PAIR = f*1.4, GAP = f*2.4, PAD = f*4, GROUND = f*7.5;
+  const f = rem(), W = f*9.8, H = f*13.8, PAIR = f*1.2, GAP = f*1.3, PAD = f*3.5, GROUND = f*7.5;
   const {units, unitOf, clusters, clusterOf} = layoutUnits();
   const layers = []; const seen = new Set();
   const visit = u => { if (seen.has(u)) return; seen.add(u); (layers[u.gen] ||= []).push(u); [...u.down].forEach(visit); };
@@ -540,7 +665,7 @@ function drawTree(canvas){
     F.forEach((fm,i) => { fm.lane = 0; for (let j=0;j<i;j++) if (overlap(F[j],fm)) fm.lane = Math.max(fm.lane, F[j].lane+1); });
     lanes[g] = Math.max(...F.map(fm=>fm.lane)) + 1;
   }
-  const gapAbove = g => f*2.3 + (lanes[g]||0)*f*.85;
+  const gapAbove = g => f*1.9 + (lanes[g]||0)*f*.85;
   const topY = []; { let y = PAD/2; for (let g=layers.length-1; g>=0; g--){ topY[g] = y; y += H + (g ? gapAbove(g-1) : 0); } }   // oldest at the bottom, like a real tree
   const floor = topY[0] + H + GROUND - f*3, totalH = topY[0] + H + GROUND;
   const photoMid = f*4.4;
@@ -653,34 +778,34 @@ function drawTree(canvas){
   for (let x=f*2, i=0; x<totalW-f; x+=f*2.7, i++)
     grass += stroke(`M${x} ${floor}q${-f*.2} ${-f*.7} ${-f*.6} ${-f*.9}M${x} ${floor}v${-f*(.9+(i%3)*.3)}M${x} ${floor}q${f*.2} ${-f*.7} ${f*.6} ${-f*.8}`, GREENS[i%3], f*.16);
 
-  const root = `<defs>${defs}</defs>`;
-  canvas.append(pic(`0 0 ${totalW} ${totalH}`, root + grass + clouds + wood + wires + greenery + hearts, "", `width:${totalW}px;height:${totalH}px`));
+  const root = `<defs>${defs}</defs>`, body = root + grass + clouds + wood + wires + greenery + hearts;
+  canvas.append(pic(`0 0 ${totalW} ${totalH}`, body, "", `width:${totalW}px;height:${totalH}px`));
 
   // name tags on the trunks (one big sign when there is only one)
   const since = Math.min(...[...people.values()].map(p=>year(p.born)));
-  const tagEnds = [];
+  const tagEnds = [], tagList = [];
   trunks.sort((a,b)=>a.x-b.x).forEach(t => {
     const text = trunks.length === 1 ? (since < 9999 ? `♥ Our roots, since ${since} ♥` : "♥ Our roots ♥")
       : "♥ " + t.c.members.map(m => people.get(m).full_name.split(" ")[0]).join(" & ") + " ♥";
     const w = (text.length*.62 + 2.6)*f; let row = tagEnds.findIndex(e => e < t.x - w/2 - f*.5); if (row < 0) row = tagEnds.length; tagEnds[row] = t.x + w/2;
+    tagList.push({text, x:t.x, y:floor+f*.3+row*f*2.6, w, rot:row%2 ? 2 : -2});
     canvas.append(h("div",{style:`position:absolute;left:${t.x}px;top:${floor+f*.3+row*f*2.6}px;transform:translateX(-50%) rotate(${row%2 ? 2 : -2}deg);background:#c99f62;border:3px solid #7a5530;border-radius:.4rem;padding:.2rem 1.2rem;font-weight:700;white-space:nowrap;box-shadow:0 4px 0 rgba(20,39,31,.2)`}, text));
   });
   const first_ = trunks[0], last_ = trunks.at(-1);
-  canvas.append(prop("coffee", Math.max(f, first_.x-f*11), floor-f*3.9, f*4.4), prop("mango", Math.max(f*.2, first_.x-f*15.5), floor-f*3.6, f*4),
-    prop("marigold", last_.x+f*6.5, floor-f*3.8, f*4), prop("marigold", last_.x+f*9.3, floor-f*3, f*3.1), prop("bird", last_.x+f*12.5, floor-f*3.4, f*3.6));
+  const propList = [["coffee", Math.max(f, first_.x-f*11), floor-f*3.9, f*4.4], ["mango", Math.max(f*.2, first_.x-f*15.5), floor-f*3.6, f*4],
+    ["marigold", last_.x+f*6.5, floor-f*3.8, f*4], ["marigold", last_.x+f*9.3, floor-f*3, f*3.1], ["bird", last_.x+f*12.5, floor-f*3.4, f*3.6]];
+  canvas.append(...propList.map(a => prop(...a)));
 
-  const at = new Map();
+  const at = new Map(), cardList = [];
   for (const u of units) for (const id of u.members){
-    const x = px(id), y = topY[u.gen]; at.set(id,[x,y+H/2]);
+    const x = px(id), y = topY[u.gen]; at.set(id,[x,y+H/2]); cardList.push({id, x, y, d:diam(id)});
     canvas.append(card(id, u.gen, `left:${x-W/2}px;top:${y}px;width:${W}px;height:${H}px`, diam(id)));
   }
-  return {w:Math.max(totalW, last_.x+f*16.5), h:totalH+f*(2.6*Math.max(0,tagEnds.length-1)), at};
+  const w = Math.max(totalW, last_.x+f*16.5), hh = totalH+f*(2.6*Math.max(0,tagEnds.length-1));
+  return {w, h:hh, at, W, H, exp:{body, tags:tagList, props:propList, cards:cardList, f}};
 }
 // a round picture; d is its width in pixels
-const roundPortrait = (p, gen, d) => {
-  const fc = face(p); if (fc.tagName.toLowerCase() === "svg") fc.setAttribute("preserveAspectRatio","xMidYMin slice");
-  return h("div",{class:"portrait round"}, h("div",{class:`disc2 g${gen%3}`, style:`width:${d}px;height:${d}px`}, fc));
-};
+const roundPortrait = (p, gen, d) => h("div",{class:"portrait round"}, shaped(p, d, {me:p.id === meId}));
 function card(id, gen, style, diameter){
   const p = people.get(id), rel = relation(meId, id);
   return h("button",{class:"person"+(id===meId?" me":""), style, "data-id":id, onclick:()=>openPerson(id), "aria-label":`${p.full_name}. ${rel}`},
@@ -754,11 +879,9 @@ function drawCircle(canvas){
     const [x,y] = pt(radius[n.depth], n.a);
     const name = (id, partner) => h("button",{style:`display:block;width:100%;border:0;border-radius:0;background:${partner?"#fbd5cf":id===meId?"#ffd766":"#aecbf0"};color:inherit;min-height:0;box-shadow:none;padding:.15rem .3rem`, onclick:()=>openPerson(id)},
       h("div",{class:"name", style:partner?"font-weight:400;font-size:1rem":""}, (partner?"♥ ":"") + people.get(id).full_name));
-    const edge = ["#3f6e45","#6b945a","#8fae72"][n.depth%3], pic_ = face(people.get(n.id));
-    if (pic_.tagName.toLowerCase() === "svg") pic_.setAttribute("preserveAspectRatio","xMidYMin slice");
-    else if (pic_.firstElementChild) pic_.firstElementChild.setAttribute("preserveAspectRatio","xMidYMin slice");
+    const edge = ["#3f6e45","#6b945a","#8fae72"][n.depth%3];
     canvas.append(h("div",{class:"circlecard", "data-count":n.count, style:`position:absolute;left:${x-W/2}px;top:${y}px;transform:translateY(-50%);width:${W}px;display:flex;flex-direction:column;align-items:center;text-align:center`},
-      h("div",{class:"disc", "aria-hidden":"true", style:`width:${2*n.r}px;height:${2*n.r}px;border-color:${n.id===meId?"#e0a800":edge};margin-bottom:${f*.35}px`, onclick:()=>openPerson(n.id)}, pic_),
+      h("div",{style:`cursor:pointer;margin-bottom:${f*.35}px;line-height:0`, "aria-hidden":"true", onclick:()=>openPerson(n.id)}, shaped(people.get(n.id), 2*n.r, {me:n.id===meId, stroke:edge})),
       h("div",{style:`width:100%;background:#fffdf4;border:4px solid ${edge};border-radius:1rem;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.12)`}, name(n.id), n.partners.map(m=>name(m,true)))));
     [n.id,...n.partners].forEach(id=>at.set(id,[x,y]));
   }));
@@ -767,7 +890,7 @@ function drawCircle(canvas){
 
 /* ---------- screens ---------- */
 /* drop-down menus: the view switcher and the "more" menu */
-let openMenu = null, viewTools = null;
+let openMenu = null, viewTools = null, editMode = false;
 function closeMenu(refocus){
   if (!openMenu) return;
   const {btn, pop} = openMenu; openMenu = null; pop.remove(); btn.setAttribute("aria-expanded","false"); if (refocus) btn.focus();
@@ -809,7 +932,9 @@ function render(){
           {icon:"－", label:"Zoom out", run:()=>viewTools?.zoomTo(viewTools.zoom()/1.25)},
           {icon:"⤢", label:"Fit everyone on screen", run:()=>viewTools?.fit()},
           meId && {icon:"📍", label:"Find me", run:()=>viewTools?.findMe()},
+          view === "tree" && canEdit() && {icon:"✎", label:editMode ? "Finish editing layout" : "Edit layout", run:()=>{ editMode = !editMode; render(); }},
           {divider:true}]),
+        {icon:"⤓", label:"Export family tree", run:exportDialog},
         document.fullscreenEnabled && {icon:"⛶", label:document.fullscreenElement ? "Leave full screen" : "Full screen", run:()=>document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()},
         document.fullscreenEnabled && {divider:true},
         role === "owner" && {icon:"🔑", label:"Who can see", run:guard(openAccess)},
@@ -909,6 +1034,61 @@ function render(){
     e.preventDefault(); const box = here();
     zoomTo(zoom[v] * Math.exp(-e.deltaY*(e.deltaMode ? .05 : .01)), e.clientX-box.left, e.clientY-box.top);
   }, {passive:false});
+  if (v === "tree" && editMode && canEdit()){
+    main.classList.add("editing");
+    main.append(h("div",{class:"editbar"}, h("span",{}, "Editing: press and hold a person, then drag them to a new place among their brothers and sisters."),
+      h("button",{class:"tbtn", onclick:()=>{ editMode = false; render(); }}, "Done")));
+    enableDrag({scroller, canvas, at:dim.at, zoomOf:()=>zoom[v], W:dim.W, H:dim.H, f:rem(),
+      cancelPan:()=>{ pts.clear(); pan = null; pinch = null; scroller.classList.remove("drag"); }});
+  }
+}
+
+/* ---------- editing the layout: press and hold a person, then drag them among their brothers and sisters ---------- */
+function enableDrag({scroller, canvas, at, zoomOf, cancelPan, W, H, f}){
+  const mark = h("div",{class:"dropmark", hidden:true}); canvas.append(mark);
+  const others = id => siblingsOf(id).filter(x => at.has(x)).sort((a,b) => at.get(a)[0] - at.get(b)[0]);
+  let st = null;
+  const lift = () => {
+    if (!st) return;
+    st.on = true; cancelPan(); try { scroller.setPointerCapture(st.pid); } catch {}
+    st.el.classList.add("lifted"); navigator.vibrate?.(12);
+    if (!others(st.id).length) toast(`${first(people.get(st.id))} has no brothers or sisters to change places with.`, true);
+  };
+  scroller.addEventListener("pointerdown", e => {
+    if (st || (e.pointerType === "mouse" && e.button !== 0)) return;
+    const el = e.target.closest(".canvas > .person"); if (!el || !at.has(el.dataset.id)) return;
+    st = {id:el.dataset.id, el, pid:e.pointerId, sx:e.clientX, sy:e.clientY, sl:scroller.scrollLeft, stp:scroller.scrollTop, on:false};
+    st.timer = setTimeout(lift, 400);
+  });
+  scroller.addEventListener("pointermove", e => {
+    if (!st || e.pointerId !== st.pid) return;
+    if (!st.on){ if (Math.hypot(e.clientX-st.sx, e.clientY-st.sy) > 10){ clearTimeout(st.timer); st = null; } return; }   // they meant to scroll
+    e.preventDefault();
+    const box = scroller.getBoundingClientRect();
+    if (e.clientX > box.right-50) scroller.scrollLeft += 18; else if (e.clientX < box.left+50) scroller.scrollLeft -= 18;
+    if (e.clientY > box.bottom-50) scroller.scrollTop += 18; else if (e.clientY < box.top+50) scroller.scrollTop -= 18;
+    const z = zoomOf(), dx = (e.clientX - st.sx + scroller.scrollLeft - st.sl)/z, dy = (e.clientY - st.sy + scroller.scrollTop - st.stp)/z;
+    st.el.style.transform = `translate(${dx}px,${dy}px) scale(1.06)`;
+    const os = others(st.id), mine = at.get(st.id)[0], idx = os.filter(x => at.get(x)[0] < mine + dx).length, now = os.filter(x => at.get(x)[0] < mine).length;
+    st.plan = {os, idx, now};
+    if (!os.length || idx === now) { mark.hidden = true; return; }
+    const xs = os.map(x => at.get(x)[0]);
+    const x = idx === 0 ? xs[0] - W/2 - f*.1 : idx === os.length ? xs.at(-1) + W/2 + f*.1 : (xs[idx-1] + xs[idx])/2;
+    mark.style.cssText = `left:${x}px;top:${at.get(st.id)[1] - H/2}px;height:${H}px`; mark.hidden = false;
+  });
+  const end = e => {
+    if (!st || e.pointerId !== st.pid) return;
+    clearTimeout(st.timer); const s = st; st = null;
+    if (!s.on) return;
+    s.el.classList.remove("lifted"); s.el.style.transform = ""; mark.hidden = true;
+    const swallow = ev => { ev.stopPropagation(); ev.preventDefault(); };
+    scroller.addEventListener("click", swallow, {capture:true, once:true}); setTimeout(() => scroller.removeEventListener("click", swallow, true), 80);
+    if (e.type === "pointercancel" || !s.plan || !s.plan.os.length || s.plan.idx === s.plan.now) return;
+    const {os, idx} = s.plan;
+    guard(async () => { await placeAmong(s.id, idx === 0 ? "older" : "younger", idx === 0 ? os[0] : os[idx-1]); toast("Moved."); await refresh(); })();
+  };
+  scroller.addEventListener("pointerup", end); scroller.addEventListener("pointercancel", end);
+  scroller.addEventListener("contextmenu", e => e.preventDefault());
 }
 
 /* ---------- one person ---------- */
@@ -916,11 +1096,11 @@ const closeBtn = d => h("button",{class:"close", onclick:()=>d.close()},"Close �
 function openPerson(id){
   const p = people.get(id), ps = get(parents,id), ms = get(mates,id), cs = [...get(kids,id)].sort(bySib);
   const sibs = siblingsOf(id).sort(bySib);
-  const chip = (o, unlink) => h("span",{class:"chip"},
-    h("button",{onclick:()=>openPerson(o)}, people.get(o).full_name),
-    canEdit() && unlink && h("button",{class:"danger", "aria-label":`Remove link to ${people.get(o).full_name}`, onclick:guard(async()=>{
-      if (!confirm(`Remove the link between ${p.full_name} and ${people.get(o).full_name}? Both people stay in the tree.`)) return;
-      await must(unlink(o)); await refresh(id); })}, "✕"));
+  const chip = (o, unlink) => { const q = people.get(o); return h("span",{class:"ichip"},
+    h("button",{class:"ichip-main", onclick:()=>openPerson(o)}, shaped(q, rem()*1.65, {shape:"circle", ring:false}), h("span",{}, q.full_name, q.called && h("span",{class:"sub"}, q.called))),
+    canEdit() && unlink && h("button",{class:"ichip-x", "aria-label":`Remove link to ${q.full_name}`, onclick:guard(async()=>{
+      if (!confirm(`Remove the link between ${p.full_name} and ${q.full_name}? Both people stay in the tree.`)) return;
+      await must(unlink(o)); await refresh(id); })}, icon("x"))); };
   const block = (cls, title, ids, unlink) => ids.length ? h("div",{class:cls}, h("h3",{},title), h("div",{class:"row"}, ids.map(o => chip(o, unlink)))) : null;
   const older = sibs.filter(x => bySib(x,id) < 0), younger = sibs.filter(x => bySib(x,id) >= 0);
   // children are above, parents below, like in the tree; older brothers and sisters on the left, younger on the right
@@ -942,8 +1122,14 @@ function openPerson(id){
 
   const wasOpen = dlg.open;
   dlg.className = "personview";
+  const trash = canEdit() && h("button",{class:"iconbtn danger", "aria-label":"Delete this person", title:"Delete this person", onclick:guard(async()=>{
+      if (!confirm(`Delete ${p.full_name} and all their photos? This cannot be undone.`)) return;
+      const paths = [p.photo_path, ...mine.map(m=>m.path)].filter(Boolean);
+      await must(db.from("people").delete().eq("id",id));
+      if (paths.length) await db.storage.from(BUCKET).remove(paths);
+      await refresh(); })}, icon("trash"));
   dlg.replaceChildren(...[
-    closeBtn(dlg),
+    h("div",{class:"dtop"}, trash || h("span"), closeBtn(dlg)),
     compass,
     p.notes && h("p",{style:"white-space:pre-wrap"}, p.notes),
     h("div",{class:"row"},
@@ -956,13 +1142,7 @@ function openPerson(id){
       h("button",{class:"primary", onclick:()=> ps.length ? personForm({rel:"sibling", of:id}) : toast("Add a parent first, then you can add brothers and sisters.", true)},"+ Brother or sister"))],
     h("h3",{},"Photos and memories"),
     mine.length ? h("div",{class:"gallery"}, mine.map(m=>figure(p,m))) : h("p",{},"Nothing added yet."),
-    canEdit() && [h("label",{for:"files"},"Add photos, videos, voice notes or documents"), upload],
-    canEdit() && h("div",{class:"row", style:"margin-top:1.5rem"}, h("button",{class:"danger", onclick:guard(async()=>{
-      if (!confirm(`Delete ${p.full_name} and all their photos? This cannot be undone.`)) return;
-      const paths = [p.photo_path, ...mine.map(m=>m.path)].filter(Boolean);
-      await must(db.from("people").delete().eq("id",id));
-      if (paths.length) await db.storage.from(BUCKET).remove(paths);
-      await refresh(); })},"Delete this person"))
+    canEdit() && [h("label",{for:"files"},"Add photos, videos, voice notes or documents"), upload]
   ].flat(9).filter(Boolean));
   if (!dlg.open) dlg.showModal();
   dlg.scrollTop = 0;
@@ -1034,9 +1214,66 @@ async function placeAmong(id, where, otherId){
     await must(db.from("people").update({sibling_rank:i+1}).eq("id",x));
   }
 }
+/* ---------- small icons, text fields and the menu that pops out of them ---------- */
+const ICON = {
+  x: '<path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/>',
+  clear: '<circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.6 8.6l6.8 6.8M15.4 8.6l-6.8 6.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  down: '<path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+  trash: '<path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+};
+const icon = name => pic("0 0 24 24", ICON[name], "");
+const tf = (label, name, o={}) => {
+  const {rows, value, ...rest} = o;
+  const ctl = rows ? h("textarea",{id:name, name, placeholder:" ", rows, ...rest}, value || "") : h("input",{id:name, name, placeholder:" ", value:value || "", ...rest});
+  return h("div",{class:"tf"}, ctl, h("label",{for:name}, label));
+};
+// A text field with a menu under it. With searchable, typing narrows the menu down (and the clear icon empties it).
+// Every item is {value, label, sub}: sub is the lighter text after the name. {blank:true} is the "nobody chosen" item.
+function combo({label, name, items, value = "", searchable = false, onChange}){
+  let sel = items.find(i => i.value === value && !i.blank) || (searchable ? null : items[0]), vis = [], active = -1;
+  const hidden = h("input",{type:"hidden", name, value:sel?.value ?? ""});
+  const input = h("input",{type:"text", id:name+"_box", role:"combobox", "aria-expanded":"false", "aria-controls":name+"_list", "aria-autocomplete":searchable ? "list" : "none",
+    autocomplete:"off", placeholder:" ", readonly:!searchable, value:sel ? sel.label : ""});
+  const list = h("div",{class:"tf-menu", id:name+"_list", role:"listbox", hidden:true});
+  const btn = h("button",{type:"button", class:"tf-btn", tabindex:"-1"});
+  const wrap = h("div",{class:"tf tf-combo"}, input, h("label",{for:name+"_box"}, label), btn, list, hidden);
+  const set = (it, quiet) => {
+    sel = it && !it.blank ? it : null; hidden.value = sel ? sel.value : ""; input.value = sel ? sel.label : ""; paintBtn();
+    if (!quiet) onChange?.(hidden.value);
+  };
+  const paintBtn = () => {
+    const clearing = searchable && (sel || input.value);
+    btn.replaceChildren(icon(clearing ? "clear" : "down")); btn.setAttribute("aria-label", clearing ? "Clear" : "Show the list");
+    btn.onclick = () => { if (clearing){ set(null); draw(); input.focus(); } else list.hidden ? open() : close(); };
+  };
+  const draw = () => {
+    const q = searchable && !sel ? input.value.trim().toLowerCase() : "";
+    vis = items.filter(i => i.blank || !q || (i.label + " " + (i.sub || "")).toLowerCase().includes(q));
+    active = Math.min(active, vis.length-1);
+    list.replaceChildren(...[...vis.map((it,n) => h("button",{type:"button", class:"opt"+(n === active ? " on" : ""), role:"option", "aria-selected":String(it === sel),
+        onmousedown:e => e.preventDefault(), onclick:() => { set(it); close(); }},
+      h("span",{class:"o-name"}, it.label), it.sub && h("span",{class:"o-sub"}, it.sub))),
+      vis.every(i => i.blank) && q ? h("div",{class:"none"}, "No one by that name yet. Leave this empty to add someone new.") : null].filter(Boolean));
+  };
+  const open = () => { active = -1; draw(); active = sel ? vis.indexOf(sel) : -1; draw(); list.hidden = false; input.setAttribute("aria-expanded","true"); };
+  const close = () => { list.hidden = true; input.setAttribute("aria-expanded","false"); active = -1; };
+  const move = d => { if (list.hidden) open(); active = (active + d + vis.length) % vis.length; draw(); list.querySelector(".on")?.scrollIntoView({block:"nearest"}); };
+  input.addEventListener("focus", () => { if (!searchable) open(); });
+  input.addEventListener("click", open);
+  input.addEventListener("input", () => { if (sel){ sel = null; hidden.value = ""; onChange?.(""); } active = -1; paintBtn(); open(); });
+  input.addEventListener("keydown", e => {
+    if (e.key === "ArrowDown"){ e.preventDefault(); move(1); }
+    else if (e.key === "ArrowUp"){ e.preventDefault(); move(-1); }
+    else if (e.key === "Enter" && !list.hidden && active >= 0){ e.preventDefault(); set(vis[active]); close(); }
+    else if (e.key === "Escape" && !list.hidden){ e.preventDefault(); e.stopPropagation(); close(); }
+  });
+  wrap.addEventListener("focusout", e => { if (!wrap.contains(e.relatedTarget)) close(); });
+  paintBtn();
+  return wrap;
+}
+
 function personForm({edit, rel, of, isMe}){
   const base = of && people.get(of), p = edit || {};
-  const field = (label, name, extra={}) => [h("label",{for:name},label), h(extra.rows?"textarea":"input",{id:name, name, ...extra}, extra.rows ? p[name]||"" : null)];
   const radio = (v,label) => h("label",{class:"inline"}, h("input",{type:"radio", name:"gender", value:v, checked:(p.gender||"")===v}), label);
   const check = (name,label,on) => h("label",{class:"inline", style:"display:block"}, h("input",{type:"checkbox", name, checked:on}), label);
 
@@ -1051,28 +1288,27 @@ function personForm({edit, rel, of, isMe}){
   const looks = lookPicker(p);
   // who counts as a brother or sister here (when adding one, that is the person they are added next to, and theirs)
   const sibPool = (edit ? siblingsOf(edit.id) : rel === "sibling" ? [of, ...siblingsOf(of)] : []).sort(bySib);
-  const placeBox = sibPool.length ? h("div",{},
-    h("label",{for:"place_by"},"Older or younger brother or sister?"),
-    h("select",{id:"place_by", name:"place_by"},
-      h("option",{value:""}, edit?.sibling_rank != null ? "Keep their place" : "Go by birth year"),
-      edit?.sibling_rank != null && h("option",{value:"clear"}, "Go by birth year instead"),
-      sibPool.flatMap(x => [h("option",{value:"older:"+x}, `Older than ${people.get(x).full_name}`), h("option",{value:"younger:"+x}, `Younger than ${people.get(x).full_name}`)]))) : null;
+  const placeBox = sibPool.length ? combo({label:"Older or younger brother or sister?", name:"place_by", items:[
+      {value:"", label: edit?.sibling_rank != null ? "Keep their place" : "Go by birth year"},
+      ...(edit?.sibling_rank != null ? [{value:"clear", label:"Go by birth year instead"}] : []),
+      ...sibPool.flatMap(x => [{value:"older:"+x, label:`Older than ${people.get(x).full_name}`, sub:people.get(x).called}, {value:"younger:"+x, label:`Younger than ${people.get(x).full_name}`, sub:people.get(x).called}])]}) : null;
   const fields = h("div",{},
-    field("Full name","full_name",{required:true, value:p.full_name||"", autocomplete:"off"}),
-    field("What the family calls them (Amma, Ajji, Mama…)","called",{value:p.called||"", autocomplete:"off"}),
-    h("label",{},"Woman or man?"), radio("female","Woman"), radio("male","Man"), radio("","Not set"),
+    tf("Full name","full_name",{required:true, value:p.full_name||"", autocomplete:"off"}),
+    tf("What the family calls them (Amma, Ajji, Mama…)","called",{value:p.called||"", autocomplete:"off"}),
+    h("fieldset",{}, h("legend",{},"Woman or man?"), radio("female","Woman"), radio("male","Man"), radio("","Not set")),
     looks,
     placeBox,
-    field("Born (year or full date)","born",{value:p.born||""}),
-    h("label",{}), check("deceased","Draw with eyes closed", p.deceased),
-    field("Until (year or date, also closes their eyes)","died",{value:p.died||""}),
-    field("Town or city","place",{value:p.place||""}),
-    field("Stories and notes","notes",{rows:4}),
-    h("label",{for:"photo"}, p.photo_path ? "Change main photo" : "Main photo"), h("input",{type:"file", accept:"image/*", id:"photo", name:"photo"}));
-  const pick = others.length ? h("select",{id:"existing", name:"existing", onchange:e=>{ const on = !!e.target.value; fields.hidden = on; fields.querySelector("[name=full_name]").required = !on; }},
-    h("option",{value:""},"Someone new"), others.map(x=>h("option",{value:x.id}, x.full_name))) : null;
+    tf("Born (year or full date)","born",{value:p.born||""}),
+    h("div",{style:"margin-top:.8rem"}, check("deceased","Draw with eyes closed", p.deceased)),
+    tf("Until (year or date, also closes their eyes)","died",{value:p.died||""}),
+    tf("Town or city","place",{value:p.place||""}),
+    tf("Stories and notes","notes",{rows:4, value:p.notes||""}),
+    h("div",{class:"pickfile"}, h("label",{for:"photo"}, p.photo_path ? "Change main photo" : "Main photo"), h("input",{type:"file", accept:"image/*", id:"photo", name:"photo"})));
+  const pick = others.length ? combo({label:"Who is it?", name:"existing", searchable:true,
+    items:[{blank:true, value:"", label:"＋ Someone new"}, ...others.map(x => ({value:x.id, label:x.full_name, sub:x.called || (year(x.born) !== 9999 ? `born ${year(x.born)}` : "")}))],
+    onChange:v => { fields.hidden = !!v; fields.querySelector("[name=full_name]").required = !v; }}) : null;
   const err = h("p",{class:"error", role:"alert"});
-  const save = h("button",{class:"primary", type:"submit", style:"width:100%;margin-top:1.2rem"},"Save");
+  const save = h("button",{class:"tbtn", type:"submit"},"Save");
   const titles = {parent:"Add a parent of", partner:"Add a partner of", child:"Add a child of", sibling:"Add a brother or sister of"};
 
   const form = h("form",{onsubmit: async e => {
@@ -1122,13 +1358,90 @@ function personForm({edit, rel, of, isMe}){
       console.error(x); err.textContent = x.message; save.disabled = false;
     }
   }},
-    pick && [h("label",{for:"existing"},"Who is it?"), pick],
-    fields,
-    extras.length ? [h("h3",{},"Also connect"), extras.map(([v,label,on]) => h("label",{class:"inline", style:"display:block"}, h("input",{type:"checkbox", name:"also", value:v, checked:on}), label))] : [],
-    err, save);
+    h("div",{class:"scrollpart"},
+      h("h2",{}, edit ? `Edit ${p.full_name}` : rel ? `${titles[rel]} ${first(base)}` : isMe ? "Add yourself" : "Add a person"),
+      pick ? h("p",{class:"support"}, "Search for someone who is already in the tree, or leave it empty and fill in the details for someone new.") : null,
+      pick, fields,
+      extras.length ? [h("h3",{},"Also connect"), extras.map(([v,label,on]) => h("label",{class:"inline", style:"display:block"}, h("input",{type:"checkbox", name:"also", value:v, checked:on}), label))] : [],
+      err),
+    h("div",{class:"actions"}, h("button",{type:"button", class:"tbtn", onclick:()=>formDlg.close()},"Cancel"), save));
   form.addEventListener("change", e => { if (["gender","born","died"].includes(e.target.name)){
     const d = new FormData(form); looks.update({gender:d.get("gender"), born:d.get("born"), died:d.get("died")}); } });
-  formDlg.replaceChildren(closeBtn(formDlg), h("h2",{}, edit ? `Edit ${p.full_name}` : rel ? `${titles[rel]} ${first(base)}` : isMe ? "Add yourself" : "Add a person"), form);
+  formDlg.className = "m3";
+  formDlg.replaceChildren(form);
+  formDlg.showModal();
+}
+
+/* ---------- take the tree with you ---------- */
+const blobToData = b => new Promise((ok,no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(b); });
+const xml = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const wrapName = (text, max) => { const lines = []; let cur = ""; for (const w of text.split(" ")){ if (cur && (cur+" "+w).length > max){ lines.push(cur); cur = w; } else cur = cur ? cur+" "+w : w; } if (cur) lines.push(cur); return lines.slice(0,2); };
+const FONT = `font-family="Atkinson Hyperlegible, Verdana, sans-serif"`;
+// draws the whole tree again, off screen, as one picture
+async function treePicture(){
+  const stage = document.createElement("div"), dim = drawTree(stage), {body, tags, props, cards, f} = dim.exp, {W} = dim;
+  const photos = new Map();
+  for (const c of cards){ const u = urls.get(people.get(c.id).photo_path); if (u) photos.set(c.id, await blobToData(await (await fetch(u)).blob())); }
+  let out = `<rect width="${dim.w}" height="${dim.h}" fill="#eef5e3"/>` + body;
+  for (const t of tags) out += `<g transform="translate(${t.x} ${t.y}) rotate(${t.rot})"><rect x="${-t.w/2}" y="0" width="${t.w}" height="${f*2.1}" rx="${f*.3}" fill="#c99f62" stroke="#7a5530" stroke-width="3"/><text x="0" y="${f*1.4}" text-anchor="middle" font-size="${f}" font-weight="700" fill="#17271f" ${FONT}>${xml(t.text)}</text></g>`;
+  for (const [name,x,y,w] of props) out += `<svg x="${x}" y="${y}" width="${w}" height="${w}" viewBox="0 0 86 86">${PROPS[name]}</svg>`;
+  for (const c of cards){
+    const p = people.get(c.id), me = c.id === meId, rel = relation(meId, c.id), d = c.d;
+    out += `<svg x="${c.x-d/2}" y="${c.y + f*7.2 - d}" width="${d}" height="${d}" viewBox="0 0 100 100">${shapedBody(p, {me, src:photos.get(c.id)})}</svg>`;
+    const rows = [...wrapName(p.full_name, 15).map(t => [t, 1.15, 700]), ...wrapName([p.called, rel].filter(Boolean).join(" · "), 21).filter(Boolean).map(t => [t, 1, 400]), ...(years(p) ? [[years(p), 1, 400]] : [])];
+    const rw = W - f*1.4, rx = c.x - rw/2, ry = c.y + f*7.2, rh = f*.65 + rows.reduce((s,r) => s + r[1]*f*1.25, 0), turn = (cards.indexOf(c) % 2 ? 1.5 : -1.5);
+    out += `<g transform="rotate(${turn} ${c.x} ${ry+rh/2})"><polygon points="${rx-f*.7},${ry+f*.55} ${rx+f*.8},${ry+f*.55} ${rx+f*.8},${ry+rh+f*.45} ${rx-f*.7},${ry+rh+f*.45} ${rx-f*.1},${ry+rh/2+f*.5}" fill="#ee7f74"/>`
+      + `<polygon points="${rx+rw+f*.7},${ry+f*.55} ${rx+rw-f*.8},${ry+f*.55} ${rx+rw-f*.8},${ry+rh+f*.45} ${rx+rw+f*.7},${ry+rh+f*.45} ${rx+rw+f*.1},${ry+rh/2+f*.5}" fill="#ee7f74"/>`
+      + `<rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" rx="${f*.25}" fill="${me ? "#ffd766" : "#aecbf0"}"/>`;
+    let y = ry + f*.2; for (const [t,s,wt] of rows){ y += s*f*1.25; out += `<text x="${c.x}" y="${y-f*.28}" text-anchor="middle" font-size="${s*f*(wt > 400 ? 1 : .94)}" font-weight="${wt}" fill="#17271f" ${FONT}>${xml(t)}</text>`; }
+    out += `</g>`;
+  }
+  const svgText = `<svg xmlns="http://www.w3.org/2000/svg" width="${dim.w}" height="${dim.h}" viewBox="0 0 ${dim.w} ${dim.h}">${out}</svg>`;
+  const img = new Image(); img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgText); await img.decode();
+  const k = Math.min(1.5, 9000/Math.max(dim.w, dim.h)), cv = Object.assign(document.createElement("canvas"), {width:Math.round(dim.w*k), height:Math.round(dim.h*k)});
+  const cx = cv.getContext("2d"); cx.fillStyle = "#eef5e3"; cx.fillRect(0,0,cv.width,cv.height); cx.drawImage(img, 0, 0, cv.width, cv.height);
+  return cv;
+}
+// one page, picture only: a small hand-made PDF so no extra library is needed
+function pdfOf(jpg, w, h){
+  const land = w > h, PW = land ? 842 : 595, PH = land ? 595 : 842, m = 28, k = Math.min((PW-2*m)/w, (PH-2*m)/h), iw = w*k, ih = h*k;
+  const enc = new TextEncoder(), parts = [], offs = []; let len = 0;
+  const push = b => { const u = typeof b === "string" ? enc.encode(b) : b; parts.push(u); len += u.length; };
+  const obj = (n, head, stream) => { offs[n] = len; push(`${n} 0 obj\n${head}\n`); if (stream){ push("stream\n"); push(stream); push("\nendstream\n"); } push("endobj\n"); };
+  push("%PDF-1.4\n");
+  obj(1, "<</Type/Catalog/Pages 2 0 R>>"); obj(2, "<</Type/Pages/Kids[3 0 R]/Count 1>>");
+  obj(3, `<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${PW} ${PH}]/Resources<</XObject<</Im0 4 0 R>>>>/Contents 5 0 R>>`);
+  obj(4, `<</Type/XObject/Subtype/Image/Width ${w}/Height ${h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jpg.length}>>`, jpg);
+  const content = `q ${iw.toFixed(2)} 0 0 ${ih.toFixed(2)} ${((PW-iw)/2).toFixed(2)} ${((PH-ih)/2).toFixed(2)} cm /Im0 Do Q`;
+  obj(5, `<</Length ${content.length}>>`, content);
+  const x0 = len; push("xref\n0 6\n0000000000 65535 f \n"); for (let n=1; n<=5; n++) push(String(offs[n]).padStart(10,"0") + " 00000 n \n");
+  push(`trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${x0}\n%%EOF`);
+  return new Blob(parts, {type:"application/pdf"});
+}
+function peopleCsv(){
+  const q = s => `"${String(s ?? "").replace(/"/g,'""')}"`, names = ids => ids.map(x => people.get(x).full_name).join("; ");
+  const rows = [["Name","Called","Woman or man","Born","Until","Place","Parents","Partners","Children","Notes"]];
+  for (const p of [...people.values()].sort((a,b) => byAge(a.id,b.id)))
+    rows.push([p.full_name, p.called, p.gender === "female" ? "Woman" : p.gender === "male" ? "Man" : "", p.born, p.died, p.place, names(get(parents,p.id)), names(get(mates,p.id)), names(get(kids,p.id)), p.notes]);
+  return new Blob(["\ufeff" + rows.map(r => r.map(q).join(",")).join("\r\n")], {type:"text/csv;charset=utf-8"});
+}
+function download(blob, name){
+  const a = h("a",{href:URL.createObjectURL(blob), download:name}); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+function exportDialog(){
+  const status = h("p",{class:"support", role:"status"});
+  const pick = (ico, title, text, run) => h("button",{type:"button", class:"choice", onclick:guard(async () => {
+      status.textContent = "Getting it ready…";
+      try { await run(); status.textContent = "Saved to your downloads."; } catch(e){ status.textContent = ""; throw e; } })},
+    h("span",{class:"cico","aria-hidden":"true"}, ico), h("span",{}, h("b",{}, title), h("span",{}, text)));
+  formDlg.className = "m3";
+  formDlg.replaceChildren(h("div",{class:"m3body"},
+    h("div",{class:"scrollpart"}, h("h2",{},"Export family tree"), h("p",{class:"support"},"Choose what to take with you."),
+      pick("🖼", "Picture (PNG)", "The whole tree as one picture, easy to share", async () => { const cv = await treePicture(); download(await new Promise(ok => cv.toBlob(ok, "image/png")), "Our Family Tree.png"); }),
+      pick("📄", "PDF", "One page, ready to print", async () => { const cv = await treePicture(), jpg = new Uint8Array(await (await new Promise(ok => cv.toBlob(ok, "image/jpeg", .92))).arrayBuffer()); download(pdfOf(jpg, cv.width, cv.height), "Our Family Tree.pdf"); }),
+      pick("▦", "Spreadsheet (CSV)", "Everyone with dates, parents, partners and children", async () => download(peopleCsv(), "Our Family Tree.csv")),
+      status),
+    h("div",{class:"actions"}, h("button",{type:"button", class:"tbtn", onclick:() => formDlg.close()}, "Close"))));
   formDlg.showModal();
 }
 
@@ -1263,7 +1576,6 @@ addEventListener("keydown", e => {
   }
 });
 
-applyTextSize();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 if (!window.supabase) problem("No connection", "Check your internet and try again.");
 else {
