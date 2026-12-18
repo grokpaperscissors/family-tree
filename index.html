@@ -403,6 +403,16 @@ function layoutUnits(){
     while (todo.length){ const x = todo.pop(); c.members.push(x); for (const n of get(mates,x)) if (founder(n) && !clusterOf.has(n)){ clusterOf.set(n,c); todo.push(n); } }
   }
   clusters.forEach((c,i) => c.index = i);
+  // how many generations a family line spans (the founders, their children, grandchildren ...); only longer lines grow a tree
+  for (const c of clusters){
+    const seen = new Set(c.members), todo = [...c.members]; let top = Math.min(...c.members.map(m => unitOf.get(m).gen)), deepest = top;
+    while (todo.length){ const x = todo.pop(); deepest = Math.max(deepest, unitOf.get(x).gen); for (const k of get(kids,x)) if (!seen.has(k)){ seen.add(k); todo.push(k); } }
+    c.span = deepest - top + 1;
+  }
+  const MIN_TREE = 3;
+  const grows = clusters.filter(c => c.span >= MIN_TREE);
+  if (!grows.length) grows.push(clusters.reduce((a,b) => b.span > a.span ? b : a));   // there is always at least one tree
+  clusters.forEach(c => c.tree = grows.includes(c));
   return {units, unitOf, clusters, clusterOf};
 }
 
@@ -588,6 +598,7 @@ function drawTree(canvas){
   const stump = (x, top, bottom, h) => shape(`M${x-f*1.2} ${top}L${x+f*1.2} ${top}C${x+f*1.2} ${bottom-f*1.6} ${x+f*2} ${bottom-f*.5} ${x+f*2.8} ${bottom}L${x-f*2.8} ${bottom}C${x-f*2} ${bottom-f*.5} ${x-f*1.2} ${bottom-f*1.6} ${x-f*1.2} ${top}Z`, hsl(h,38,26));
   const trunks = [];
   for (const c of clusters){
+    if (!c.tree) continue;   // spouses who married in, and short family lines, don't get a tree of their own
     const h = HUES[c.index % HUES.length], x0 = clusterX(c), g = c.unit.gen;
     if (!g){ wood += trunkBase(x0, topY[0] + f*7, h); trunks.push({c, x:x0}); continue; }
     // a family line that starts higher up grows straight down to the ground if the way is free, else it stands on a little stump
