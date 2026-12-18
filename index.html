@@ -41,7 +41,7 @@ header{position:relative;z-index:30}
 .viewbtn .caret{font-size:.8em;opacity:.7}
 .meatball{width:2.9rem;height:2.9rem;padding:0;display:grid;place-items:center;border-radius:50%}
 .meatball>svg{width:1.7rem;height:1.7rem;display:block}
-.menu{position:absolute;top:calc(100% + .5rem);z-index:40;min-width:16.5rem;background:#fbf7e8;border:2px solid var(--trunk);border-radius:1.1rem;padding:.4rem;box-shadow:0 10px 24px rgba(20,39,31,.35);animation:menuin .16s ease-out}
+.menu{position:absolute;top:calc(100% + .5rem);z-index:40;min-width:min(16.5rem,calc(100vw - 1rem));max-width:calc(100vw - 1rem);max-height:calc(100vh - 7rem);overflow-y:auto;background:#fbf7e8;border:2px solid var(--trunk);border-radius:1.1rem;padding:.4rem;box-shadow:0 10px 24px rgba(20,39,31,.35);animation:menuin .16s ease-out}
 .menu.right{right:0}.menu.left{left:0}
 @keyframes menuin{from{opacity:0;transform:translateY(-6px) scale(.97)}}
 @media(prefers-reduced-motion:reduce){.menu{animation:none}}
@@ -600,7 +600,9 @@ function drawTree(canvas){
     let i = 0; for (const b of blocks) for (let k=0;k<b.n;k++,i++) layer[i].x = b.sum/b.n + sep[i];
   }
   // Brothers and sisters are kept in one block, oldest on the left; blocks are ordered by where they want to be.
+  let locked = false;   // once the order has been untangled it stays as it is
   function orderLayer(layer){
+    if (locked) return;
     const blocks = new Map();
     layer.forEach((u,i) => { const k = u.group || "#"+i; (blocks.get(k) || blocks.set(k,[]).get(k)).push(u); });
     const list = [...blocks.values()].map(us => ({us: us.sort((a,b)=>bySib(a.sib,b.sib)), want: mean(us.map(u=>u.want))}));
@@ -620,7 +622,7 @@ function drawTree(canvas){
           else for (const c of get(kids,m)) wants.push(px(c) - offset(u,m));
         }
         u.want = wants.length ? mean(wants) : u.x;
-        if (down && u.members.length === 2){
+        if (down && !locked && u.members.length === 2){
           const k = id => get(parents,id).length ? mean(get(parents,id).map(px)) : null;
           const [a,b] = u.members.map(k); if (a != null && b != null && a > b) u.members.reverse();
         }
@@ -631,6 +633,86 @@ function drawTree(canvas){
   }
   for (let i=0;i<6;i++){ sweep(true); sweep(false); }
   sweep(true); sweep(false);
+
+  // ----- untangle: try other orders for the groups of brothers and sisters and for the two sides of a couple,
+  // and keep whatever makes the fewest family lines cross each other.
+  (function untangle(){
+    const famMap = new Map();
+    for (const [child,ps] of parents){ const k = [...ps].sort().join(); (famMap.get(k) || famMap.set(k,{ps:[...ps].sort(), children:[]}).get(k)).children.push(child); }
+    const pos = new Map();
+    const place = layer => { let c = 0; for (const u of layer){ for (const m of u.members) pos.set(m, c++); c += .5; } };
+    const adjacent = ps => ps.length === 2 && unitOf.get(ps[0]) === unitOf.get(ps[1]) && Math.abs(unitOf.get(ps[0]).members.indexOf(ps[0]) - unitOf.get(ps[0]).members.indexOf(ps[1])) === 1;
+    const edges = [], byLayer = layers.map(() => []);
+    let fi = 0;
+    for (const fm of famMap.values()){
+      fi++;
+      const stems = adjacent(fm.ps) ? [fm.ps] : fm.ps.map(p => [p]);
+      for (const st of stems) for (const c of fm.children){
+        const e = {fam:fi, st, c, la:unitOf.get(st[0]).gen, lb:unitOf.get(c).gen}; edges.push(e);
+        byLayer[e.la].push(e); if (e.lb !== e.la) byLayer[e.lb].push(e);
+      }
+    }
+    const ax = e => { let t = 0; for (const m of e.st) t += pos.get(m); return t / e.st.length; };
+    const size = layers.map(l => l.reduce((n,u) => n + u.members.length + .5, 0) || 1);
+    const cost = L => {   // crossings among the lines that touch layer L (a tiny extra for long diagonals, to break ties)
+      const es = byLayer[L]; let n = 0;
+      for (let i=0;i<es.length;i++){ const a = es[i], pa = ax(a), pb = pos.get(a.c);
+        n += .01 * Math.abs(pa/size[a.la] - pb/size[a.lb]);
+        for (let j=i+1;j<es.length;j++){ const b = es[j];
+          if (a.fam === b.fam || a.la !== b.la || a.lb !== b.lb) continue;
+          if ((pa - ax(b)) * (pb - pos.get(b.c)) < 0) n++; } }
+      return n;
+    };
+    const total = L => cost(L) + (L ? cost(L-1) : 0) + (L < layers.length-1 ? cost(L+1) : 0);   // lines touching L are counted in L-1, L and L+1
+    const everything = () => layers.reduce((n,_,L) => n + cost(L), 0);
+    const blocksOf = layer => { const out = []; for (const u of layer){ const last = out.at(-1); if (u.group && last && last[0].group === u.group) last.push(u); else out.push([u]); } return out; };
+    const snapshot = () => layers.map(l => l.map(u => [u, [...u.members]]));
+    const restore = snap => { snap.forEach((l,L) => { layers[L].splice(0, layers[L].length, ...l.map(([u,m]) => { u.members = [...m]; return u; })); }); layers.forEach(place); };
+    const start = performance.now(), late = () => performance.now() - start > 450;
+    function climb(){
+      for (let round=0, improved=true; improved && round<8 && !late(); round++){
+        improved = false;
+        for (let L=0; L<layers.length; L++){
+          const layer = layers[L];
+          let best = total(L);
+          for (const u of layer) if (u.members.length > 1){
+            u.members.reverse(); place(layer); const t = total(L);
+            if (t < best - 1e-9){ best = t; improved = true; } else { u.members.reverse(); place(layer); }
+          }
+          const blocks = blocksOf(layer);
+          for (let i=0;i<blocks.length;i++) for (let j=0;j<blocks.length;j++){
+            if (i === j) continue;
+            const trial = blocks.slice(); const [b] = trial.splice(i,1); trial.splice(j,0,b);
+            layer.splice(0, layer.length, ...trial.flat()); place(layer);
+            const t = total(L);
+            if (t < best - 1e-9){ best = t; improved = true; blocks.splice(0, blocks.length, ...trial); }
+            else { layer.splice(0, layer.length, ...blocks.flat()); place(layer); }
+          }
+        }
+      }
+      return everything();
+    }
+    layers.forEach(place);
+    let bestSnap = snapshot(), bestCost = climb(); bestSnap = snapshot();
+    // the first answer can get stuck, so also start from a number of shuffled orders (the same shuffles every time) and keep the best
+    let rs = 12345; const rand = () => (rs = (rs*1664525 + 1013904223) >>> 0) / 4294967296;
+    const original = snapshot();
+    for (let k=0; k<30 && bestCost >= 1 && !late(); k++){
+      restore(original);
+      layers.forEach(layer => {
+        const blocks = blocksOf(layer);
+        for (let i=blocks.length-1;i>0;i--){ const j = Math.floor(rand()*(i+1)); [blocks[i],blocks[j]] = [blocks[j],blocks[i]]; }
+        layer.splice(0, layer.length, ...blocks.flat());
+        for (const u of layer) if (u.members.length > 1 && rand() < .5) u.members.reverse();
+      });
+      layers.forEach(place);
+      const c = climb();
+      if (c < bestCost - 1e-9){ bestCost = c; bestSnap = snapshot(); }
+    }
+    restore(bestSnap);
+  })();
+  locked = true;
+  for (let i=0;i<3;i++){ sweep(true); sweep(false); }
 
   const left = Math.min(...units.map(u=>u.x-width(u)/2)), right = Math.max(...units.map(u=>u.x+width(u)/2));
   units.forEach(u => u.x += PAD - left);
@@ -907,6 +989,10 @@ function dropdown(btn, items, align){
         onclick:()=>{ closeMenu(); it.run(); }},
         h("span",{class:"mico","aria-hidden":"true"}, it.icon), h("span",{class:"mlabel"}, it.label), it.checked && h("span",{class:"mcheck","aria-hidden":"true"}, "✓"))));
     wrap.append(pop); btn.setAttribute("aria-expanded","true"); openMenu = {btn, pop};
+    // never let the menu run off either side of the screen (the ⋯ button isn't always at the right edge)
+    const r = pop.getBoundingClientRect(), vw = document.documentElement.clientWidth, m = 8;
+    const dx = r.left < m ? m - r.left : r.right > vw - m ? vw - m - r.right : 0;
+    if (dx) pop.style.translate = dx + "px 0";
     (pop.querySelector(".mitem.on") || pop.querySelector(".mitem:not([disabled])"))?.focus();
   });
   return wrap;
