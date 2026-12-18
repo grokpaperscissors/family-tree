@@ -170,6 +170,13 @@ const get = (map,id) => map.get(id) || [];
 const first = p => p.called || p.full_name.split(" ")[0];
 const year = s => +((String(s||"").match(/\d{4}/)||[])[0]) || 9999;
 const byAge = (a,b) => year(people.get(a).born) - year(people.get(b).born) || people.get(a).full_name.localeCompare(people.get(b).full_name);
+const shareParent = (a,b) => get(parents,a).some(x => get(parents,b).includes(x));
+// brothers and sisters: a place set by hand wins when both have one, otherwise birth year, then name
+const bySib = (a,b) => {
+  const ra = people.get(a).sibling_rank, rb = people.get(b).sibling_rank;
+  return ra != null && rb != null && shareParent(a,b) && ra !== rb ? ra - rb : byAge(a,b);
+};
+const siblingsOf = id => [...new Set(get(parents,id).flatMap(x=>get(kids,x)))].filter(x=>x!==id);
 const years = p => p.born && p.died ? `${p.born} to ${p.died}` : p.born ? `Born ${p.born}` : p.died ? `Until ${p.died}` : "";
 const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize);
 function applyTextSize(){ const base = innerWidth <= 700 ? 18 : 20; document.documentElement.style.fontSize = (base + textSize*3) + "px"; }
@@ -446,7 +453,7 @@ function drawTree(canvas){
   function orderLayer(layer){
     const blocks = new Map();
     layer.forEach((u,i) => { const k = u.group || "#"+i; (blocks.get(k) || blocks.set(k,[]).get(k)).push(u); });
-    const list = [...blocks.values()].map(us => ({us: us.sort((a,b)=>byAge(a.sib,b.sib)), want: mean(us.map(u=>u.want))}));
+    const list = [...blocks.values()].map(us => ({us: us.sort((a,b)=>bySib(a.sib,b.sib)), want: mean(us.map(u=>u.want))}));
     list.sort((a,b)=>a.want-b.want);
     layer.splice(0, layer.length, ...list.flatMap(b=>b.us));
   }
@@ -661,7 +668,7 @@ function drawCircle(canvas){
     seen.add(id);
     const node = {id, depth, partners:get(mates,id), children:[]};
     node.partners.forEach(m=>seen.add(m));
-    const all = [...new Set([id,...node.partners].flatMap(x=>get(kids,x)))].sort(byAge);
+    const all = [...new Set([id,...node.partners].flatMap(x=>get(kids,x)))].sort(bySib);
     for (const c of all) if (!seen.has(c)) node.children.push(build(c, depth+1));
     node.leaves = node.children.reduce((s,c)=>s+c.leaves,0) || 1;
     node.h = f*(2.4 + 1.7*node.partners.length);
@@ -784,15 +791,15 @@ function render(){
 /* ---------- one person ---------- */
 const closeBtn = d => h("button",{class:"close", onclick:()=>d.close()},"Close ✕");
 function openPerson(id){
-  const p = people.get(id), ps = get(parents,id), ms = get(mates,id), cs = [...get(kids,id)].sort(byAge);
-  const sibs = [...new Set(ps.flatMap(x=>get(kids,x)))].filter(x=>x!==id).sort(byAge);
+  const p = people.get(id), ps = get(parents,id), ms = get(mates,id), cs = [...get(kids,id)].sort(bySib);
+  const sibs = siblingsOf(id).sort(bySib);
   const chip = (o, unlink) => h("span",{class:"chip"},
     h("button",{onclick:()=>openPerson(o)}, people.get(o).full_name),
     canEdit() && unlink && h("button",{class:"danger", "aria-label":`Remove link to ${people.get(o).full_name}`, onclick:guard(async()=>{
       if (!confirm(`Remove the link between ${p.full_name} and ${people.get(o).full_name}? Both people stay in the tree.`)) return;
       await must(unlink(o)); await refresh(id); })}, "✕"));
   const block = (cls, title, ids, unlink) => ids.length ? h("div",{class:cls}, h("h3",{},title), h("div",{class:"row"}, ids.map(o => chip(o, unlink)))) : null;
-  const older = sibs.filter(x => byAge(x,id) < 0), younger = sibs.filter(x => byAge(x,id) >= 0);
+  const older = sibs.filter(x => bySib(x,id) < 0), younger = sibs.filter(x => bySib(x,id) >= 0);
   // children are above, parents below, like in the tree; older brothers and sisters on the left, younger on the right
   const compass = h("div",{class:"compass"},
     block("c-up", "Children", cs, o=>db.from("parent_child").delete().match({parent_id:id, child_id:o})),
@@ -893,6 +900,17 @@ async function setMainPhoto(p, path){
 }
 
 /* ---------- add / edit ---------- */
+// put someone just before or after a brother or sister, then number the whole family 1, 2, 3 ... so the order sticks
+async function placeAmong(id, where, otherId){
+  const group = [...new Set([id, otherId, ...siblingsOf(otherId), ...siblingsOf(id)])];
+  const order = group.filter(x=>x!==id).sort(bySib);
+  const at = order.indexOf(otherId) + (where === "younger" ? 1 : 0);
+  order.splice(at, 0, id);
+  for (const [i,x] of order.entries()){
+    if (people.get(x)?.sibling_rank === i+1 && x !== id) continue;
+    await must(db.from("people").update({sibling_rank:i+1}).eq("id",x));
+  }
+}
 function personForm({edit, rel, of, isMe}){
   const base = of && people.get(of), p = edit || {};
   const field = (label, name, extra={}) => [h("label",{for:name},label), h(extra.rows?"textarea":"input",{id:name, name, ...extra}, extra.rows ? p[name]||"" : null)];
@@ -908,11 +926,20 @@ function personForm({edit, rel, of, isMe}){
   const taken = new Set(!rel ? [] : [of, ...(rel==="parent"?get(parents,of):rel==="child"?get(kids,of):rel==="partner"?get(mates,of):[...get(parents,of).flatMap(x=>get(kids,x))])]);
   const others = rel ? [...people.values()].filter(x=>!taken.has(x.id)).sort((a,b)=>a.full_name.localeCompare(b.full_name)) : [];
   const looks = lookPicker(p);
+  // who counts as a brother or sister here (when adding one, that is the person they are added next to, and theirs)
+  const sibPool = (edit ? siblingsOf(edit.id) : rel === "sibling" ? [of, ...siblingsOf(of)] : []).sort(bySib);
+  const placeBox = sibPool.length ? h("div",{},
+    h("label",{for:"place_by"},"Older or younger brother or sister?"),
+    h("select",{id:"place_by", name:"place_by"},
+      h("option",{value:""}, edit?.sibling_rank != null ? "Keep their place" : "Go by birth year"),
+      edit?.sibling_rank != null && h("option",{value:"clear"}, "Go by birth year instead"),
+      sibPool.flatMap(x => [h("option",{value:"older:"+x}, `Older than ${people.get(x).full_name}`), h("option",{value:"younger:"+x}, `Younger than ${people.get(x).full_name}`)]))) : null;
   const fields = h("div",{},
     field("Full name","full_name",{required:true, value:p.full_name||"", autocomplete:"off"}),
     field("What the family calls them (Amma, Ajji, Mama…)","called",{value:p.called||"", autocomplete:"off"}),
     h("label",{},"Woman or man?"), radio("female","Woman"), radio("male","Man"), radio("","Not set"),
     looks,
+    placeBox,
     field("Born (year or full date)","born",{value:p.born||""}),
     h("label",{}), check("deceased","Draw with eyes closed", p.deceased),
     field("Until (year or date, also closes their eyes)","died",{value:p.died||""}),
@@ -953,6 +980,12 @@ function personForm({edit, rel, of, isMe}){
         if (pc.length) await must(db.from("parent_child").upsert(pc, {onConflict:"parent_id,child_id", ignoreDuplicates:true}));
         if (pt.length) await must(db.from("partners").upsert(pt, {onConflict:"a_id,b_id", ignoreDuplicates:true}));
       }
+      let orderNote = "";
+      const by = String(d.get("place_by")||"");
+      if (by){
+        try { if (by === "clear") await must(db.from("people").update({sibling_rank:null}).eq("id",id)); else await placeAmong(id, by.split(":")[0], by.split(":")[1]); }
+        catch(x){ console.error(x); orderNote = " The order could not be saved yet (the database needs a small update)."; }
+      }
       created = null;
       if (isMe){ meId = id; store.set("me",id); }
       const photo = d.get("photo");
@@ -960,7 +993,7 @@ function personForm({edit, rel, of, isMe}){
         try { const blob = await shrink(photo); await setMainPhoto(edit || {id}, await putFile(id, blob, blob===photo ? photo.name.split(".").pop().toLowerCase() : "jpg")); }
         catch(x){ toast("Saved, but the photo did not upload: " + x.message, true); }
       }
-      formDlg.close(); await refresh(dlg.open ? (of || id) : null); toast("Saved");
+      formDlg.close(); await refresh(dlg.open ? (of || id) : null); toast("Saved." + orderNote, !!orderNote);
     } catch(x){
       if (created) await db.from("people").delete().eq("id",created);
       console.error(x); err.textContent = x.message; save.disabled = false;

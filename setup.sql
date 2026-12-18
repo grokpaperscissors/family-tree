@@ -47,6 +47,9 @@ create table if not exists public.people (
 -- the drawing picked for someone without a photo, e.g. 'bun:1'
 alter table public.people add column if not exists avatar text;
 
+-- hand-set order among brothers and sisters (1 = eldest); empty means "go by birth year"
+alter table public.people add column if not exists sibling_rank integer;
+
 create table if not exists public.parent_child (
   parent_id uuid not null references public.people(id) on delete cascade,
   child_id  uuid not null references public.people(id) on delete cascade,
